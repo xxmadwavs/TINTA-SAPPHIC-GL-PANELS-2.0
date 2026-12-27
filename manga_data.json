@@ -1,5 +1,112 @@
 [
   {
+    "id": "gl_1798406708935_vp3",
+    "titulo": "Spell of Love",
+    "seccion": "Manhwa",
+    "estado": "Finalizado",
+    "imagen": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx193455-cIjFs2qB2OqD.jpg",
+    "desc": "Seo-Jin, que está obsesionada con los hombres pero a la que las mujeres cortejan constantemente, acude a ver a una famosa chamán junto con su mejor amiga, Yeon-Hee. La chamán le dice que Seo-Jin no tiene ropa de hombre, pero que es popular entre las mujeres, mientras que Yeon-Hee tiene una flecha de flor de melocotonero y es popular entre los hombres, aunque las mujeres la envidian y le tienen celos. Tras confirmar sus destinos opuestos, la chamán les entrega un amuleto que aliviará su suerte. También profetiza que este amuleto cambiará sus destinos. Seo-Jin se cree a medias las palabras de la chamán y se olvida del amuleto, tirándolo a un rincón de la casa. Sin embargo, Yeon-Hee cree firmemente en el amuleto y siempre lo lleva consigo, intentando demostrarle su eficacia a Seo-Jin...",
+    "tags": [
+      "Romance"
+    ],
+    "in_biblioteca": false,
+    "in_files": false,
+    "adult": false,
+    "subido": "",
+    "tropos": [],
+    "personajes": [],
+    "subgeneros": [
+      "Sobrenatural"
+    ],
+    "pais_cultura": [
+      "Corea del Sur"
+    ],
+    "capitulos_totales": 2,
+    "autor": [
+      "Sowol"
+    ],
+    "anio_inicio": 2024,
+    "content_rating": "safe"
+  },
+  {
+    "id": "gl_1798401141448_k6y",
+    "titulo": "I Want to Love You Till Your Dying Day",
+    "seccion": "Manga",
+    "estado": "Continúa",
+    "imagen": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx104045-uUwe9V8nG56B.png",
+    "desc": "En el misterioso orfanato donde vive Sheena, la muerte no es nada nuevo para sus residentes: niñas que ya no tienen familias propias, que son criadas como armas de guerra, enseñan a matar y quitar la vida de otros sin pestañear. Todos, es decir, excepto Sheena, que no desean nada más que el creciente conflicto a su alrededor para terminar. En la noche de la muerte de su compañera de cuarto, Sheena se encuentra con una extraña chica cubierta de sangre, que sonríe a pesar de la agitación que los rodea. Al día siguiente, la niña aparece como una nueva estudiante en la clase de Sheena y se presenta como Mimi. Inicialmente se pensó que era un mito escolar, ahora hay susurros en los pasillos del orfanato de que Mimi es su arma secreta, un inmortal que no puede morir. Cuando Mimi es asignada más tarde como la nueva compañera de cuarto de Sheena, el mundo de Sheena se vuelve aún más complicado cuando comienza a vivir con alguien que ama y da la bienvenida a la muerte, cuando todo lo que Sheena quiere hacer es detenerlo...",
+    "tags": [
+      "Fantasía",
+      "Romance",
+      "Tragedia"
+    ],
+    "in_biblioteca": false,
+    "in_files": false,
+    "adult": false,
+    "subido": "",
+    "tropos": [],
+    "personajes": [],
+    "titulos_alt": [
+      "きみが死ぬまで恋をしたい",
+      "Kimi ga Shinu made Koi wo Shitai"
+    ],
+    "advertencias": [
+      "Guerra / Conflicto Armado"
+    ],
+    "subgeneros": [
+      "Magia",
+      "Vida Escolar"
+    ],
+    "pais_cultura": [
+      "Japón"
+    ],
+    "autor": [
+      "Nachi Aono"
+    ],
+    "anio_inicio": 2018,
+    "content_rating": "safe"
+  },
+  {
+    "id": "gl_1798401141447_iqw",
+    "titulo": "This Monster Wants to Eat Me",
+    "seccion": "Manga",
+    "estado": "Continúa",
+    "imagen": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx123777-sdb3Fts3FlVH.jpg",
+    "desc": "\"He venido a comerte\".\n\nTan suavemente pronuncia a la sirena Shiori mientras emerge del mar y toma a la chica de secundaria Hinako de la mano. Hinako vive sola en un pueblo junto al mar y posee un cuerpo inusualmente delicioso que es irresistible para los monstruos cercanos. Para asegurarse de que madure a la mejor condición, Shiori busca proteger a Hinako, todo para que algún día pueda devorar cada pieza de ella. ¿Qué será de los sentimientos de Hinako cuando esta muerte injusta inminente se acerca a ella...?",
+    "tags": [
+      "Drama",
+      "Horror",
+      "Psicológico",
+      "Romance"
+    ],
+    "in_biblioteca": false,
+    "in_files": false,
+    "adult": false,
+    "subido": "",
+    "tropos": [],
+    "personajes": [
+      "Sirena",
+      "Chicas Monstruo"
+    ],
+    "titulos_alt": [
+      "私を喰べたい、ひとでなし",
+      "Watashi wo Tabetai, Hitodenashi"
+    ],
+    "subgeneros": [
+      "Sobrenatural",
+      "Vida Escolar"
+    ],
+    "pais_cultura": [
+      "Japón"
+    ],
+    "autor": [
+      "Sai Naekawa"
+    ],
+    "anio_inicio": 2020,
+    "content_rating": "safe",
+    "demografico": "seinen"
+  },
+  {
     "id": "gl_1792572300839_b3p",
     "titulo": "The Iron Inside",
     "seccion": "Manhwa",

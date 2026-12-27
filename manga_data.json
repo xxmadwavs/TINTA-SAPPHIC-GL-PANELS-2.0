@@ -500,7 +500,7 @@
     "id": "gl_1791924952188_r0x",
     "titulo": "Keep the Likes Private",
     "seccion": "Manhwa",
-    "estado": "Continúa",
+    "estado": "Finalizado",
     "imagen": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx217553-woe0NHsRlS3y.jpg",
     "desc": "Ha-yoon is a beauty influencer who effortlessly draws everyone's attention. Yet whenever she's around Leeseo, another influencer, her own shine suddenly seems to fade.\nEven at the welcome party she's been looking forward to, Leeseo steals the spotlight. Torn between admiration and jealousy, Ha-yoon isn't sure how she really feels about her—until a few drunken words lead them into an unexpected relationship…\n“Then… should we date? I like you too.”",
     "tags": [
@@ -1391,7 +1391,7 @@
     "titulo": "Love Bullet",
     "seccion": "Manga",
     "estado": "Continúa",
-    "imagen": "https://mangadex.org/covers/cb1b1da5-9436-49f5-8a6b-a1689fb86d91/37c5f1ca-d930-432c-9e4e-0c632f954b85.png.512.jpg",
+    "imagen": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx171729-kpJbHT9YSTnX.jpg",
     "desc": "Desde los albores de la humanidad, la diosa del amor concede una segunda oportunidad en la vida, en forma de Cupidos, a aquellos que nunca han experimentado el amor y han tenido un final prematuro.\n\nLos Cupidos de hoy en día han cambiado el arco y las flechas por armas de fuego modernas, pero su misión sigue siendo la misma: ¡encontrar parejas adecuadas para sus objetivos y hacer que se enamoren!",
     "tags": [
       "Acción",
@@ -3136,7 +3136,7 @@
     "titulo": "Bridesmaid",
     "seccion": "Sin Clasificación",
     "estado": "Finalizado",
-    "imagen": "https://mangadex.org/covers/f01ae8cb-d39d-44ab-94bc-7038823eaa80/9740dde1-ece5-4114-b176-d28f4840d1a7.jpg",
+    "imagen": "https://cdn.mangaupdates.com/image/i237938.jpg",
     "desc": "Una amiga de la infancia tiene que velar por la boda de su enamorado.",
     "tags": [
       "Drama",
@@ -3213,9 +3213,9 @@
       "YA"
     ],
     "in_biblioteca": true,
-    "in_files": false,
+    "in_files": true,
     "adult": false,
-    "subido": "Subido biblioteca",
+    "subido": "Subido biblioteca, Subido FILES",
     "tropos": [],
     "personajes": [],
     "autor": [
@@ -3347,7 +3347,7 @@
     "titulo": "Burn",
     "seccion": "Manhua",
     "estado": "Finalizado",
-    "imagen": "https://mangadex.org/covers/c9d91c81-3f58-4720-a451-98d05ef2238a/26008e32-cea7-4d27-8e71-29523040f94a.png",
+    "imagen": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx183585-HmoywTzUhV42.jpg",
     "desc": "Xiao Zhou, una fotógrafa principiante, queda cautivada por la modelo Lan Shan en un bar. Lan Shan, al darse cuenta de que le ha tomado una fotografía, no se enfada, sino que queda impresionada por el aura/energía de la fotografía. Las dos, que se encuentran por primera vez, y quedan profundamente fascinadas la una por la otra, sintiendo una conexión natural, cruzando sus destinos.",
     "tags": [
       "Drama",
@@ -3540,9 +3540,9 @@
       "YA"
     ],
     "in_biblioteca": true,
-    "in_files": false,
+    "in_files": true,
     "adult": false,
-    "subido": "Subido biblioteca",
+    "subido": "Subido biblioteca, Subido FILES",
     "tropos": [],
     "personajes": [],
     "enlaces_lectura": [
@@ -3786,7 +3786,7 @@
     "titulo": "Drown in the Angel’s Swamp",
     "seccion": "Manhwa",
     "estado": "Continúa",
-    "imagen": "https://nutritivas.online/colorcito/covers/1edd545d-5327-4fdf-b52e-82b184e6800d.jpg",
+    "imagen": "https://cdn.mangaupdates.com/image/i543537.jpg",
     "desc": "Rebecca se infiltra como espía para desmantelar a la mafia, acercándose intencionalmente a Daniela, la única hija del jefe mafioso.\n\nSin embargo, a medida que Daniela crece, el afecto que Rebecca siente por ella también se vuelve más profundo, hasta el punto de empezar a perder de vista su propósito. Por ello, decide alejarse.\n\nLo que no imagina es el deseo oculto que arde en lo más profundo del corazón de Daniela.\n\nY tras ejecutar la operación, la vida de Rebecca comienza a enredarse sin remedio...",
     "tags": [
       "Drama",
@@ -3809,21 +3809,21 @@
     "advertencias": [
       "Violación"
     ],
-    "autor": [
-      "Hong Baek"
-    ],
-    "anio_inicio": 2025,
-    "content_rating": "erotica",
     "pais_cultura": [
       "Corea del Sur"
     ],
     "enlaces_lectura": [
       {
+        "id": "gl_19f64b1169dqghxt",
         "label": "Raw oficial",
-        "url": "https://www.bomtoon.com/detail/angelswamp",
-        "id": "gl_19f64b1169dqghxt"
+        "url": "https://www.bomtoon.com/detail/angelswamp"
       }
-    ]
+    ],
+    "autor": [
+      "Hong Baek"
+    ],
+    "anio_inicio": 2025,
+    "content_rating": "erotica"
   },
   {
     "id": "gl_1778185186358_im4",
@@ -4621,7 +4621,7 @@
     "titulo": "Dark Mermaid",
     "seccion": "Manhwa",
     "estado": "Finalizado",
-    "imagen": "https://mangadex.org/covers/f7003570-486d-43ff-95fe-620c81046429/63141a10-034b-40c9-977d-07db7e9299a7.jpg",
+    "imagen": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx181062-4RwmL5oLZoXj.jpg",
     "desc": "Seul-bi ha perdido el rumbo de su vida debido al intenso trauma de la violencia escolar. Entonces, Hae-on, una sirena, llega para aliviar su dolor. Con el tiempo, sus sentimientos mutuos se transforman en algo más profundo que una simple amistad, y juntas buscarán una venganza sangrienta contra sus agresores.",
     "tags": [
       "Drama",
@@ -4642,30 +4642,30 @@
     "advertencias": [
       "Violación"
     ],
-    "capitulos_totales": 65,
-    "autor": [
-      "DDOGAK"
+    "subgeneros": [
+      "Vida Escolar"
     ],
-    "anio_inicio": 2024,
-    "content_rating": "sugestiva",
     "pais_cultura": [
       "Corea del Sur"
     ],
     "enlaces_lectura": [
       {
+        "id": "gl_19f64b226eaqgxlk",
         "label": "Traducción oficial (EN)",
-        "url": "https://www.webtoons.com/en/fantasy/dark-mermaid/list?title_no=6671",
-        "id": "gl_19f64b226eaqgxlk"
+        "url": "https://www.webtoons.com/en/fantasy/dark-mermaid/list?title_no=6671"
       },
       {
+        "id": "gl_19f64b226ea2nfdc",
         "label": "Raw oficial",
-        "url": "https://comic.naver.com/webtoon/list?titleId=822877",
-        "id": "gl_19f64b226ea2nfdc"
+        "url": "https://comic.naver.com/webtoon/list?titleId=822877"
       }
     ],
-    "subgeneros": [
-      "Vida Escolar"
-    ]
+    "capitulos_totales": 65,
+    "autor": [
+      "DDOGAK"
+    ],
+    "anio_inicio": 2024,
+    "content_rating": "sugestiva"
   },
   {
     "id": "distorted_love_4",
@@ -5320,7 +5320,7 @@
     "titulo": "Limerence",
     "seccion": "Manhwa",
     "estado": "Hiatus",
-    "imagen": "https://mangadex.org/covers/8af959c9-2231-43f0-bdb4-2e27a9175e95/1aade3d8-ec8e-4d55-bbd1-2812ddfdc4f1.jpg",
+    "imagen": "https://lilymanga.net/wp-content/uploads/2022/01/Limerence-GL-Webtoon-1.jpg",
     "desc": "Ahryung ha estado hablando con un chico, Byunho, durante 3 meses. Finalmente deciden encontrarse, pero ella termina por encontrarse con su hermana gemela Haneul disfrazada de él. ¿Cuál es el secreto que están guardando?",
     "tags": [
       "Drama",
@@ -5332,22 +5332,22 @@
     "in_files": false,
     "adult": true,
     "subido": "Subido biblioteca",
-    "autor": [
-      "Eriae"
-    ],
-    "content_rating": "erotica",
     "tropos": [],
     "personajes": [],
     "subgeneros": [
       "Crossdressing"
-    ]
+    ],
+    "autor": [
+      "Eriae"
+    ],
+    "content_rating": "erotica"
   },
   {
     "id": "love_thy_neighbor_20",
     "titulo": "Love Thy Neighbor",
     "seccion": "Manhwa",
     "estado": "Finalizado",
-    "imagen": "https://mangadex.org/covers/31d20f08-2168-42f6-b23c-8efc9c65b9d0/5a0115c6-cc3a-495a-906c-4857cc04026b.jpg",
+    "imagen": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx160183-CW5s1LbVtkPZ.png",
     "desc": "Doyeon no puede dormir por las noches, y todo es por culpa de su misterioso vecino. No son solo los usureros que golpean constantemente el apartamento de al lado, sino que es el llanto lo que la mantiene despierta por las noches... A pesar de saber que debería mantenerse alejada, Doyeon no puede evitar preguntarse por su vecina solitaria que llora hasta quedarse dormida.",
     "tags": [
       "Drama",
@@ -5371,27 +5371,27 @@
       "Erótica",
       "Slice of Life"
     ],
-    "capitulos_totales": 103,
-    "autor": [
-      "Willow"
-    ],
-    "anio_inicio": 2022,
-    "content_rating": "erotica",
     "pais_cultura": [
       "Corea del Sur"
     ],
     "enlaces_lectura": [
       {
+        "id": "gl_19f64b3182esk4zc",
         "label": "Traducción oficial (EN)",
-        "url": "https://www.lezhinus.com/en/comic/loveneighbor",
-        "id": "gl_19f64b3182esk4zc"
+        "url": "https://www.lezhinus.com/en/comic/loveneighbor"
       },
       {
+        "id": "gl_19f64b3182e5tdim",
         "label": "Raw oficial",
-        "url": "https://www.bomtoon.com/comic/ep_list/LoveuNeigh",
-        "id": "gl_19f64b3182e5tdim"
+        "url": "https://www.bomtoon.com/comic/ep_list/LoveuNeigh"
       }
-    ]
+    ],
+    "capitulos_totales": 103,
+    "autor": [
+      "Willow"
+    ],
+    "anio_inicio": 2022,
+    "content_rating": "erotica"
   },
   {
     "id": "maid_in_a_dream_21",
@@ -6162,7 +6162,7 @@
     "titulo": "Swallow Tail",
     "seccion": "Manhwa",
     "estado": "Hiatus",
-    "imagen": "https://mangadex.org/covers/e3a76b2e-aa8d-461e-88da-ec7676ced776/82908c7b-1206-4590-82c1-96773cf1fa7b.jpg.512.jpg",
+    "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRltTFESsr9VuHbI5Fowq7YzSKEPt7vPFuNjK2mO17zAA6-8Au-cLHz2DQ&s=10",
     "desc": "Swallow (Kang Chaeyeon) es la vocalista principal del grupo femenino \"Berry Wine\". Su vida dará un giro cuando en una sesión de fotos se encuentre con la famosa actriz Sohn Seungha, y ésta resulte ser la misma persona que en 4to grado de primaria tenía una fijación especial por ella.",
     "tags": [
       "Drama",
@@ -6173,24 +6173,24 @@
     "in_files": false,
     "adult": false,
     "subido": "Subido biblioteca",
+    "tropos": [],
+    "personajes": [],
     "titulos_alt": [
       "Swallowtail"
     ],
-    "tropos": [],
-    "personajes": [],
+    "subgeneros": [
+      "Slice of Life"
+    ],
+    "pais_cultura": [
+      "Japón"
+    ],
     "autor": [
       "Tima",
       "noppi"
     ],
     "anio_inicio": 2019,
-    "demografico": "josei",
-    "pais_cultura": [
-      "Japón"
-    ],
-    "subgeneros": [
-      "Slice of Life"
-    ],
-    "content_rating": "sugestiva"
+    "content_rating": "sugestiva",
+    "demografico": "josei"
   },
   {
     "id": "talk_dirty_to_me_42",
@@ -6238,7 +6238,7 @@
     "titulo": "That Senior",
     "seccion": "Manhwa",
     "estado": "Finalizado",
-    "imagen": "https://mangadex.org/covers/16b7403a-2023-4c6b-af90-1d4d85ced267/41e32b6d-a2ea-4020-9c1b-a297c67b5018.png",
+    "imagen": "https://cdn.mangaupdates.com/image/i490775.jpg",
     "desc": "",
     "tags": [
       "Erótica",
@@ -6250,9 +6250,25 @@
     "in_files": false,
     "adult": true,
     "subido": "Subido biblioteca",
+    "tropos": [],
+    "personajes": [],
     "titulos_alt": [
       "Such a Senior",
       "그런선배"
+    ],
+    "subgeneros": [
+      "Vida Escolar",
+      "Slice of Life"
+    ],
+    "pais_cultura": [
+      "Corea del Sur"
+    ],
+    "enlaces_lectura": [
+      {
+        "id": "gl_19f64b45f85lmf4j",
+        "label": "Raw oficial",
+        "url": "https://www.postype.com/@softboild/series/1429163"
+      }
     ],
     "capitulos_totales": 4,
     "autor": [
@@ -6260,23 +6276,7 @@
       "반숙"
     ],
     "anio_inicio": 2025,
-    "content_rating": "erotica",
-    "tropos": [],
-    "personajes": [],
-    "pais_cultura": [
-      "Corea del Sur"
-    ],
-    "enlaces_lectura": [
-      {
-        "label": "Raw oficial",
-        "url": "https://www.postype.com/@softboild/series/1429163",
-        "id": "gl_19f64b45f85lmf4j"
-      }
-    ],
-    "subgeneros": [
-      "Vida Escolar",
-      "Slice of Life"
-    ]
+    "content_rating": "erotica"
   },
   {
     "id": "the_barefoot_nina_44",
@@ -6923,7 +6923,7 @@
     "titulo": "Best Friends",
     "seccion": "Manhwa",
     "estado": "Finalizado",
-    "imagen": "https://mangadex.org/covers/2077da84-c995-4804-8264-99bf3a3561d5/4063a183-37f7-4078-9171-711f39136194.jpg",
+    "imagen": "https://swebtoon-phinf.pstatic.net/20250604_86/1749009476036RPLzA_PNG/thumbnail.jpg",
     "desc": "La superior alfa Minju se enamoró de la inferior omega Hayoon. Aunque Minju se le confesó de forma cariñosa, siempre se ha sentido un poco distante debido a sus diferencias. Hayoon también sabia que Minju se disgustaría tan pronto consiguiera lo que quería , así que no podía confiar por completo en su corazón... \"En vez de ser abandonada, ¿por qué no te abandono yo primero?\"",
     "tags": [
       "Drama",
@@ -6934,8 +6934,13 @@
     "in_files": true,
     "adult": true,
     "subido": "Subido biblioteca, Subido FILES",
+    "tropos": [],
+    "personajes": [],
     "titulos_alt": [
       "Spiteful Affection"
+    ],
+    "subgeneros": [
+      "Slice of Life"
     ],
     "capitulos_totales": 30,
     "autor": [
@@ -6945,12 +6950,7 @@
       "삵"
     ],
     "anio_inicio": 2020,
-    "content_rating": "erotica",
-    "tropos": [],
-    "personajes": [],
-    "subgeneros": [
-      "Slice of Life"
-    ]
+    "content_rating": "erotica"
   },
   {
     "id": "between_summer___fall_60",
@@ -7904,7 +7904,7 @@
     "titulo": "ILLICIT",
     "seccion": "Manhwa",
     "estado": "Finalizado",
-    "imagen": "https://img.novelcool.com/logo/202008/cc/Illicit_GL6854.jpg",
+    "imagen": "https://swebtoon-phinf.pstatic.net/20210513_113/1620837356244alyru_JPEG/thumbnail.jpg",
     "desc": "Ji Yeon ha sido acorralada en una esquina, y con la vida de su madre en una balanza, la única opción es abrirse camino, incluso si eso significa vender su cuerpo al mejor postor en un exclusivo club VIP. Cuando una \"persona\" se la lleva a casa, rápidamente aprende que nada es lo que parece. Algo la empujará a querer cosas que nunca anticipó.",
     "tags": [
       "Drama",
@@ -7915,23 +7915,23 @@
     "in_files": true,
     "adult": true,
     "subido": "Subido biblioteca, Subido FILES",
-    "capitulos_totales": 139,
     "tropos": [],
     "personajes": [],
-    "autor": [
-      "Dumplone"
-    ],
-    "anio_inicio": 2020,
     "titulos_alt": [
       "Illicit (GL)"
     ],
     "enlaces_lectura": [
       {
+        "id": "gl_19f64b69f980l42l",
         "label": "Traducción oficial (EN)",
-        "url": "https://www.webtoons.com/en/canvas/illicit-gl/list?title_no=250559",
-        "id": "gl_19f64b69f980l42l"
+        "url": "https://www.webtoons.com/en/canvas/illicit-gl/list?title_no=250559"
       }
     ],
+    "capitulos_totales": 139,
+    "autor": [
+      "Dumplone"
+    ],
+    "anio_inicio": 2020,
     "content_rating": "erotica"
   },
   {
@@ -9651,7 +9651,7 @@
     "titulo": "Vengeance",
     "seccion": "Manhwa",
     "estado": "Finalizado",
-    "imagen": "https://mangadex.org/covers/a871878c-a427-499f-914c-d33e349da089/815ac350-9cf6-4ff3-9fd8-926e6a18007d.jpg",
+    "imagen": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx87474-u16blYhx5QTK.png",
     "desc": "Después de presenciar el asesinato de su novia secreta, la detective de policía Seolah, normalmente tranquila y serena, se obsesiona con encontrarlo y vengarse.",
     "tags": [
       "Drama",
@@ -9666,29 +9666,29 @@
     "in_files": true,
     "adult": true,
     "subido": "Subido biblioteca, Subido FILES",
-    "titulos_alt": [
-      "벤전스"
-    ],
-    "capitulos_totales": 22,
-    "autor": [
-      "Aji"
-    ],
-    "anio_inicio": 2015,
-    "content_rating": "erotica",
     "tropos": [],
     "personajes": [
       "Policía"
+    ],
+    "titulos_alt": [
+      "벤전스"
     ],
     "pais_cultura": [
       "Corea del Sur"
     ],
     "enlaces_lectura": [
       {
+        "id": "gl_19f64b8e853ax0vv",
         "label": "Raw oficial",
-        "url": "https://www.lezhin.com/ko/comic/vengeance",
-        "id": "gl_19f64b8e853ax0vv"
+        "url": "https://www.lezhin.com/ko/comic/vengeance"
       }
-    ]
+    ],
+    "capitulos_totales": 22,
+    "autor": [
+      "Aji"
+    ],
+    "anio_inicio": 2015,
+    "content_rating": "erotica"
   },
   {
     "id": "what_does_the_fox_say__125",
@@ -11590,35 +11590,35 @@
       "Romance"
     ],
     "in_biblioteca": true,
-    "in_files": false,
+    "in_files": true,
     "adult": false,
-    "subido": "Subido biblioteca",
+    "subido": "Subido biblioteca, Subido FILES",
+    "tropos": [],
+    "personajes": [
+      "Chicas Monstruo"
+    ],
     "titulos_alt": [
       "Ookami no Kawa o Kabutta Hitsujihime",
       "Ookami no Kawa wo Kabutta Hitsujihime",
       "A Sheep in Wolf's Clothing"
     ],
-    "capitulos_totales": 27,
-    "tropos": [],
-    "personajes": [
-      "Chicas Monstruo"
-    ],
-    "autor": [
-      "Mito"
-    ],
-    "anio_inicio": 2020,
-    "demografico": "seinen",
     "pais_cultura": [
       "Japón"
     ],
     "enlaces_lectura": [
       {
+        "id": "gl_19f64bb63a3eoxh3",
         "label": "Raw oficial",
-        "url": "https://storia.takeshobo.co.jp/manga/hitsujihime/",
-        "id": "gl_19f64bb63a3eoxh3"
+        "url": "https://storia.takeshobo.co.jp/manga/hitsujihime/"
       }
     ],
-    "content_rating": "sugestiva"
+    "capitulos_totales": 27,
+    "autor": [
+      "Mito"
+    ],
+    "anio_inicio": 2020,
+    "content_rating": "sugestiva",
+    "demografico": "seinen"
   },
   {
     "id": "so__do_you_wanna_go_out__or__169",
@@ -15081,9 +15081,9 @@
       "Romance"
     ],
     "in_biblioteca": true,
-    "in_files": false,
+    "in_files": true,
     "adult": false,
-    "subido": "Subido biblioteca",
+    "subido": "Subido biblioteca, Subido FILES",
     "tropos": [],
     "personajes": [
       "Demonio"
@@ -15095,23 +15095,23 @@
     "subgeneros": [
       "Viaje en el Tiempo"
     ],
+    "pais_cultura": [
+      "China"
+    ],
+    "enlaces_lectura": [
+      {
+        "id": "gl_19f64bfda47iyzq1",
+        "label": "Raw oficial",
+        "url": "https://manga.bilibili.com/m/detail/mc33660?referer=www.google.com"
+      }
+    ],
     "capitulos_totales": 101,
     "autor": [
       "Jiu Xiao Qi (酒小氿)",
       "Caimoge Studio (彩墨格工作室)"
     ],
     "anio_inicio": 2023,
-    "content_rating": "sugestiva",
-    "pais_cultura": [
-      "China"
-    ],
-    "enlaces_lectura": [
-      {
-        "label": "Raw oficial",
-        "url": "https://manga.bilibili.com/m/detail/mc33660?referer=www.google.com",
-        "id": "gl_19f64bfda47iyzq1"
-      }
-    ]
+    "content_rating": "sugestiva"
   },
   {
     "id": "_trembling__as_i_escape_from_you_249",
@@ -16927,7 +16927,7 @@
     "titulo": "The Wind Spell",
     "seccion": "Manhua",
     "estado": "Finalizado",
-    "imagen": "https://mangadex.org/covers/82148d28-92b9-4f02-9996-07b4017d2be7/2183b436-337f-42b0-9917-6ef101b5786b.png.512.jpg",
+    "imagen": "https://preview.redd.it/name-the-wind-spell-v0-d1t63lfx00qe1.jpeg?auto=webp&s=d214d2c875d074ce8c99ad94711303fa24e19549",
     "desc": "En un pueblo costero del siglo XVII, esta es la historia de una niña ostrícola cuyo destino se transforma después de un encuentro con una sirena...",
     "tags": [
       "Drama",
@@ -16953,22 +16953,22 @@
       "Magia",
       "Sobrenatural"
     ],
-    "capitulos_totales": 3,
-    "autor": [
-      "Rrrrrrice"
-    ],
-    "anio_inicio": 2025,
-    "content_rating": "sugestiva",
     "pais_cultura": [
       "China"
     ],
     "enlaces_lectura": [
       {
+        "id": "gl_19f64c219b5gfrsa",
         "label": "Raw oficial",
-        "url": "https://afdian.com/a/rrrrrrice",
-        "id": "gl_19f64c219b5gfrsa"
+        "url": "https://afdian.com/a/rrrrrrice"
       }
-    ]
+    ],
+    "capitulos_totales": 3,
+    "autor": [
+      "Rrrrrrice"
+    ],
+    "anio_inicio": 2025,
+    "content_rating": "sugestiva"
   },
   {
     "id": "twisting_tendrils__chan_zhi__290",
@@ -18568,9 +18568,9 @@
       "Romance"
     ],
     "in_biblioteca": true,
-    "in_files": false,
+    "in_files": true,
     "adult": false,
-    "subido": "Subido biblioteca",
+    "subido": "Subido biblioteca, Subido FILES",
     "tropos": [],
     "personajes": [
       "Estudiante"
@@ -18664,7 +18664,7 @@
     "titulo": "Muted",
     "seccion": "Webtoon",
     "estado": "Finalizado",
-    "imagen": "https://mangadex.org/covers/2688dcb0-1f1e-4d97-b954-92b6724f884f/8074314e-2cbc-41b9-88fa-8b13f3f046af.jpg.512.jpg",
+    "imagen": "https://swebtoon-phinf.pstatic.net/20250204_219/1738646007125pBCSo_JPEG/1566.jpg?type=crop540_540",
     "desc": "En la primera luna llena de sus 21 años, la joven bruja Camila Severín tiene que realizar el tradicional ritual de invocar un demonio alado. Se supone que el ritual trae éxito y prosperidad, pero cuando sale mal, se revela una verdad terrible sobre Camila y salen a la luz secretos que podrían llegar a destruir a su familia.",
     "tags": [
       "Fantasía",
@@ -18676,22 +18676,22 @@
     "subido": "Subido biblioteca",
     "tropos": [],
     "personajes": [],
+    "subgeneros": [
+      "Magia",
+      "Sobrenatural"
+    ],
+    "enlaces_lectura": [
+      {
+        "id": "gl_19f64c4888ejbal2",
+        "label": "Traducción oficial (EN)",
+        "url": "https://www.webtoons.com/en/supernatural/muted/list?title_no=1566"
+      }
+    ],
     "capitulos_totales": 125,
     "autor": [
       "Miranda Mundt"
     ],
-    "anio_inicio": 2019,
-    "enlaces_lectura": [
-      {
-        "label": "Traducción oficial (EN)",
-        "url": "https://www.webtoons.com/en/supernatural/muted/list?title_no=1566",
-        "id": "gl_19f64c4888ejbal2"
-      }
-    ],
-    "subgeneros": [
-      "Magia",
-      "Sobrenatural"
-    ]
+    "anio_inicio": 2019
   },
   {
     "id": "nevermore_334",
@@ -18967,7 +18967,7 @@
     "titulo": "Unnie, I Like You!",
     "seccion": "Webtoon",
     "estado": "Continúa",
-    "imagen": "https://mangadex.org/covers/1925ac0f-6e24-4c67-a2dd-c73dfdee3c0b/d02e2753-8509-4246-bbe9-98dfcc49d916.jpg.512.jpg",
+    "imagen": "https://m.media-amazon.com/images/I/91Af-Vf0rIL._AC_UF1000,1000_QL80_.jpg",
     "desc": "Park Chanmi recuerda vívidamente su vida pasada, donde albergaba sentimientos profundos por la bella Hanbyeol, cuya vida terminó trágicamente demasiado pronto. En su vida actual, Chanmi se sorprende al descubrir que su amor perdido ha regresado como profesor universitario, pero no recuerda su vida pasada. Temiendo que la historia se repita, Chanmi está decidida a proteger a la única persona que más aprecia.",
     "tags": [
       "Comedia",
@@ -18983,18 +18983,18 @@
     "titulos_alt": [
       "Unnie, eu gosto de você!"
     ],
+    "enlaces_lectura": [
+      {
+        "id": "gl_19f64c50d088pdf2",
+        "label": "Traducción oficial (EN)",
+        "url": "https://www.webtoons.com/en/drama/unnie-i-like-you/list?title_no=6509"
+      }
+    ],
     "autor": [
       "Jeongussi"
     ],
     "anio_inicio": 2024,
-    "content_rating": "safe",
-    "enlaces_lectura": [
-      {
-        "label": "Traducción oficial (EN)",
-        "url": "https://www.webtoons.com/en/drama/unnie-i-like-you/list?title_no=6509",
-        "id": "gl_19f64c50d088pdf2"
-      }
-    ]
+    "content_rating": "safe"
   },
   {
     "id": "utmost_passionate_343",
@@ -19171,7 +19171,7 @@
     "titulo": "Backstage - Like It When You Are in Love",
     "seccion": "Sin Clasificación",
     "estado": "Finalizado",
-    "imagen": "https://img.novelcool.com/logo/202112/77/Backstage_LIKE9131.jpg",
+    "imagen": "https://lilymanga.net/wp-content/uploads/2024/10/Backstage-Like-It-When-You-Are-in-Love-GL-Thai-3.webp",
     "desc": "Rein Ratshut, una ex estudiante de medicina, busca a su cantante favorita, \"Queen Pakini\", quien de repente detuvo su carrera y desapareció sin dejar rastro. Pero nadie sabía que se encontrarían como colegas y se causarían mutuamente emoción y amor.",
     "tags": [
       "Romance"
@@ -19219,7 +19219,7 @@
     "titulo": "Flower of Youth",
     "seccion": "Sin Clasificación",
     "estado": "Continúa",
-    "imagen": "https://img.novelcool.com/logo/202406/69/Flor_De_Juventud6834.jpg",
+    "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlKPK2BGtJl2mz6HcgME_LneJ_26mUKL_wPbYzhBlGYdnBzuA2KdplT5Tv&s=10",
     "desc": "Phop Phoppanas, es una cantante famosa, nunca ha tenido escándalos. Pero en el fondo de su corazón, Phop siempre está pensando en su primer amor que desapareció hace muchos años. Y ese amor es Kan Kanthiwa, quien una vez prometió que serían cantantes juntas. Pero un día, Phop se topa con Kan otra vez... ahora ¿como dueña de una tienda de flores y madre soltera?",
     "tags": [
       "Drama",
@@ -19230,38 +19230,38 @@
     "in_files": false,
     "adult": false,
     "subido": "Subido biblioteca",
+    "tropos": [],
+    "personajes": [],
     "titulos_alt": [
       "พบกันต์ ณ ที่รัก",
       "My beloved"
     ],
-    "autor": [
-      "ttana."
+    "subgeneros": [
+      "Slice of Life",
+      "Música"
     ],
-    "anio_inicio": 2022,
-    "content_rating": "sugestiva",
-    "tropos": [],
-    "personajes": [],
     "pais_cultura": [
       "Corea del Sur"
     ],
     "enlaces_lectura": [
       {
+        "id": "gl_19f64c5800fgnowf",
         "label": "Raw oficial",
-        "url": "https://www.webtoons.com/th/bl-gl/flower-of-youth/list?title_no=6463&page=3",
-        "id": "gl_19f64c5800fgnowf"
+        "url": "https://www.webtoons.com/th/bl-gl/flower-of-youth/list?title_no=6463&page=3"
       }
     ],
-    "subgeneros": [
-      "Slice of Life",
-      "Música"
-    ]
+    "autor": [
+      "ttana."
+    ],
+    "anio_inicio": 2022,
+    "content_rating": "sugestiva"
   },
   {
     "id": "level_one_dreamers_351",
     "titulo": "Level One Dreamers",
     "seccion": "Sin Clasificación",
     "estado": "Finalizado",
-    "imagen": "https://img.novelcool.com/logo/202409/75/Level_One_Dreamers3160.jpg",
+    "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkuaPGG45dPzL_9cejxBsMe0BXIdspiW9hxvHbEwcfCCXfZGCn62Eh8XE&s=10",
     "desc": "Aunque el Capitán es guapa, tiene buen carácter, es bueno en los deportes, también es una gran gamer. Esa es la razón por la que Kiss decidió empezar a aprender a jugar videojuegos, con la esperanza de conquistar el corazón del senior que le gusta en secreto. Sin embargo, eso resultó ser el comienzo de una relación a través de la barrera del mundo en línea entre Kiss y mika, quien en realidad es la jugadora profesional número uno del mundo.",
     "tags": [
       "Drama",
@@ -19279,22 +19279,22 @@
     "titulos_alt": [
       "ผู้ชนะรักนี้ต้องเป็นฉัน"
     ],
+    "subgeneros": [
+      "Videojuegos",
+      "Vida Escolar"
+    ],
+    "enlaces_lectura": [
+      {
+        "id": "gl_19f64c58dfenhc4w",
+        "label": "Raw oficial",
+        "url": "https://www.webtoons.com/th/bl-gl/level-one-dreamers/list?title_no=6105"
+      }
+    ],
     "autor": [
       "applesoda"
     ],
     "anio_inicio": 2024,
-    "content_rating": "safe",
-    "enlaces_lectura": [
-      {
-        "label": "Raw oficial",
-        "url": "https://www.webtoons.com/th/bl-gl/level-one-dreamers/list?title_no=6105",
-        "id": "gl_19f64c58dfenhc4w"
-      }
-    ],
-    "subgeneros": [
-      "Videojuegos",
-      "Vida Escolar"
-    ]
+    "content_rating": "safe"
   },
   {
     "id": "my_honey_she_is_the_best__352",

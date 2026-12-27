@@ -5390,6 +5390,10 @@ body.in-ink :is(.filter-strip,.mob-filter-bar){display:none!important}
 #chilesRowM .schile:not(.lit){opacity:.55;filter:none}#chilesRowM .schile:not(.lit):not(.zero){color:color-mix(in srgb,var(--gl-text) 70%,transparent)}
 #starsRowM .sstar:disabled,#chilesRowM .schile:disabled{cursor:progress}
 .vote-btns-m:not(:has(button)){display:none}
+/* Historias como enlaces */
+.card-link{position:absolute;inset:0;z-index:8;border-radius:inherit}
+.card-link:focus-visible{outline:2px solid var(--ctl-accent);outline-offset:-2px}
+a:is(.home-journey-book,.home-cover-btn,.home-new-item,.tt-item){color:inherit;text-decoration:none}a.home-reading-t{text-decoration:none}a.home-reading-t:hover{text-decoration:underline}a.home-cover-btn{display:block}
 /* Inicio: ¿Qué te pareció? */
 .home-rate{display:flex;align-items:center;gap:16px;margin:0 clamp(.75rem,1.7vw,1.35rem) clamp(.75rem,1.7vw,1.35rem);padding:12px 16px 12px 12px;border:1px solid color-mix(in srgb,var(--hc-accent) 40%,transparent);border-radius:var(--hc-r);background:var(--hc-soft)}
 .home-rate[hidden]{display:none}
@@ -5469,27 +5473,27 @@ function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria
     <button type="button" class="topbar-menu-btn" id="topbarMenuBtn" aria-label="Menú" aria-expanded="false" aria-controls="topbarMenu" onclick="toggleTopbarMenu()"><span class="topbar-menu-ico" aria-hidden="true"></span></button>
     <div class="topbar-menu" id="topbarMenu">
       <nav class="topbar-nav" id="mainNav" aria-label="Navegación principal">
-        <button class="home-nav-btn" id="homeNavBtn" onclick="showHome()"><span class="nav-ico" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg></span> <span id="homeNavLbl">Inicio</span></button>
-        <button type="button" class="home-nav-btn nav-item" id="exploreNavBtn" onclick="navExplore()"><span class="nav-ico" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-explore"/></svg></span> <span>Explorar</span></button>
+        <button class="home-nav-btn" id="homeNavBtn" data-href="?view=home" onclick="showHome()"><span class="nav-ico" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg></span> <span id="homeNavLbl">Inicio</span></button>
+        <button type="button" class="home-nav-btn nav-item" id="exploreNavBtn" data-href="?sec=all" onclick="navExplore()"><span class="nav-ico" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-explore"/></svg></span> <span>Explorar</span></button>
         <div class="nav-dd" id="navDdCat">
           <button type="button" class="home-nav-btn nav-item nav-dd-toggle" id="navDdCatBtn" aria-haspopup="true" aria-expanded="false" aria-controls="navDdCatPanel"><span class="nav-ico" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-cats"/></svg></span> <span>Categorías</span><span class="nav-dot" aria-hidden="true"></span><span class="nav-caret" aria-hidden="true"></span></button>
           <div class="nav-dd-panel" id="navDdCatPanel" role="menu" aria-label="Categorías" hidden>
-          <button type="button" role="menuitem" tabindex="-1" class="nav-dd-item nav-dd-item--all" data-sec="all" data-count="tc-all" onclick="navCategory('all')"><span class="nav-dd-lbl">Todas las categorías</span><span class="nav-dd-count" aria-hidden="true"></span></button>
+          <button type="button" role="menuitem" tabindex="-1" class="nav-dd-item nav-dd-item--all" data-sec="all" data-count="tc-all" data-href="?sec=all" onclick="navCategory('all')"><span class="nav-dd-lbl">Todas las categorías</span><span class="nav-dd-count" aria-hidden="true"></span></button>
           <div class="nav-dd-group" role="group" aria-labelledby="navGrpOrigen">
             <div class="nav-dd-group-label" id="navGrpOrigen">Por origen</div>
-            <button type="button" role="menuitem" tabindex="-1" class="nav-dd-item" data-sec="Manhwa" data-count="tc-Manhwa" onclick="navCategory('Manhwa')"><span class="nav-dd-lbl">Manhwa</span><span class="nav-dd-count" aria-hidden="true"></span></button>
-            <button type="button" role="menuitem" tabindex="-1" class="nav-dd-item" data-sec="Manga" data-count="tc-Manga" onclick="navCategory('Manga')"><span class="nav-dd-lbl">Manga</span><span class="nav-dd-count" aria-hidden="true"></span></button>
-            <button type="button" role="menuitem" tabindex="-1" class="nav-dd-item" data-sec="Manhua" data-count="tc-Manhua" onclick="navCategory('Manhua')"><span class="nav-dd-lbl">Manhua</span><span class="nav-dd-count" aria-hidden="true"></span></button>
+            <button type="button" role="menuitem" tabindex="-1" class="nav-dd-item" data-sec="Manhwa" data-count="tc-Manhwa" data-href="?sec=Manhwa" onclick="navCategory('Manhwa')"><span class="nav-dd-lbl">Manhwa</span><span class="nav-dd-count" aria-hidden="true"></span></button>
+            <button type="button" role="menuitem" tabindex="-1" class="nav-dd-item" data-sec="Manga" data-count="tc-Manga" data-href="?sec=Manga" onclick="navCategory('Manga')"><span class="nav-dd-lbl">Manga</span><span class="nav-dd-count" aria-hidden="true"></span></button>
+            <button type="button" role="menuitem" tabindex="-1" class="nav-dd-item" data-sec="Manhua" data-count="tc-Manhua" data-href="?sec=Manhua" onclick="navCategory('Manhua')"><span class="nav-dd-lbl">Manhua</span><span class="nav-dd-count" aria-hidden="true"></span></button>
           </div>
           <div class="nav-dd-group" role="group" aria-labelledby="navGrpFormato">
             <div class="nav-dd-group-label" id="navGrpFormato">Por formato</div>
-            <button type="button" role="menuitem" tabindex="-1" class="nav-dd-item" data-sec="Webtoon" data-count="tc-Webtoon" onclick="navCategory('Webtoon')"><span class="nav-dd-lbl">Webtoon</span><span class="nav-dd-count" aria-hidden="true"></span></button>
-            <button type="button" role="menuitem" tabindex="-1" class="nav-dd-item" data-sec="Cómic" data-count="tc-Comic" onclick="navCategory('Cómic')"><span class="nav-dd-lbl">Cómic</span><span class="nav-dd-count" aria-hidden="true"></span></button>
-            <button type="button" role="menuitem" tabindex="-1" class="nav-dd-item" data-sec="Novela Gráfica" data-count="tc-Novela_Grafica" onclick="navCategory('Novela Gráfica')"><span class="nav-dd-lbl">Novela Gráfica</span><span class="nav-dd-count" aria-hidden="true"></span></button>
+            <button type="button" role="menuitem" tabindex="-1" class="nav-dd-item" data-sec="Webtoon" data-count="tc-Webtoon" data-href="?sec=Webtoon" onclick="navCategory('Webtoon')"><span class="nav-dd-lbl">Webtoon</span><span class="nav-dd-count" aria-hidden="true"></span></button>
+            <button type="button" role="menuitem" tabindex="-1" class="nav-dd-item" data-sec="Cómic" data-count="tc-Comic" data-href="?sec=Cómic" onclick="navCategory('Cómic')"><span class="nav-dd-lbl">Cómic</span><span class="nav-dd-count" aria-hidden="true"></span></button>
+            <button type="button" role="menuitem" tabindex="-1" class="nav-dd-item" data-sec="Novela Gráfica" data-count="tc-Novela_Grafica" data-href="?sec=Novela+Gráfica" onclick="navCategory('Novela Gráfica')"><span class="nav-dd-lbl">Novela Gráfica</span><span class="nav-dd-count" aria-hidden="true"></span></button>
           </div>
           <div class="nav-dd-group" role="group" aria-labelledby="navGrpOtras">
             <div class="nav-dd-group-label" id="navGrpOtras">Otras</div>
-            <button type="button" role="menuitem" tabindex="-1" class="nav-dd-item" data-sec="Sin Clasificación" data-count="tc-Sin_Clasificacion" onclick="navCategory('Sin Clasificación')"><span class="nav-dd-lbl">Sin Clasificación</span><span class="nav-dd-count" aria-hidden="true"></span></button>
+            <button type="button" role="menuitem" tabindex="-1" class="nav-dd-item" data-sec="Sin Clasificación" data-count="tc-Sin_Clasificacion" data-href="?sec=Sin+Clasificación" onclick="navCategory('Sin Clasificación')"><span class="nav-dd-lbl">Sin Clasificación</span><span class="nav-dd-count" aria-hidden="true"></span></button>
           </div>
           </div>
         </div>
@@ -5499,12 +5503,12 @@ function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria
           <div class="nav-dd-group" role="group" aria-labelledby="navGrpRank">
             <div class="nav-dd-group-label" id="navGrpRank">Rankings</div>
             <button type="button" role="menuitem" tabindex="-1" class="nav-dd-item" data-need="ratings" onclick="navTop10()"><span class="nav-dd-lbl">Top 10</span></button>
-            <button type="button" role="menuitem" tabindex="-1" class="nav-dd-item" data-need="ratings" data-sort="rating" onclick="navRanking('rating')"><span class="nav-dd-lbl">Más valoradas</span></button>
-            <button type="button" role="menuitem" tabindex="-1" class="nav-dd-item" data-need="spicy" data-sort="spicy" onclick="navRanking('spicy')"><span class="nav-dd-lbl">Más spicy</span></button>
+            <button type="button" role="menuitem" tabindex="-1" class="nav-dd-item" data-need="ratings" data-sort="rating" data-href="?sec=all&amp;sort=rating" onclick="navRanking('rating')"><span class="nav-dd-lbl">Más valoradas</span></button>
+            <button type="button" role="menuitem" tabindex="-1" class="nav-dd-item" data-need="spicy" data-sort="spicy" data-href="?sec=all&amp;sort=spicy" onclick="navRanking('spicy')"><span class="nav-dd-lbl">Más spicy</span></button>
           </div>
           <div class="nav-dd-group" role="group" aria-labelledby="navGrpClub">
             <div class="nav-dd-group-label" id="navGrpClub">Club y descubrimiento</div>
-            <button type="button" role="menuitem" tabindex="-1" class="nav-dd-item nav-dd-item--ink" data-sec="ink_club" data-count="tc-ink_club" onclick="navInkClub()"><span class="nav-dd-lbl">INK CLUB</span><span class="nav-dd-count" aria-hidden="true"></span></button>
+            <button type="button" role="menuitem" tabindex="-1" class="nav-dd-item nav-dd-item--ink" data-sec="ink_club" data-count="tc-ink_club" data-href="?sec=ink_club" onclick="navInkClub()"><span class="nav-dd-lbl">INK CLUB</span><span class="nav-dd-count" aria-hidden="true"></span></button>
             <button type="button" role="menuitem" tabindex="-1" class="nav-dd-item" id="ruletaNavBtn" onclick="navRuleta()"><span class="nav-dd-lbl">Ruleta</span></button>
           </div>
           <div class="nav-dd-group pwa-install" id="pwaInstallMoreGroup" role="group" aria-labelledby="navGrpApp" hidden>
@@ -5582,7 +5586,7 @@ function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria
       <div class="home-clean-section-head home-new-head">
         <div><p class="home-clean-kicker">Recién llegadas al catálogo</p>
         <h2 id="homeNewTitle">Últimas añadidas</h2></div>
-        <button type="button" class="home-next-btn" onclick="navExplore()">Ver todo</button>
+        <button type="button" class="home-next-btn" data-href="?sec=all" onclick="navExplore()">Ver todo</button>
       </div>
       <div class="home-new-list" id="homeNewList"></div>
     </section>
@@ -5621,8 +5625,8 @@ function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria
             <span class="home-explore-arrow" aria-hidden="true">↗</span>
           </button>
           <div class="home-explore-sub-links">
-            <a href="?sec=all" onclick="return homeExploreGo(event,()=>navRanking('rating'))">Más valoradas <span aria-hidden="true">↗</span></a>
-            <a href="?sec=all" onclick="return homeExploreGo(event,()=>navRanking('spicy'))">Más spicy <span aria-hidden="true">↗</span></a>
+            <a href="?sec=all&amp;sort=rating" onclick="return homeExploreGo(event,()=>navRanking('rating'))">Más valoradas <span aria-hidden="true">↗</span></a>
+            <a href="?sec=all&amp;sort=spicy" onclick="return homeExploreGo(event,()=>navRanking('spicy'))">Más spicy <span aria-hidden="true">↗</span></a>
           </div>
         </section>
         <a class="home-explore-card home-explore-public" href="?sec=ink_club" onclick="return homeExploreGo(event,()=>navInkClub())" id="homeExploreInk">
@@ -8356,7 +8360,7 @@ function homeNextSet(id) {
 
 function homeJourneyBookHTML(e, dateLabel) {
   const t = esc(e.titulo || 'Sin título'), a = esc(homeAuthor(e));
-  return `<button type="button" class="home-journey-book" data-home-open="${esc(String(e.id))}" aria-label="Abrir la ficha de ${t}">${homeCover(e)}<span class="home-journey-book-title">${t}</span>${a ? `<span class="home-journey-book-author">${a}</span>` : ''}${dateLabel ? `<span class="home-journey-book-date">${esc(dateLabel)}</span>` : ''}</button>`;
+  return `<a class="home-journey-book" data-ficha href="${esc(fichaURL(e.id))}" data-home-open="${esc(String(e.id))}" aria-label="Abrir la ficha de ${t}">${homeCover(e)}<span class="home-journey-book-title">${t}</span>${a ? `<span class="home-journey-book-author">${a}</span>` : ''}${dateLabel ? `<span class="home-journey-book-date">${esc(dateLabel)}</span>` : ''}</button>`;
 }
 
 function homeJourneyRender(byId) {
@@ -8382,9 +8386,9 @@ function homeJourneyRender(byId) {
     else list.innerHTML = reading.slice(0, HOME_READING_MAX).map(x => {
       const t = esc(x.e.titulo || 'Sin título'), a = esc(homeAuthor(x.e)), sd = dateOf(x.id, 'start_date'), sid = esc(String(x.e.id));
       return `<article class="home-reading-card">
-        <button type="button" class="home-cover-btn" data-home-open="${sid}" aria-label="Abrir la ficha de ${t}">${homeCover(x.e)}</button>
+        <a class="home-cover-btn" data-ficha href="${esc(fichaURL(x.e.id))}" data-home-open="${sid}" aria-label="Abrir la ficha de ${t}">${homeCover(x.e)}</a>
         <div class="home-reading-body">
-          <button type="button" class="home-reading-t" data-home-open="${sid}">${t}</button>
+          <a class="home-reading-t" data-ficha href="${esc(fichaURL(x.e.id))}" data-home-open="${sid}">${t}</a>
           ${a ? `<div class="home-reading-a">${a}</div>` : ''}
           ${sd ? `<div class="home-reading-since">Desde el ${esc(homeFmtDate(sd))}</div>` : ''}
         </div>
@@ -8431,8 +8435,8 @@ function homeRateRender(entries, dateOf) {
   box.hidden = !x;
   if (!x) { box.innerHTML = ''; return; }
   const id = esc(String(x.e.id)), t = esc(x.e.titulo);
-  box.innerHTML = `<button type="button" class="home-cover-btn" data-home-open="${id}" aria-label="Abrir la ficha de ${t}">${homeCover(x.e)}</button>
-    <div class="home-rate-body"><p class="home-rate-q">¿Qué te pareció <button type="button" class="home-reading-t" data-home-open="${id}">${t}</button>?</p>
+  box.innerHTML = `<a class="home-cover-btn" data-ficha href="${esc(fichaURL(x.e.id))}" data-home-open="${id}" aria-label="Abrir la ficha de ${t}">${homeCover(x.e)}</a>
+    <div class="home-rate-body"><p class="home-rate-q">¿Qué te pareció <a class="home-reading-t" data-ficha href="${esc(fichaURL(x.e.id))}" data-home-open="${id}">${t}</a>?</p>
       <div class="home-rate-row"><span class="home-rate-stars" role="group" aria-label="Tu valoración">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="sstar" data-home-rate="${n}" data-id="${id}" aria-label="${n} de 5">★</button>`).join('')}</span>
       <button type="button" class="home-next-btn" data-home-rate-skip="${id}">Ahora no</button></div><p class="home-rate-msg" id="homeRateMsg"></p></div>`;
 }
@@ -8482,7 +8486,7 @@ function homeRender() {
   // Últimas añadidas: el JSON va de la más nueva a la más antigua, igual que el orden «Recientes»
   const nuevas = allData.filter(e => !hideAdult || !e.adult).slice(0, 12);
   el('homeNewSection').hidden = !nuevas.length;
-  el('homeNewList').innerHTML = nuevas.map(e => `<button type="button" class="home-new-item" data-home-open="${esc(String(e.id))}" aria-label="Abrir la ficha de ${esc(e.titulo)}">${homeCover(e)}${e.adult ? adultChipHTML() : ''}<span class="home-new-t">${esc(e.titulo)}</span><small>${esc(e.seccion || '')}</small></button>`).join('');
+  el('homeNewList').innerHTML = nuevas.map(e => `<a class="home-new-item" data-ficha href="${esc(fichaURL(e.id))}" data-home-open="${esc(String(e.id))}" aria-label="Abrir la ficha de ${esc(e.titulo)}">${homeCover(e)}${e.adult ? adultChipHTML() : ''}<span class="home-new-t">${esc(e.titulo)}</span><small>${esc(e.seccion || '')}</small></a>`).join('');
 
   // Metas de las tarjetas públicas
   const inkData = allData.filter(e => e.ink_club);
@@ -9056,6 +9060,7 @@ function renderInkGrid() {
         ${e.adult ? adultChipHTML() : ''}
       </div>
       <div class="card-overlay"></div>
+      ${cardLinkHTML(e)}
       <div class="card-info">
         ${shelfBadge}
         <div class="card-title">${esc(e.titulo)}</div>
@@ -9544,6 +9549,21 @@ function pagRange(cur, total) {
 }
 
 /* ── CARD ───────────────────────────────────────────────── */
+/* ── ABRIR EN OTRA PESTAÑA ──
+   Las historias son enlaces de verdad (a[data-ficha]): Ctrl/Cmd/Mayús + clic, botón central y «Abrir en pestaña nueva» funcionan solos.
+   El clic normal no navega: abre la ficha como siempre. Los botones con data-href hacen lo mismo con Ctrl o el botón central. */
+const fichaURL = id => '?manga=' + encodeURIComponent(id) + (hideAdult ? '&adult=1' : '');
+const GO_PARAM = { tag: 'tags', sub: 'subgeneros', trope: 'tropos', char: 'personajes' };
+const cardLinkHTML = e => `<a class="card-link" data-ficha href="${esc(fichaURL(e.id))}" aria-label="${esc(e.titulo)}"></a>`;
+document.addEventListener('click', ev => {
+  const otra = ev.ctrlKey || ev.metaKey || ev.shiftKey, a = ev.target.closest('a[data-ficha]');
+  if (a) { if (otra) ev.stopPropagation(); else ev.preventDefault(); return; }
+  const b = otra && ev.target.closest('[data-href]');
+  if (b) { ev.preventDefault(); ev.stopPropagation(); window.open(b.dataset.href, '_blank'); }
+}, true);
+document.addEventListener('mousedown', ev => { if (ev.button === 1 && ev.target.closest('[data-href]')) ev.preventDefault(); }); // sin el desplazamiento automático
+document.addEventListener('auxclick', ev => { const b = ev.button === 1 && ev.target.closest('[data-href]'); if (b) { ev.preventDefault(); window.open(b.dataset.href, '_blank'); } });
+
 function buildCard(e, bgColor, opts) {
   const d = document.createElement('div');
   d.className = 'card';
@@ -9569,6 +9589,7 @@ function buildCard(e, bgColor, opts) {
     </div>
     ${estadoCardBadgeHTML(e.estado)}
     <div class="card-overlay"></div>
+    ${cardLinkHTML(e)}
     <div class="card-info">
       ${shelfBadge}
       ${opts && opts.showType && e.seccion ? `<div class="card-type">${esc(e.seccion)}</div>` : ''}
@@ -9751,7 +9772,8 @@ function openModal(e, isRefresh) {
 
   const detailsHTML = (synopsisHTML + tagsHTML + altHTML + persHTML + infoHTML);
 
-  document.getElementById('modalBody').innerHTML = `
+  const _mb = document.getElementById('modalBody');
+  _mb.innerHTML = `
     <div class="fp-grid">
       <div class="modal-cover fp-cover">${coverHtml}</div>
       <header class="fp-head">
@@ -9794,9 +9816,11 @@ function openModal(e, isRefresh) {
           ${s.adult ? adultChipHTML() : ''}
           <div class="similar-cover">${coverImgHTML('similar', s.imagen, s.titulo, { adult: s.adult })}</div>
           <div class="similar-card-title">${esc(s.titulo)}</div>
+          ${cardLinkHTML(s)}
         </div>`).join('')}</div>
     </div>` : ''; })()}`;
 
+  _mb.querySelectorAll('[data-go]').forEach(b => { b.dataset.href = '?' + new URLSearchParams({ sec: 'all', [GO_PARAM[b.dataset.go] || b.dataset.go]: b.dataset.v, ...(hideAdult ? { adult: 1 } : {}) }); });
   const _wrap = document.getElementById('modalWrap');
   _wrap.classList.add('open');
   if (!isRefresh || _fpShown !== e.id) _wrap.scrollTop = 0; // al refrescar datos se conserva la posición
@@ -10071,7 +10095,7 @@ function bindEvents() {
     items.forEach((it, i) => {
       const e = it.e;
       const li = document.createElement('li');
-      li.id = el.id + '-sug-' + i; li.className = 'sug-item'; li.setAttribute('role', 'option');
+      li.id = el.id + '-sug-' + i; li.className = 'sug-item'; li.dataset.href = fichaURL(e.id); li.setAttribute('role', 'option');
       li.setAttribute('aria-selected', 'false');
       const sub = [e.seccion, it.altHit ? 'También: ' + it.altHit : ''].filter(Boolean).join(' · ');
       li.innerHTML =
@@ -10358,7 +10382,7 @@ function renderTop10() {
   list.innerHTML = ranked.map((e, i) => {
     const r = ratingsMap[e.id], autora = homeAuthor(e);
     return `
-      <button type="button" class="tt-item${i < 3 ? ' tt-p' + (i + 1) : ''}" data-id="${esc(String(e.id))}">
+      <a data-ficha href="${esc(fichaURL(e.id))}" class="tt-item${i < 3 ? ' tt-p' + (i + 1) : ''}" data-id="${esc(String(e.id))}">
         <span class="tt-pos"><span class="tt-sr">Puesto </span>${i + 1}</span>
         ${coverImgHTML('t10', e.imagen, '', { adult: e.adult, title: e.titulo })}
         <span class="tt-body">
@@ -10366,7 +10390,7 @@ function renderTop10() {
           <span class="tt-author">${autora ? esc(autora) + ' · ' : ''}${esc(e.seccion)}${e.adult ? ' ' + adultChipHTML() : ''}</span>
         </span>
         <span class="tt-score"><span class="tt-avg">★ ${r.avg.toFixed(1)}</span><span class="tt-votes">${r.count} voto${r.count === 1 ? '' : 's'}</span></span>
-      </button>`;
+      </a>`;
   }).join('');
   list.querySelectorAll('.tt-item').forEach(b => {
     const item = allData.find(e => String(e.id) === b.dataset.id);
@@ -10844,7 +10868,7 @@ function ruletaShowResult(e) {
         ${(estadoInfo(e.estado) || e.adult) ? `<div class="ruleta-result-flags">${estadoMetaBadgeHTML(e.estado)}${e.adult ? adultChipHTML() : ''}</div>` : ''}
         <div class="ruleta-result-tags">${tags}</div>
         <div class="ruleta-result-btns">
-          <button class="btn-vote-submit" style="font-size:.9rem;padding:6px 14px" onclick="ruletaOpenBook(${jsArg(e.id)})">Ver ficha</button>
+          <button class="btn-vote-submit" style="font-size:.9rem;padding:6px 14px" data-href="${esc(fichaURL(e.id))}" onclick="ruletaOpenBook(${jsArg(e.id)})">Ver ficha</button>
           <button class="ruleta-again-btn" onclick="ruletaSpin()">Girar otra vez</button>
         </div>
       </div>
@@ -10909,7 +10933,7 @@ function calKeyActivate(ev, el) {
 }
 function calPanelRowHTML(bookId, title, cover, adult, sub) {
   const cov = coverImgHTML('calpanel', cover, '', { adult: !!adult, title, imgClass: 'cal-panel-cover' });
-  return `<div class="cal-panel-book" role="button" tabindex="0" onclick="ruletaOpenBook(${jsArg(bookId)})" onkeydown="calKeyActivate(event,this)">
+  return `<div class="cal-panel-book" role="button" tabindex="0" data-href="${esc(fichaURL(bookId))}" onclick="ruletaOpenBook(${jsArg(bookId)})" onkeydown="calKeyActivate(event,this)">
             ${cov}
             <div class="cal-panel-info">
               <div class="cal-panel-title">${esc(title)}</div>

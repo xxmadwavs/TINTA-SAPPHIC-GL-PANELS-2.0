@@ -2950,6 +2950,9 @@ function covHTML(e){
 }
 document.addEventListener('error',ev=>{
   const i=ev.target;if(!(i instanceof HTMLImageElement)||!i.dataset.cov)return;
+  if(!i.dataset.or&&!/^https?:/.test(i.getAttribute('src'))){ // guardada en portadas/ pero sin la carpeta al lado
+    i.dataset.or='1';const e=allData.find(x=>x.id===i.dataset.cov);if(e&&e.imagen_origen){i.src=e.imagen_origen;return;}
+  }
   if(!i.dataset.px&&/^https?:/.test(i.getAttribute('src'))){i.dataset.px='1';i.src='https://wsrv.nl/?w=200&output=webp&url='+encodeURIComponent(i.getAttribute('src'));return;}
   markBroken(i.dataset.cov);i.remove();
 },true);

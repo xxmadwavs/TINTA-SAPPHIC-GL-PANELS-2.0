@@ -7536,6 +7536,7 @@ function renderShelfView() {
 }
 
 const DATA = 'manga_data.json';
+const PORTADAS_EN = '/TINTA-SAPPHIC-GL-PANELS/';
 
 const SECTION_ORDER = ['Manhwa','Manga','Manhua','Webtoon','Sin Clasificación','Cómic','Novela Gráfica'];
 
@@ -7679,6 +7680,13 @@ function coverInitial(o) {
 // MangaDex exige una verificación de navegador también para las imágenes: desde otra web nunca cargan, así que ni se intenta.
 function coverBlocked(url) { return /^https?:\/\/([a-z0-9-]+\.)*mangadex\.org\//i.test(url || ''); }
 function coverProxy(url) { return /^https?:\/\//i.test(url || '') ? 'https://wsrv.nl/?w=400&output=webp&url=' + encodeURIComponent(url) : ''; }
+// Portada guardada en portadas/ que no está subida: se usa la dirección de la que salió («imagen_origen»).
+let _coverOrigen = null, _coverOrigenDe = null;
+function coverOrigin(url) {
+  if (!url || /^https?:/i.test(url)) return '';
+  if (_coverOrigenDe !== allData) { _coverOrigenDe = allData; _coverOrigen = new Map(allData.filter(e => e.imagen_origen).map(e => [e.imagen, e.imagen_origen])); }
+  return _coverOrigen.get(url) || '';
+}
 const COVER_SPECS = {
   // wrap: contenedor que acompaña a la imagen · keepWrap: el contenedor se conserva y solo cambia su contenido
   card:    { wrap:'card-cover', lazy:true, w:200, h:300,
@@ -7731,8 +7739,8 @@ document.addEventListener('error', function (ev) {
   if (!(img instanceof HTMLImageElement) || !img.dataset.cover) return;
   if (img.dataset.coverFailed) return;                  // protección anti-bucle
   const url = img.dataset.coverSrc || img.getAttribute('src');
-  const alt = img.dataset.coverSrc ? '' : coverProxy(url);
-  if (alt) { img.dataset.coverSrc = url; img.src = alt; return; } // aún queda el proxy por probar
+  const orig = coverOrigin(url), otras = [orig, coverProxy(orig || url)].filter(Boolean), k = +img.dataset.coverTry || 0;
+  if (k < otras.length) { img.dataset.coverSrc = url; img.dataset.coverTry = k + 1; img.src = otras[k]; return; } // aún quedan direcciones por probar
   img.dataset.coverFailed = '1';
   if (url) COVER_FAILED.set(url, Date.now());
   const sp = COVER_SPECS[img.dataset.cover];
@@ -8093,6 +8101,9 @@ async function init() {
   try {
     const [dataResp] = await _catalogPublicPromise;
     allData = await dataResp.json();
+    // Las portadas se suben una sola vez, a la web oficial; la 2.0 las toma de ahí.
+    if (location.hostname.endsWith('.github.io') && !location.pathname.startsWith(PORTADAS_EN))
+      allData.forEach(e => { if (/^portadas\//.test(e.imagen || '')) e.imagen = PORTADAS_EN + e.imagen; });
     normalizeAllTags();
   } catch(e) {
     console.warn('No se pudo cargar manga_data.json:', e.message);
@@ -8450,6 +8461,7 @@ function homeArtSet(art, urls) {
   art.querySelectorAll('img').forEach(i => i.remove());
   if (!urls.length) return;
   const img = new Image();
+  urls = urls.flatMap(u => [u, coverOrigin(u)]).filter(Boolean);
   let k = 0;
   img.alt = ''; img.decoding = 'async'; img.referrerPolicy = 'no-referrer';
   img.onerror = () => { if (++k < urls.length) img.src = urls[k]; else img.remove(); };

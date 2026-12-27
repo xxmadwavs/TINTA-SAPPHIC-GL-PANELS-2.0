@@ -2045,6 +2045,14 @@ body.light :is(.sel,.fsel){background-image:url("data:image/svg+xml,%3Csvg xmlns
 .cpa-t small{display:block;margin-top:3px;color:var(--gl-text-muted);font-size:var(--fs-meta)}.cpa-t a{color:var(--info)}.cpa-t .cpa-duda{color:var(--warning)}
 .cpa-c{display:grid;gap:5px;align-content:start}.cpa-c .chk{align-items:flex-start}.cpa-c .chk input{margin-top:3px;flex:none}.cpa-c b{font-weight:var(--fw-medium);color:var(--gl-text-muted)}
 @media(max-width:640px){.cpa-item{grid-template-columns:1fr}.cpa-bar{position:static}}
+.des-op{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:12px}
+.des-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:8px}
+.des-item{display:flex;flex-direction:column;background:var(--cmp-surface);border:1px solid var(--cmp-border);border-radius:var(--cmp-r-card);overflow:hidden}.des-item:has(input:checked){border-color:var(--ctl-accent)}
+.des-item label{flex:1;display:grid;grid-template-columns:auto 56px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;cursor:pointer}
+.des-item img{width:56px;aspect-ratio:2/3;object-fit:cover;border-radius:var(--cmp-r-cover-sm);background:var(--cmp-surface-3)}
+.des-item strong{display:block;font-size:var(--fs-small);font-weight:var(--fw-semibold);overflow-wrap:anywhere}.des-item small{display:block;margin-top:3px;color:var(--gl-text-muted);font-size:var(--fs-meta)}.des-item .cpa-duda{color:var(--warning)}
+.des-pie{display:flex;justify-content:space-between;padding:0 12px 6px;font-size:var(--fs-meta)}.des-pie a{color:var(--info);padding:6px 0}.des-pie button{padding:6px 0;border:0;background:none;color:var(--gl-text-muted);font:inherit;cursor:pointer}.des-pie button:hover{color:var(--gl-text)}
+.des-mas{justify-self:center;margin:6px 0 14px}
 </style>
 </head>
 <body>
@@ -2188,6 +2196,17 @@ body.light :is(.sel,.fsel){background-image:url("data:image/svg+xml,%3Csvg xmlns
   </section>
 
   <section class="adm-panel" id="tab-datos" role="tabpanel">
+    <div class="dat-row">
+      <div><h2>Añadir historias nuevas</h2><p id="desTxt">Busca en AniList historias yuri que no tienes y marca las que quieras añadir.</p>
+        <div class="des-op">
+          <select class="sel" id="desPais" aria-label="Tipo"><option value="">Todos los tipos</option><option value="KR">Manhwa</option><option value="JP">Manga</option><option value="CN">Manhua</option></select>
+          <label class="chk"><input type="checkbox" id="desClaro" checked><span>Solo yuri claro</span></label>
+          <label class="chk"><input type="checkbox" id="desCortas" checked><span>Sin one-shots</span></label>
+          <label class="chk"><input type="checkbox" id="desAdult"><span>Sin +18</span></label>
+        </div></div>
+      <button class="tb-btn" id="desBtn" onclick="desNueva()">Buscar historias</button>
+    </div>
+    <div class="cpa-lista" id="desLista" onchange="desCuenta()"></div>
     <div class="dat-row">
       <div><h2>Combinar con otro archivo</h2><p>Añade las historias nuevas de otro JSON sin tocar las que ya tienes.</p></div>
       <label class="tb-btn"><svg class="ic" aria-hidden="true"><use href="#i-merge"/></svg> Combinar JSON<input type="file" accept=".json" id="combineFile" hidden></label>
@@ -3276,6 +3295,7 @@ function faltan(e){
   if(!e.anio_inicio)f.push('año');
   if(!e.content_rating)f.push('clasificación');
   if(e.seccion==='Manga'&&!e.demografico)f.push('demográfico');
+  if(enIngles(e.desc))f.push('sinopsis en español');
   return f;
 }
 function isIncomplete(e){return faltan(e).length>0;}
@@ -3521,6 +3541,93 @@ async function cpRetomar(id){
   cpFichaId=id;cpAvisos(); // sigue escribiendo sobre la misma copia
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cpFichaCopia();if(cpT)cpEscribe();}});
+
+/* ── AÑADIR HISTORIAS NUEVAS ──
+   Recorre las historias yuri de AniList, de más a menos conocidas, quita las que ya están en el catálogo y enseña el resto.
+   Solo se añaden las que marques. «Descartar» las aparta para siempre en este navegador. */
+let desM=[],desPag=0,desMas=true,desOcup=false;
+const desFuera=()=>{try{return new Set(JSON.parse(localStorage.getItem('glp_admin_descartadas')||'[]'));}catch(e){return new Set();}};
+const desEspera=ms=>new Promise(r=>setTimeout(r,ms));
+const desTitulos=m=>[m.title.english,m.title.romaji,m.title.native,...m.synonyms].filter(Boolean);
+function desNueva(){desM=[];desPag=0;desMas=true;document.getElementById('desLista').innerHTML='';desBusca();}
+async function desBusca(){
+  if(desOcup)return;
+  const txt=document.getElementById('desTxt'),btn=document.getElementById('desBtn'),v=id=>document.getElementById(id);
+  desOcup=true;btn.disabled=true;
+  const pais={KR:['KR'],JP:['JP'],CN:['CN','TW']}[v('desPais').value]||[null],rango=v('desClaro').checked?80:60,cortas=v('desCortas').checked,sinAdult=v('desAdult').checked;
+  const query='query($p:Int,$r:Int,$c:CountryCode,$a:Boolean){Page(page:$p,perPage:50){pageInfo{hasNextPage}media(type:MANGA,tag:"Yuri",minimumTagRank:$r,countryOfOrigin:$c,isAdult:$a,format_not:NOVEL,sort:[POPULARITY_DESC,ID]){id siteUrl format title{romaji english native}synonyms startDate{year}chapters status countryOfOrigin isAdult genres description(asHtml:false)coverImage{extraLarge medium}tags{name rank isMediaSpoiler}staff(perPage:6){edges{role node{name{full native}}}}}}}';
+  const fuera=desFuera(),ya=new Set(allData.flatMap(e=>[e.titulo,...(e.titulos_alt||[])]).map(cpaN)),vistas=new Set(desM.map(m=>m.id));
+  let nuevas=0,fallo=false;
+  while(nuevas<40&&desMas&&!fallo){
+    desPag++;txt.textContent='Buscando… '+(desM.length?desM.length+' encontradas.':'');
+    let sigue=false;
+    for(const c of pais){
+      let d=null;const variables={p:desPag,r:rango};if(c)variables.c=c;if(sinAdult)variables.a=false;
+      for(let k=0;k<4&&!d;k++){
+        try{const r=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({query,variables})});if(r.ok)d=(await r.json()).data;}catch(e){}
+        if(!d){txt.textContent='AniList pide esperar un poco…';await desEspera(15000);}
+      }
+      if(!d){fallo=true;break;}
+      sigue=sigue||d.Page.pageInfo.hasNextPage;
+      d.Page.media.forEach(m=>{
+        if(vistas.has(m.id)||fuera.has(m.id)||(cortas&&m.format==='ONE_SHOT')||m.tags.some(t=>/^(Loli|Shota)$/i.test(t.name))||desTitulos(m).some(t=>ya.has(cpaN(t))))return;
+        vistas.add(m.id);desM.push(m);nuevas++;
+      });
+      await desEspera(700);
+    }
+    if(fallo)desPag--;else desMas=sigue;
+  }
+  desOcup=false;btn.disabled=false;
+  txt.textContent=(fallo?'AniList ha dejado de responder; prueba otra vez en un minuto. ':'')+(desM.length?`${desM.length} historias que no tienes, de más a menos conocidas. Marca las que quieras añadir.`:'No hay historias nuevas con esos filtros.');
+  desPinta();
+}
+function desParecida(m){
+  const q=desTitulos(m).map(dupNormalize).filter(t=>t.length>4);
+  const e=allData.find(e=>dupAllTitles(e).map(dupNormalize).some(t=>t&&q.some(x=>_dupTitleScore(t,x,0.85)>0||(x.length>=6&&t.startsWith(x+' '))||(t.length>=6&&x.startsWith(t+' ')))));
+  return e&&e.titulo;
+}
+function desPinta(){
+  const box=document.getElementById('desLista'),sel=new Set([...box.querySelectorAll('input:checked')].map(i=>i.value));
+  if(!desM.length){box.innerHTML='';return;}
+  box.innerHTML=`<div class="cpa-bar"><span id="desN"></span><button class="tb-btn" onclick="desMarca(true)">Marcar todas</button><button class="tb-btn" onclick="desMarca(false)">Desmarcar todas</button><button class="tb-btn tb-pink" id="desAdd" onclick="desAnade()">Añadir las marcadas</button></div>
+  <div class="des-grid">${desM.map(m=>{
+    if(m._par===undefined)m._par=desParecida(m)||'';
+    const au=m.staff.edges.filter(x=>/story|art|original/i.test(x.role)&&!/assist|translat|letter|touch/i.test(x.role)).map(x=>x.node.name.full);
+    return `<article class="des-item"><label><input type="checkbox" value="${m.id}"${sel.has(String(m.id))?' checked':''}><img src="${esc(m.coverImage.medium)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span><strong>${esc(alTitulo(m))}</strong><small>${[AL_SECCION[m.countryOfOrigin],m.startDate.year,AL_ESTADO[m.status],m.isAdult?'+18':''].filter(Boolean).map(esc).join(' · ')}</small><small>${esc([...new Set(au)].slice(0,2).join(', '))}</small>${m._par?`<small class="cpa-duda">${ic('alert')} Se parece a «${esc(m._par)}»</small>`:''}</span></label><div class="des-pie"><a href="${esc(m.siteUrl)}" target="_blank" rel="noopener">Ver en AniList</a><button type="button" onclick="desDescarta(${m.id})">Descartar</button></div></article>`;}).join('')}</div>
+  ${desMas?'<button class="tb-btn des-mas" onclick="desBusca()">Buscar más</button>':''}`;
+  desCuenta();
+}
+function desMarca(on){document.querySelectorAll('#desLista input').forEach(i=>{i.checked=on;});desCuenta();}
+function desCuenta(){const n=document.querySelectorAll('#desLista input:checked').length,e=document.getElementById('desN');if(e)e.textContent=n===1?'1 marcada':n+' marcadas';}
+function desDescarta(id){const f=desFuera();f.add(id);try{localStorage.setItem('glp_admin_descartadas',JSON.stringify([...f]));}catch(e){}desM=desM.filter(m=>m.id!==id);desPinta();}
+/* Traductor que trae Chrome (gratis y dentro del propio navegador). Si no está, la sinopsis se queda en inglés y la historia sale en «Incompletas». */
+async function desTraductor(){try{return 'Translator' in self?await Translator.create({sourceLanguage:'en',targetLanguage:'es'}):null;}catch(e){return null;}}
+function enIngles(t){return (String(t||'').match(/\b(the|and|with|her|she|is|of|to)\b/gi)||[]).length>=4&&!/[áéíóúñ¿¡]/i.test(t);}
+function desFicha(m,i){
+  const e={id:'gl_'+(Date.now()-i)+'_'+Math.random().toString(36).slice(2,5),titulo:alTitulo(m),seccion:AL_SECCION[m.countryOfOrigin]||'Sin Clasificación',estado:AL_ESTADO[m.status]||'Continúa',imagen:m.coverImage.extraLarge,
+    desc:(m.description||'').replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'').replace(/\n*\(Source:[^)]*\)/gi,'').replace(/\n{3,}/g,'\n\n').trim(),
+    tags:[],in_biblioteca:false,in_files:false,adult:!!m.isAdult,subido:'',tropos:[],personajes:[]};
+  const campo={genero:'tags',subgenero:'subgeneros',trope:'tropos',personaje:'personajes',identidad:'identidad_genero',advertencia:'advertencias'};
+  [...m.genres,...m.tags.filter(t=>t.rank>=60&&!t.isMediaSpoiler).map(t=>t.name)].forEach(t=>{const x=AL_TAGS[t],k=x&&campo[x[0]];if(k&&!(e[k]=e[k]||[]).includes(x[1]))e[k].push(x[1]);});
+  return Object.assign(e,cpaPropuesta(e,m));
+}
+async function desAnade(){
+  const ids=new Set([...document.querySelectorAll('#desLista input:checked')].map(i=>+i.value)),el=desM.filter(m=>ids.has(m.id));
+  if(!el.length){toast('No hay ninguna marcada','err');return;}
+  const txt=document.getElementById('desTxt'),btn=document.getElementById('desAdd');btn.disabled=true;
+  txt.textContent='Preparando el traductor…';
+  const tr=await desTraductor(),fichas=el.map(desFicha);let ing=0;
+  for(let i=0;i<fichas.length;i++){
+    const f=fichas[i];if(!f.desc)continue;
+    txt.textContent=`Traduciendo sinopsis: ${i+1} de ${fichas.length}…`;
+    try{if(!tr)throw 0;f.desc=(await Promise.all(f.desc.split('\n').map(l=>l.trim()?tr.translate(l):''))).join('\n');}catch(e){ing++;}
+  }
+  allData.unshift(...fichas);desM=desM.filter(m=>!ids.has(m.id));
+  _optsCache={};markPending('catalogo');buildStats();updateIncompleteCount();updateDupCount();applyFilters();desPinta();
+  const n=fichas.length;
+  txt.textContent=`${n===1?'Añadida 1 historia':'Añadidas '+n+' historias'}, las primeras de la lista en Historias. ${ing?'Este navegador no ha podido traducir '+(ing===1?'una sinopsis':ing+' sinopsis')+': están en inglés.':'Las sinopsis están traducidas por el navegador: dales un repaso.'} Acuérdate de exportar el JSON.`;
+  toast(n===1?'1 historia añadida':n+' historias añadidas','ok');
+}
 
 /* ── COMPLETAR DESDE ANILIST ──
    Busca en AniList las historias a las que les falta algún dato y enseña una propuesta. No cambia nada hasta pulsar «Aplicar lo marcado»,

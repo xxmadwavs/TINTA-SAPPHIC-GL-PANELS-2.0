@@ -5338,7 +5338,7 @@ body.theme-halloween #modalWrap,body.theme-christmas #modalWrap{background:var(-
 .fp .mh-facts{margin:12px 0}
 .fsheet-section.collapsed .fsheet-locked-msg{display:none}
 /* Tarjetas: en móvil, solo el título sobre la portada */
-@media(max-width:640px){#mainContent .card :is(.card-tags,.card-type),#inkGrid .card-tags{display:none}#mainContent .card-title,#inkGrid .card-title{margin-bottom:0}}
+@media(max-width:640px){.card :is(.card-tags,.card-type){display:none}.card .card-title{margin-bottom:0}}
 /* «Ocultar +18» está en la barra de arriba; en móvil, donde vive dentro de «Más», se mantiene también en Filtros */
 @media(min-width:901px){#fsAdultHideRow{display:none}}
 /* Inicio: últimas añadidas */
@@ -5357,6 +5357,39 @@ body.theme-halloween #modalWrap,body.theme-christmas #modalWrap{background:var(-
 /* Inicio: quien aún no tiene nada en su estantería */
 .home-first{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 1.5rem;padding:1.35rem}.home-first[hidden],.home-journey-grid[hidden]{display:none}
 .home-first p{flex:1 1 260px;margin:0;color:var(--gl-text-muted);line-height:1.6}.home-first .home-clean-login{margin:0}
+/* INK CLUB */
+body.in-ink :is(.filter-strip,.mob-filter-bar){display:none!important}
+.ink-cat-tabs{flex-direction:column;gap:8px}.ink-fila{display:flex;flex-wrap:wrap;gap:6px}
+@media(max-width:640px){.ink-fila{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-14px;padding-inline:14px}.ink-fila::-webkit-scrollbar{display:none}.ink-ctab{flex:none}}
+/* Mi estantería: en pantallas estrechas, una fila de pestañas y el buscador */
+.shelf-nav{display:contents}
+@media(max-width:860px){
+ .shelf-sidebar{padding:16px 16px 10px;border-bottom:0;overflow:visible}
+ .shelf-sidebar :is(.shelf-sidebar-sub,.shelf-nav-label,.shelf-back-btn),.shelf-main-title{display:none}
+ .shelf-nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:12px -16px 0;padding-inline:16px}.shelf-nav::-webkit-scrollbar{display:none}
+ .shelf-nav .shelf-nav-item{width:auto;flex:none;margin:0;gap:6px;padding:7px 12px;border-radius:100px;font-size:var(--fs-meta)}
+ .shelf-main{padding-top:6px}.shelf-main-head{margin-bottom:10px}
+ .shelf-toolbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.shelf-toolbar .shelf-search{grid-column:1/-1;width:auto;min-width:0}.shelf-toolbar .shelf-select{min-width:0;width:100%}
+}
+/* Filtros: opciones en botones seguidos; las autoras, que son cientos, siguen en lista */
+.fsheet-opts:not(#fsAutorOpts){flex-direction:row;flex-wrap:wrap;gap:6px;padding:2px 0 14px;max-height:none}
+.fsheet-opts:not(#fsAutorOpts) .fsopt{width:auto;padding:6px 11px;border:1px solid var(--ctl-border);border-radius:100px;font-size:var(--fs-meta);line-height:1.3}
+.fsheet-opts:not(#fsAutorOpts) .fsopt::before{content:none}
+.fsheet-opts:not(#fsAutorOpts) .fsopt.on-teal{background:color-mix(in srgb,var(--neon3) 14%,transparent);border-color:color-mix(in srgb,var(--neon3) 58%,transparent)}
+@media(max-width:600px){.fsheet-opts:not(#fsAutorOpts) .fsopt{padding:8px 13px}}
+/* Inicio con sesión: saludo corto */
+.home-clean-hero.is-in{padding-block:calc(1.4rem + 56px) 1.4rem}
+@media(max-width:639px){.home-clean-hero.is-in{padding-block:calc(1.1rem + 48px) 1.1rem}}
+.is-in :is(.home-clean-eyebrow,.home-clean-sub){display:none}
+.is-in .home-clean-title{margin:0;font-size:clamp(1.5rem,3vw,2.1rem);overflow-wrap:anywhere}
+/* Ruleta: sin hueco antes de girar */
+.ruleta-stage{min-height:0;padding:8px 0 16px}.ruleta-stage:has(.ruleta-die){min-height:120px}
+/* Votar en la ficha */
+.vote-none{padding:4px 0;color:var(--gl-text-muted);font-size:var(--fs-meta)}
+#starsRowM .sstar:not(.lit){color:color-mix(in srgb,var(--gl-text) 38%,transparent)}
+#chilesRowM .schile:not(.lit){opacity:.55;filter:none}#chilesRowM .schile:not(.lit):not(.zero){color:color-mix(in srgb,var(--gl-text) 70%,transparent)}
+#starsRowM .sstar:disabled,#chilesRowM .schile:disabled{cursor:progress}
+.vote-btns-m:not(:has(button)){display:none}
 /* Inicio: ¿Qué te pareció? */
 .home-rate{display:flex;align-items:center;gap:16px;margin:0 clamp(.75rem,1.7vw,1.35rem) clamp(.75rem,1.7vw,1.35rem);padding:12px 16px 12px 12px;border:1px solid color-mix(in srgb,var(--hc-accent) 40%,transparent);border-radius:var(--hc-r);background:var(--hc-soft)}
 .home-rate[hidden]{display:none}
@@ -5507,12 +5540,13 @@ function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria
      HOME VIEW — se muestra/oculta según activeSec === 'home'
 ══════════════════════════════════════════════════════════ -->
 <div id="homeView" aria-labelledby="homeHeading">
-  <section class="home-clean-hero" aria-label="Bienvenida">
+  <section class="home-clean-hero" id="homeHero" aria-label="Bienvenida">
     <p class="home-clean-eyebrow">Tinta Sapphic · GL Panels</p>
     <h1 class="home-clean-title" id="homeHeading">Tu próxima historia <em>te&nbsp;espera.</em></h1>
     <p class="home-clean-sub">Explora manga, manhwa y manhua Girls Love, descubre nuevas historias y encuentra tu próxima lectura favorita.</p>
     <button type="button" class="home-clean-login" id="homeLoginCta" onclick="openAuthModal()">Entrar</button>
   </section>
+  <script>try { if (Object.keys(localStorage).some(k => /^sb-.*-auth-token$/.test(k))) document.getElementById('homeHero').classList.add('is-in'); } catch (e) {} /* con sesión guardada, la cabecera sale ya corta */</script>
 
   <div class="home-clean-main">
     <section class="home-clean-section home-clean-journey" id="homeJourneySection" aria-labelledby="homeJourneyTitle" hidden>
@@ -5646,8 +5680,9 @@ function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria
     <div class="shelf-sidebar-title">Mi estantería</div>
     <div class="shelf-sidebar-sub">GL PANELS</div>
     <div class="shelf-nav-label">Estanterías</div>
+    <div class="shelf-nav">
     <button class="shelf-nav-item" data-shelf-tab="all" onclick="setShelfTab('all')">
-      <span class="snl">Todas las historias</span><span class="shelf-nav-count" id="snc-all">0</span>
+      <span class="snl">Todas</span><span class="shelf-nav-count" id="snc-all">0</span>
     </button>
     <button class="shelf-nav-item" data-shelf-tab="want" onclick="setShelfTab('want')">
       <span class="snl">Quiero leer</span><span class="shelf-nav-count" id="snc-want">0</span>
@@ -5658,6 +5693,7 @@ function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria
     <button class="shelf-nav-item" data-shelf-tab="read" onclick="setShelfTab('read')">
       <span class="snl">Terminados</span><span class="shelf-nav-count" id="snc-read">0</span>
     </button>
+    </div>
     <button class="shelf-back-btn" onclick="closeShelf()">← Volver al catálogo</button>
   </aside>
   <div class="shelf-main">
@@ -5747,7 +5783,7 @@ function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria
   <div class="logros-modal">
     <button class="logros-modal-x" onclick="closeLogrosModal()">✕</button>
     <div class="logros-modal-body">
-      <div class="logros-modal-title">MIS LOGROS</div>
+      <div class="logros-modal-title">Mis logros</div>
       <p class="logros-modal-sub">Insignias que vas desbloqueando por tu actividad en la comunidad: valoraciones, votos, participación y más.</p>
       <div class="logros-grid" id="logrosGrid"><div class="logros-empty">Cargando…</div></div>
     </div>
@@ -5759,7 +5795,7 @@ function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria
   <div class="ruleta-modal">
     <button class="logros-modal-x" onclick="closeRuletaModal()">✕</button>
     <div class="ruleta-modal-body">
-      <div class="logros-modal-title">RULETA</div>
+      <div class="logros-modal-title">Ruleta</div>
       <p class="logros-modal-sub">Gira y deja que el azar elija tu próxima lectura. Ajusta los filtros para acotar el catálogo antes de girar.</p>
 
       <div class="ruleta-filtros-row" id="ruletaFiltrosRow">
@@ -5790,7 +5826,7 @@ function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria
       </div>
 
       <div class="ruleta-btn-row">
-        <button class="btn-vote-submit ruleta-spin-btn" id="ruletaSpinBtn" onclick="ruletaSpin()">GIRAR</button>
+        <button class="btn-vote-submit ruleta-spin-btn" id="ruletaSpinBtn" onclick="ruletaSpin()">Girar</button>
       </div>
     </div>
   </div>
@@ -5801,7 +5837,7 @@ function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria
   <div class="ruleta-modal" style="max-width:520px">
     <button class="logros-modal-x" onclick="closeCalendarModal()">✕</button>
     <div class="ruleta-modal-body">
-      <div class="logros-modal-title">CALENDARIO DE LECTURA</div>
+      <div class="logros-modal-title">Calendario de lectura</div>
       <p class="logros-modal-sub">Qué leíste cada día: los días que registras en cada ficha y los periodos entre tus fechas de inicio y fin.</p>
       <div id="readingCalendarContainer"></div>
     </div>
@@ -6044,7 +6080,7 @@ function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria
     </div>
     <!-- Género -->
     <div class="fsheet-section" data-field="tag">
-      <div class="fsheet-sec-label"><span class="fsc-left"><span class="fsc-dot"></span>Género <span style="font-size:9px;color:var(--dim);letter-spacing:0;text-transform:none">(multi)</span></span><span class="fsc-chevron">▼</span></div>
+      <div class="fsheet-sec-label"><span class="fsc-left"><span class="fsc-dot"></span>Género</span><span class="fsc-chevron">▼</span></div>
       <div class="fsheet-opts" id="fsTagOpts">
         <button class="fsopt on-pink" data-f="tag" data-v="__all__">Todos</button>
       </div>
@@ -6056,21 +6092,21 @@ function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria
     </div>
     <!-- Subgénero -->
     <div class="fsheet-section" data-field="subgenero">
-      <div class="fsheet-sec-label"><span class="fsc-left"><span class="fsc-dot"></span>Subgénero <span style="font-size:9px;color:var(--dim);letter-spacing:0;text-transform:none">(multi)</span></span><span class="fsc-chevron">▼</span></div>
+      <div class="fsheet-sec-label"><span class="fsc-left"><span class="fsc-dot"></span>Subgénero</span><span class="fsc-chevron">▼</span></div>
       <div class="fsheet-opts" id="fsSubgeneroOpts">
         <button class="fsopt on-pink" data-f="subgenero" data-v="__all__">Todos</button>
       </div>
     </div>
     <!-- Tropes -->
     <div class="fsheet-section" data-field="tropo">
-      <div class="fsheet-sec-label"><span class="fsc-left"><span class="fsc-dot"></span>Tropos <span style="font-size:9px;color:var(--dim);letter-spacing:0;text-transform:none">(multi)</span></span><span class="fsc-chevron">▼</span></div>
+      <div class="fsheet-sec-label"><span class="fsc-left"><span class="fsc-dot"></span>Tropos</span><span class="fsc-chevron">▼</span></div>
       <div class="fsheet-opts" id="fsTropoOpts">
         <button class="fsopt on-pink" data-f="tropo" data-v="__all__">Todos</button>
       </div>
     </div>
     <!-- Personajes -->
     <div class="fsheet-section" data-field="personaje">
-      <div class="fsheet-sec-label"><span class="fsc-left"><span class="fsc-dot"></span>Personajes <span style="font-size:9px;color:var(--dim);letter-spacing:0;text-transform:none">(multi)</span></span><span class="fsc-chevron">▼</span></div>
+      <div class="fsheet-sec-label"><span class="fsc-left"><span class="fsc-dot"></span>Personajes</span><span class="fsc-chevron">▼</span></div>
       <div class="fsheet-opts" id="fsPersonajeOpts">
         <button class="fsopt on-pink" data-f="personaje" data-v="__all__">Todos</button>
       </div>
@@ -6097,7 +6133,7 @@ function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria
     </div>
     <!-- Autor/a -->
     <div class="fsheet-section" data-field="autor">
-      <div class="fsheet-sec-label"><span class="fsc-left"><span class="fsc-dot"></span>Autor/a <span style="font-size:9px;color:var(--dim);letter-spacing:0;text-transform:none">(multi)</span></span><span class="fsc-chevron">▼</span></div>
+      <div class="fsheet-sec-label"><span class="fsc-left"><span class="fsc-dot"></span>Autor/a</span><span class="fsc-chevron">▼</span></div>
       <div class="fsheet-opts" id="fsAutorOpts">
         <button class="fsopt on-pink" data-f="autor" data-v="__all__">Todos</button>
       </div>
@@ -6172,15 +6208,14 @@ function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria
   <div class="ink-header">
     <div>
       <div class="ink-eyebrow">INK <span class="ink-accent">CLUB</span></div>
-      <div class="ink-sub">Lecturas del club · Organizadas por categoría</div>
+      <div class="ink-sub">Las lecturas del club Tinta Sapphic</div>
     </div>
-    <span class="ink-badge">Club Tinta Sapphic</span>
   </div>
   <div class="ink-cat-tabs" id="inkCatTabs">
     <button class="ink-ctab on" data-inkcat="all">Todas</button>
   </div>
   <div class="ink-grid" id="inkGrid"></div>
-  <div class="ink-empty" id="inkEmpty" style="display:none">Sin lecturas del club aún.</div>
+  <div class="ink-empty" id="inkEmpty" style="display:none">No hay lecturas del club con esa combinación.</div>
   <hr class="ink-divider">
 </div>
 
@@ -6913,7 +6948,7 @@ const LOADING_NOTE = '<div style="font-size:12px;color:var(--dim);font-style:ita
 function buildCommunityRowHTML(e) {
   if (publicVotesLoading) return LOADING_NOTE;
   const r = ratingsMap[e.id] || { avg: 0, count: 0 };
-  if (!r.count) return `<div style="font-size:12px;color:var(--dim);font-style:italic;padding:4px 0">Sin valoraciones aún. ¡Sé la primera!</div>`;
+  if (!r.count) return `<div class="vote-none">Sin valoraciones aún. ¡Sé la primera!</div>`;
   const stars = [1,2,3,4,5].map(i => `<span class="sm ${i <= Math.round(r.avg) ? 'on' : 'off'}">★</span>`).join('');
   return `<div class="avg-big-m">${r.avg}</div><div><div class="avg-stars-m">${stars}</div><div class="avg-votes-m">${r.count} valoración${r.count !== 1 ? 'es' : ''}</div></div>`;
 }
@@ -6921,29 +6956,28 @@ function buildVoteSectionHTML(e) {
   if (!currentUser) return `<p class="login-prompt-m">Para votar, <a onclick="closeModal();openAuthModal()">inicia sesión</a>.</p>`;
   if (votesPending()) return LOADING_NOTE;
   const myScore = myRatings[e.id] || 0;
-  const stars = [1,2,3,4,5].map(n => `<button class="sstar${n <= pendingStar ? ' lit' : ''}" data-n="${n}" onclick="selectStar(${n})">★</button>`).join('');
+  const stars = [1,2,3,4,5].map(n => `<button class="sstar${n <= (pendingStar || myScore) ? ' lit' : ''}" data-n="${n}" onclick="selectStar(${n})" aria-label="${n} de 5">★</button>`).join('');
   return `
-    <p class="vote-prompt-m">${myScore ? 'Tu valoración actual: ' + '★'.repeat(myScore) : 'Tu valoración:'}</p>
+    <p class="vote-prompt-m">${myScore ? 'Tu valoración (toca otra estrella para cambiarla)' : 'Toca una estrella para votar'}</p>
     <div class="stars-row-m" id="starsRowM">${stars}</div>
     <div class="vote-btns-m">
-      <button class="btn-vote-submit" id="voteSubmitBtn" onclick="submitVote()" ${pendingStar === 0 ? 'disabled' : ''}>${myScore ? 'ACTUALIZAR' : 'VOTAR'}</button>
-      ${myScore ? '<button class="btn-vote-del" id="voteDelBtn" onclick="deleteVote()">Eliminar</button>' : ''}
+      ${myScore ? '<button class="btn-vote-del" id="voteDelBtn" onclick="deleteVote()">Quitar mi voto</button>' : ''}
     </div>
     <div class="vote-feedback-m" id="voteFeedbackM"></div>`;
 }
 function attachStarEvents() {
   document.querySelectorAll('#starsRowM .sstar').forEach(btn => {
     btn.addEventListener('mouseenter', () => lightStars(+btn.dataset.n));
-    btn.addEventListener('mouseleave', () => lightStars(pendingStar));
+    btn.addEventListener('mouseleave', () => lightStars(pendingStar || (activeModalItem && myRatings[activeModalItem.id]) || 0));
   });
 }
 function lightStars(n) {
   document.querySelectorAll('#starsRowM .sstar').forEach(b => b.classList.toggle('lit', +b.dataset.n <= n));
 }
 function selectStar(n) {
+  if (activeModalItem && myRatings[activeModalItem.id] === n) return; // ya es su voto
   pendingStar = n; lightStars(n);
-  const btn = document.getElementById('voteSubmitBtn');
-  if (btn) btn.disabled = false;
+  submitVote();
 }
 // Guarda (o cambia) la valoración de la usuaria y actualiza la media en pantalla. Devuelve { error }.
 async function saveRating(id, score) {
@@ -6962,30 +6996,25 @@ async function saveRating(id, score) {
 }
 async function submitVote() {
   if (!SB_READY || !currentUser || pendingStar === 0 || !activeModalItem) return;
-  const submitBtn = document.getElementById('voteSubmitBtn');
-  const delBtn    = document.getElementById('voteDelBtn');
-  if (submitBtn) submitBtn.disabled = true;
-  if (delBtn)    delBtn.disabled    = true;
-  const { error } = await withBusy([submitBtn], () => saveRating(activeModalItem.id, pendingStar));
+  const item = activeModalItem, btns = document.querySelectorAll('#voteSection button'), fb = document.getElementById('voteFeedbackM');
+  btns.forEach(b => { b.disabled = true; }); // sin dobles toques mientras se guarda
+  if (fb) fb.textContent = 'Guardando…';
+  const { error } = await saveRating(item.id, pendingStar);
   if (error) {
-    const fb = document.getElementById('voteFeedbackM');
-    if (fb) fb.textContent = 'Error al guardar.';
-    if (submitBtn) submitBtn.disabled = false;
-    if (delBtn)    delBtn.disabled    = false;
+    btns.forEach(b => { b.disabled = false; });
+    if (activeModalItem === item) { pendingStar = 0; lightStars(myRatings[item.id] || 0); }
+    if (fb) fb.textContent = 'No se ha podido guardar. Prueba otra vez.';
     return;
   }
-  const fb = document.getElementById('voteFeedbackM');
-  if (fb) fb.textContent = '✓ Valoración guardada';
-  setTimeout(refreshVoteSection, 400);
+  if (fb) fb.textContent = 'Voto guardado';
+  if (activeModalItem === item) setTimeout(refreshVoteSection, 900);
 }
 async function deleteVote() {
   if (!SB_READY || !currentUser || !myRatings[activeModalItem.id]) return;
-  const submitBtn = document.getElementById('voteSubmitBtn');
-  const delBtn    = document.getElementById('voteDelBtn');
-  if (submitBtn) submitBtn.disabled = true;
+  const delBtn = document.getElementById('voteDelBtn');
   if (delBtn)    delBtn.disabled    = true;
   const { error } = await withBusy([delBtn], () => sb.from('ratings').delete().eq('user_id', currentUser.id).eq('manga_id', activeModalItem.id));
-  if (error) { if (submitBtn) submitBtn.disabled = false; if (delBtn) delBtn.disabled = false; return; }
+  if (error) { if (delBtn) delBtn.disabled = false; return; }
   const r        = ratingsMap[activeModalItem.id];
   const oldScore = myRatings[activeModalItem.id];
   if (r.count <= 1) delete ratingsMap[activeModalItem.id];
@@ -7029,7 +7058,7 @@ async function loadMySpicy() {
 function buildSpicyCommunityRowHTML(e) {
   if (publicVotesLoading) return LOADING_NOTE;
   const r = spicyMap[e.id] || { avg: 0, count: 0 };
-  if (!r.count) return `<div style="font-size:12px;color:var(--dim);font-style:italic;padding:4px 0">Sin votos de nivel spicy aún. ¡Sé la primera!</div>`;
+  if (!r.count) return `<div class="vote-none">Sin votos de nivel spicy aún. ¡Sé la primera!</div>`;
   const rounded = Math.round(r.avg);
   const chiles = rounded === 0
     ? `<span class="cm off">${ic('flame')}</span>`
@@ -7040,22 +7069,22 @@ function buildSpicyVoteSectionHTML(e) {
   if (!currentUser) return `<p class="login-prompt-m">Para votar el nivel spicy, <a onclick="closeModal();openAuthModal()">inicia sesión</a>.</p>`;
   if (votesPending()) return LOADING_NOTE;
   const myScore = mySpicyVotes.hasOwnProperty(e.id) ? mySpicyVotes[e.id] : null;
-  const zeroBtn = `<button class="schile zero${pendingSpicy === 0 ? ' lit' : ''}" data-s="0" title="${SPICY_LABELS[0]}" onclick="selectSpicy(0)">Sin spicy</button>`;
-  const chiles = [1,2,3,4,5].map(n => `<button class="schile${n <= pendingSpicy ? ' lit' : ''}" data-s="${n}" title="${SPICY_LABELS[n]}" onclick="selectSpicy(${n})">${ic('flame')}</button>`).join('');
+  const spSel = pendingSpicy >= 0 ? pendingSpicy : (myScore === null ? -1 : myScore);
+  const zeroBtn = `<button class="schile zero${spSel === 0 ? ' lit' : ''}" data-s="0" title="${SPICY_LABELS[0]}" onclick="selectSpicy(0)">Sin spicy</button>`;
+  const chiles = [1,2,3,4,5].map(n => `<button class="schile${n <= spSel ? ' lit' : ''}" data-s="${n}" title="${SPICY_LABELS[n]}" aria-label="${SPICY_LABELS[n]}" onclick="selectSpicy(${n})">${ic('flame')}</button>`).join('');
   return `
-    <p class="vote-prompt-m">${myScore !== null ? 'Tu voto actual: ' + SPICY_LABELS[myScore] : 'Tu voto de nivel spicy:'}</p>
+    <p class="vote-prompt-m">${myScore !== null ? 'Tu voto: ' + SPICY_LABELS[myScore] : 'Toca una llama para votar'}</p>
     <div class="chiles-row-m" id="chilesRowM">${zeroBtn}${chiles}</div>
     <div class="spicy-unknown-note">0 = sin contenido sexual · 5 = muy explícito</div>
     <div class="vote-btns-m" style="margin-top:8px">
-      <button class="btn-vote-submit" id="spicySubmitBtn" onclick="submitSpicyVote()" ${pendingSpicy < 0 ? 'disabled' : ''}>${myScore !== null ? 'ACTUALIZAR' : 'VOTAR'}</button>
-      ${myScore !== null ? '<button class="btn-vote-del" id="spicyDelBtn" onclick="deleteSpicyVote()">Eliminar</button>' : ''}
+      ${myScore !== null ? '<button class="btn-vote-del" id="spicyDelBtn" onclick="deleteSpicyVote()">Quitar mi voto</button>' : ''}
     </div>
     <div class="vote-feedback-m" id="spicyFeedbackM"></div>`;
 }
 function attachSpicyEvents() {
   document.querySelectorAll('#chilesRowM .schile').forEach(btn => {
     btn.addEventListener('mouseenter', () => _paintChiles(+btn.dataset.s));
-    btn.addEventListener('mouseleave', () => _paintChiles(pendingSpicy));
+    btn.addEventListener('mouseleave', () => _paintChiles(pendingSpicy >= 0 ? pendingSpicy : miSpicy()));
   });
 }
 function _paintChiles(n) {
@@ -7064,49 +7093,40 @@ function _paintChiles(n) {
     b.classList.toggle('lit', v === 0 ? n === 0 : (v <= n && n > 0));
   });
 }
+function miSpicy() { return activeModalItem && mySpicyVotes.hasOwnProperty(activeModalItem.id) ? mySpicyVotes[activeModalItem.id] : -1; }
 function selectSpicy(n) {
+  if (miSpicy() === n) return; // ya es su voto
   pendingSpicy = n; _paintChiles(n);
-  const btn = document.getElementById('spicySubmitBtn');
-  if (btn) btn.disabled = false;
+  submitSpicyVote();
 }
 async function submitSpicyVote() {
   if (!SB_READY || !currentUser || pendingSpicy < 0 || !activeModalItem) return;
-  const submitBtn = document.getElementById('spicySubmitBtn');
-  const delBtn    = document.getElementById('spicyDelBtn');
-  if (submitBtn) submitBtn.disabled = true;
-  if (delBtn)    delBtn.disabled    = true;
-  const existing = mySpicyVotes.hasOwnProperty(activeModalItem.id) ? mySpicyVotes[activeModalItem.id] : undefined;
-  const { error } = await withBusy([submitBtn], () => existing !== undefined
-    ? sb.from('spicy_votes').update({ score: pendingSpicy }).eq('user_id', currentUser.id).eq('manga_id', activeModalItem.id)
-    : sb.from('spicy_votes').insert({ user_id: currentUser.id, manga_id: activeModalItem.id, score: pendingSpicy }));
+  const item = activeModalItem, score = pendingSpicy, btns = document.querySelectorAll('#spicyVoteSection button'), fb = document.getElementById('spicyFeedbackM');
+  btns.forEach(b => { b.disabled = true; });
+  if (fb) fb.textContent = 'Guardando…';
+  const existing = mySpicyVotes.hasOwnProperty(item.id) ? mySpicyVotes[item.id] : undefined;
+  const { error } = await (existing !== undefined
+    ? sb.from('spicy_votes').update({ score }).eq('user_id', currentUser.id).eq('manga_id', item.id)
+    : sb.from('spicy_votes').insert({ user_id: currentUser.id, manga_id: item.id, score }));
   if (error) {
-    const fb = document.getElementById('spicyFeedbackM');
-    if (fb) fb.textContent = 'Error al guardar.';
-    if (submitBtn) submitBtn.disabled = false;
-    if (delBtn)    delBtn.disabled    = false;
+    btns.forEach(b => { b.disabled = false; });
+    if (activeModalItem === item) { pendingSpicy = -1; _paintChiles(miSpicy()); }
+    if (fb) fb.textContent = 'No se ha podido guardar. Prueba otra vez.';
     return;
   }
-  const r = spicyMap[activeModalItem.id] || { avg: 0, count: 0 };
-  const oldScore = existing !== undefined ? existing : 0;
-  const newCount = existing !== undefined ? r.count : r.count + 1;
-  const newAvg   = existing !== undefined
-    ? (r.avg * r.count - oldScore + pendingSpicy) / newCount
-    : (r.avg * r.count + pendingSpicy) / newCount;
-  spicyMap[activeModalItem.id] = { avg: Math.round(newAvg * 10) / 10, count: newCount };
-  mySpicyVotes[activeModalItem.id] = pendingSpicy;
-  refreshCardSpicyBadge(activeModalItem.id);
-  const fb = document.getElementById('spicyFeedbackM');
-  if (fb) fb.textContent = '✓ Voto guardado';
-  setTimeout(refreshSpicySection, 400);
+  const r = spicyMap[item.id] || { avg: 0, count: 0 }, count = existing !== undefined ? r.count : r.count + 1;
+  spicyMap[item.id] = { avg: Math.round((r.avg * r.count - (existing || 0) + score) / count * 10) / 10, count };
+  mySpicyVotes[item.id] = score;
+  refreshCardSpicyBadge(item.id);
+  if (fb) fb.textContent = 'Voto guardado';
+  if (activeModalItem === item) setTimeout(refreshSpicySection, 900);
 }
 async function deleteSpicyVote() {
   if (!SB_READY || !currentUser || !activeModalItem || !mySpicyVotes.hasOwnProperty(activeModalItem.id)) return;
-  const submitBtn = document.getElementById('spicySubmitBtn');
-  const delBtn    = document.getElementById('spicyDelBtn');
-  if (submitBtn) submitBtn.disabled = true;
+  const delBtn = document.getElementById('spicyDelBtn');
   if (delBtn)    delBtn.disabled    = true;
   const { error } = await withBusy([delBtn], () => sb.from('spicy_votes').delete().eq('user_id', currentUser.id).eq('manga_id', activeModalItem.id));
-  if (error) { if (submitBtn) submitBtn.disabled = false; if (delBtn) delBtn.disabled = false; return; }
+  if (error) { if (delBtn) delBtn.disabled = false; return; }
   const r        = spicyMap[activeModalItem.id];
   const oldScore = mySpicyVotes[activeModalItem.id];
   if (!r || r.count <= 1) delete spicyMap[activeModalItem.id];
@@ -7893,7 +7913,9 @@ async function withBusy(btns, fn) {
 }
 
 // INK CLUB state
-let inkCat = 'all'; // active ink club category
+let inkCat = 'all', inkAnio = 'all'; // INK CLUB: tipo y año elegidos
+const inkCats = e => e.ink_categories || [e.seccion];
+const inkMatch = e => (inkCat === 'all' || inkCats(e).includes(inkCat)) && (inkAnio === 'all' || inkCats(e).includes(inkAnio));
 
 // ── URL STATE ─────────────────────────────────────────────
 /* ── FASE 6.4: contexto del catálogo (URL + history.state) ──────────────
@@ -8439,6 +8461,10 @@ function homeRender() {
   if (!el('homeView')) return;
   const loggedIn = !!currentUser;
   const cta = el('homeLoginCta'); if (cta) cta.hidden = loggedIn;
+  el('homeHero').classList.toggle('is-in', loggedIn);
+  el('homeHeading').innerHTML = loggedIn
+    ? `Hola, <em>${esc((currentUser.user_metadata && currentUser.user_metadata.telegram) || (currentUser.email || '').split('@')[0])}</em>`
+    : 'Tu próxima historia <em>te&nbsp;espera.</em>';
   const byId = new Map(allData.map(e => [String(e.id), e]));
 
   const journey = el('homeJourneySection');
@@ -8961,7 +8987,7 @@ function updateAuthGatedUI() {
 
 // ── INK CLUB ──────────────────────────────────────────────
 function getInkData() {
-  return allData.filter(e => e.ink_club);
+  return allData.filter(e => e.ink_club && !(hideAdult && e.adult));
 }
 function getInkCategories() {
   const cats = new Set();
@@ -8981,21 +9007,18 @@ function renderInkClub() {
     section.classList.remove('visible');
   }
 
-  const cats = getInkCategories();
-  const tabsEl = document.getElementById('inkCatTabs');
-  tabsEl.innerHTML = `<button class="ink-ctab on" data-inkcat="all">Todas <span style="opacity:.5;font-size:10px">${inkData.length}</span></button>` +
-    cats.map(c => {
-      const count = inkData.filter(e => (e.ink_categories||[e.seccion]).includes(c)).length;
-      return `<button class="ink-ctab" data-inkcat="${esc(c)}">${esc(c)} <span style="opacity:.5;font-size:10px">${count}</span></button>`;
-    }).join('');
-  tabsEl.querySelectorAll('.ink-ctab').forEach(btn => {
-    btn.classList.toggle('on', btn.dataset.inkcat === inkCat);
-    btn.addEventListener('click', () => {
-      inkCat = btn.dataset.inkcat;
-      tabsEl.querySelectorAll('.ink-ctab').forEach(b => b.classList.toggle('on', b.dataset.inkcat === inkCat));
-      renderInkGrid();
-    });
-  });
+  // Dos filas independientes: año del club y tipo de obra
+  const cats = getInkCategories(), tabsEl = document.getElementById('inkCatTabs');
+  const fila = (k, todas, vals, sel) => vals.length ? `<div class="ink-fila">` + ['all', ...vals].map(c =>
+    `<button class="ink-ctab${c === sel ? ' on' : ''}" data-ink="${k}" data-v="${esc(c)}">${c === 'all' ? todas : esc(c)} <span style="opacity:.5;font-size:10px">${c === 'all' ? inkData.length : inkData.filter(e => inkCats(e).includes(c)).length}</span></button>`).join('') + '</div>' : '';
+  const esAnio = c => /^\d{4}$/.test(c), tipos = cats.filter(c => !esAnio(c));
+  tabsEl.innerHTML = fila('anio', 'Todos los años', cats.filter(esAnio).reverse(), inkAnio) +
+    fila('cat', 'Todos los tipos', [...tipos.filter(c => c !== 'Sin Clasificación'), ...tipos.filter(c => c === 'Sin Clasificación')], inkCat);
+  tabsEl.querySelectorAll('.ink-ctab').forEach(btn => btn.addEventListener('click', () => {
+    if (btn.dataset.ink === 'anio') inkAnio = btn.dataset.v; else inkCat = btn.dataset.v;
+    btn.parentElement.querySelectorAll('.ink-ctab').forEach(b => b.classList.toggle('on', b === btn));
+    renderInkGrid();
+  }));
 
   renderInkGrid();
 
@@ -9006,8 +9029,7 @@ function renderInkClub() {
 
 function renderInkGrid() {
   const inkData = getInkData();
-  const filtered = inkCat === 'all' ? inkData :
-    inkData.filter(e => (e.ink_categories||[e.seccion]).includes(inkCat));
+  const filtered = inkData.filter(inkMatch);
   const grid = document.getElementById('inkGrid');
   const empty = document.getElementById('inkEmpty');
   if (!filtered.length) {
@@ -9028,7 +9050,6 @@ function renderInkGrid() {
     d.innerHTML = `
       ${coverHtml}
       <div class="card-topleft">
-        <span class="ink-club-badge">INK</span>
         ${estadoCardBadgeHTML(e.estado)}
       </div>
       <div class="card-topright">
@@ -10526,7 +10547,8 @@ function focusAfterChip(id, i, cleared) {
 
 document.querySelectorAll('.js-sort').forEach(s => s.addEventListener('change', () => { activeSort = s.value; onFsheetChange(); }));
 function updateMobBar() {
-  document.querySelectorAll('.js-sort').forEach(s => { s.value = activeSort; s.parentElement.hidden = activeSec === 'ink_club'; });
+  document.querySelectorAll('.js-sort').forEach(s => { s.value = activeSort; });
+  document.body.classList.toggle('in-ink', activeSec === 'ink_club'); // INK CLUB tiene sus propios botones: sin barra de filtros
   renderActiveFilters();
 }
 
@@ -10635,7 +10657,7 @@ function updateFsheetApplyBtn() {
   // Mismo total que la cuadrícula: incluye la pestaña de sección activa.
   // INK CLUB no aplica los filtros del catálogo: cuenta las obras que su cuadrícula muestra (según su categoría).
   const n = activeSec === 'ink_club'
-    ? getInkData().filter(e => inkCat === 'all' || (e.ink_categories || [e.seccion]).includes(inkCat)).length
+    ? getInkData().filter(inkMatch).length
     : allData.filter(e => matches(e) && (activeSec === 'all' || e.seccion === activeSec)).length;
   btn.textContent = n > 0 ? `Ver ${n} resultado${n === 1 ? '' : 's'}` : 'Sin resultados';
   btn.classList.toggle('no-results', n === 0);

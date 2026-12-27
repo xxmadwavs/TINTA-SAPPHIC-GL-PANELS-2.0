@@ -4770,14 +4770,14 @@ body.hide-adult .card[data-adult="1"] .adult-chip { gap: 2px; padding-inline: 5p
 .t10m-meta .adult-chip { padding: 1px 5px; font-size: var(--fs-badge); min-width: 0; }
 .ruleta-result-flags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
 
-/* Móvil (rejilla de 3 columnas): estado solo icono, texto accesible para lectores de pantalla */
+/* Móvil (rejilla de 3 columnas): estado solo con su palabra; en la selección de temporada, solo el icono */
 @media (max-width: 600px) {
   .card-estado { padding: 2px 5px; max-width: calc(100% - 50px); }
   body.hide-adult .card[data-adult="1"] .card-estado { max-width: calc(100% - 50px); }
-  .card-estado:not(.e-other) .estado-lbl {
-    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
-    overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
-  }
+  .card-estado .estado-ico { display: none; }
+  .card .card-estado { text-transform: none; letter-spacing: 0; padding-inline: 4px; max-width: calc(100% - 40px); }
+  .card .card-topleft .card-estado { max-width: 100%; }
+  .season-coll-grid .card-estado .estado-ico { display: inline-flex; }
   .adult-chip { min-width: 0; padding: 1px 5px; font-size: var(--fs-badge); }
 }
 
@@ -5337,6 +5337,26 @@ body.theme-halloween #modalWrap,body.theme-christmas #modalWrap{background:var(-
 .fp-side .modal-read-link .olink-host{grid-row:2}.fp-side .modal-read-link .olink-host::before{content:none}.fp-side .modal-read-link .olink-ico{grid-column:2;grid-row:1/3;align-self:center}
 .fp .mh-facts{margin:12px 0}
 .fsheet-section.collapsed .fsheet-locked-msg{display:none}
+/* Tarjetas: en móvil, solo el título sobre la portada */
+@media(max-width:640px){#mainContent .card :is(.card-tags,.card-type),#inkGrid .card-tags{display:none}#mainContent .card-title,#inkGrid .card-title{margin-bottom:0}}
+/* «Ocultar +18» está en la barra de arriba; en móvil, donde vive dentro de «Más», se mantiene también en Filtros */
+@media(min-width:901px){#fsAdultHideRow{display:none}}
+/* Inicio: últimas añadidas */
+.home-new-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem}.home-new-head .home-next-btn{flex:none}
+.home-new-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1rem .75rem;padding:clamp(.8rem,1.7vw,1.35rem)}
+.home-new-item{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;min-width:0;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
+.home-new-item .home-cover{width:100%;transition:border-color .18s}.home-new-item:hover .home-cover{border-color:var(--hc-accent)}
+.home-new-item .adult-chip{position:absolute;top:6px;right:6px;z-index:2}
+.home-new-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:.45rem;font:600 .8rem/1.3 var(--font-ui);color:var(--gl-text)}
+.home-new-item small{color:var(--gl-text-muted);font:400 .7rem var(--font-ui)}
+@media(max-width:759px){.home-new-list{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:.8rem;scrollbar-width:none;gap:.6rem}.home-new-list::-webkit-scrollbar{display:none}.home-new-item{flex:0 0 112px;scroll-snap-align:start}}
+/* Ordenar, junto al número de historias (en móvil, junto a «Filtros») */
+.sort-lbl{display:inline-flex;align-items:center;gap:6px;flex:none;color:var(--gl-text-muted);font:500 var(--fs-label) var(--font-ui);white-space:nowrap}.sort-lbl[hidden]{display:none}
+.sort-lbl .shelf-select{padding:6px 8px;border-radius:var(--ctl-radius-sm,8px);color:var(--gl-text);min-height:34px}
+.mob-filter-bar .sort-lbl{font-size:0;gap:0}.mob-filter-bar .sort-lbl .shelf-select{border-radius:100px;padding:6px 10px}
+/* Inicio: quien aún no tiene nada en su estantería */
+.home-first{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 1.5rem;padding:1.35rem}.home-first[hidden],.home-journey-grid[hidden]{display:none}
+.home-first p{flex:1 1 260px;margin:0;color:var(--gl-text-muted);line-height:1.6}.home-first .home-clean-login{margin:0}
 /* Inicio: ¿Qué te pareció? */
 .home-rate{display:flex;align-items:center;gap:16px;margin:0 clamp(.75rem,1.7vw,1.35rem) clamp(.75rem,1.7vw,1.35rem);padding:12px 16px 12px 12px;border:1px solid color-mix(in srgb,var(--hc-accent) 40%,transparent);border-radius:var(--hc-r);background:var(--hc-soft)}
 .home-rate[hidden]{display:none}
@@ -5500,6 +5520,10 @@ function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria
         <p class="home-clean-kicker">Tu espacio personal</p>
         <h2 id="homeJourneyTitle">Tu recorrido</h2>
       </div>
+      <div class="home-first" id="homeFirst" hidden>
+        <p>Aquí verás lo que estás leyendo, lo último que has terminado y lo siguiente.</p>
+        <button type="button" class="home-clean-login" onclick="navExplore()">Elegir mi primera historia</button>
+      </div>
       <div class="home-journey-grid" id="homeJourneyGrid">
         <section class="home-journey-piece home-journey-previous" aria-labelledby="homePreviousTitle">
           <p class="home-journey-label" id="homePreviousTitle">Anterior</p>
@@ -5518,6 +5542,15 @@ function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria
         </section>
       </div>
       <div class="home-rate" id="homeRate" aria-live="polite" hidden></div>
+    </section>
+
+    <section class="home-clean-section" id="homeNewSection" aria-labelledby="homeNewTitle" hidden>
+      <div class="home-clean-section-head home-new-head">
+        <div><p class="home-clean-kicker">Recién llegadas al catálogo</p>
+        <h2 id="homeNewTitle">Últimas añadidas</h2></div>
+        <button type="button" class="home-next-btn" onclick="navExplore()">Ver todo</button>
+      </div>
+      <div class="home-new-list" id="homeNewList"></div>
     </section>
 
     <section class="home-clean-section home-clean-explore" aria-labelledby="homeExploreTitle">
@@ -5614,7 +5647,7 @@ function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria
     <div class="shelf-sidebar-sub">GL PANELS</div>
     <div class="shelf-nav-label">Estanterías</div>
     <button class="shelf-nav-item" data-shelf-tab="all" onclick="setShelfTab('all')">
-      <span class="snl">Todos los libros</span><span class="shelf-nav-count" id="snc-all">0</span>
+      <span class="snl">Todas las historias</span><span class="shelf-nav-count" id="snc-all">0</span>
     </button>
     <button class="shelf-nav-item" data-shelf-tab="want" onclick="setShelfTab('want')">
       <span class="snl">Quiero leer</span><span class="shelf-nav-count" id="snc-want">0</span>
@@ -5629,7 +5662,7 @@ function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria
   </aside>
   <div class="shelf-main">
     <div class="shelf-main-head">
-      <div class="shelf-main-title" id="shelfMainTitle">Todos los libros</div>
+      <div class="shelf-main-title" id="shelfMainTitle">Todas las historias</div>
       <div class="shelf-main-count" id="shelfMainCount"></div>
     </div>
     <div class="shelf-toolbar">
@@ -5841,8 +5874,6 @@ function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria
       <span class="ft-arrow">▼</span>
     </button>
 
-    <div class="filter-sep"></div>
-
   <!-- legacy per-field dropdowns kept in DOM (hidden) for existing JS bindings -->
   <div class="legacy-fdrops">
     <!-- Estado dropdown -->
@@ -5890,7 +5921,7 @@ function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria
 
     <!-- Tropes dropdown (populated dynamically) -->
     <div class="fdrop" id="dropTropo">
-      <span class="fval" id="valTropo">Tropes</span>
+      <span class="fval" id="valTropo">Tropos</span>
       <span class="arrow">▼</span>
       <div class="drop-panel" id="panelTropo">
         <div class="dopt on-pink" data-f="tropo" data-v="__all__">Todos</div>
@@ -5963,18 +5994,8 @@ function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria
 
   </div><!-- /legacy-fdrops -->
 
-    <!-- +18 toggle (ocultar) -->
-    <button class="adult-pill-btn" id="adultPillBtn">
-      <span class="tog"></span>
-      <span id="adultPillLbl">Ocultar +18</span>
-    </button>
-
-    <!-- Solo +18 toggle -->
-    <button class="adult-pill-btn" id="onlyAdultBtn" style="border-color:rgba(255,71,163,0.3)">
-      <span id="onlyAdultLbl">Solo +18</span>
-    </button>
-
     <span class="filter-count" id="filterCount"></span>
+    <label class="sort-lbl">Ordenar <select class="shelf-select js-sort" aria-label="Ordenar las historias"><option value="recent">Recientes</option><option value="rating">Más valoradas</option><option value="spicy">Más spicy</option><option value="az">A–Z</option></select></label>
   </div>
   <!-- FASE 6.3: filtros activos (escritorio); misma función que el móvil y la hoja -->
   <div class="active-filters" id="activeFilters" role="group" aria-label="Filtros activos"></div>
@@ -5986,6 +6007,7 @@ function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria
     <span class="mfb-icon"><svg class="ic" aria-hidden="true"><use href="#i-filter"/></svg></span> Filtros
     <span class="mob-active-dot" id="mobActiveDot"></span>
   </button>
+  <label class="sort-lbl">Ordenar <select class="shelf-select js-sort" aria-label="Ordenar las historias"><option value="recent">Recientes</option><option value="rating">Más valoradas</option><option value="spicy">Más spicy</option><option value="az">A–Z</option></select></label>
   <div id="mobActiveChips" role="group" aria-label="Filtros activos" style="display:contents"></div>
 </div>
 
@@ -6041,7 +6063,7 @@ function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria
     </div>
     <!-- Tropes -->
     <div class="fsheet-section" data-field="tropo">
-      <div class="fsheet-sec-label"><span class="fsc-left"><span class="fsc-dot"></span>Tropes <span style="font-size:9px;color:var(--dim);letter-spacing:0;text-transform:none">(multi)</span></span><span class="fsc-chevron">▼</span></div>
+      <div class="fsheet-sec-label"><span class="fsc-left"><span class="fsc-dot"></span>Tropos <span style="font-size:9px;color:var(--dim);letter-spacing:0;text-transform:none">(multi)</span></span><span class="fsc-chevron">▼</span></div>
       <div class="fsheet-opts" id="fsTropoOpts">
         <button class="fsopt on-pink" data-f="tropo" data-v="__all__">Todos</button>
       </div>
@@ -6109,15 +6131,6 @@ function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria
       </div>
     </div>
     <!-- Orden -->
-    <div class="fsheet-section no-accordion" data-field="sort">
-      <div class="fsheet-sec-label"><span class="fsc-left"><span class="fsc-dot"></span>Ordenar por</span><span class="fsc-chevron">▼</span></div>
-      <div class="fsheet-opts single" id="fsSortOpts">
-        <button class="fsopt on" data-f="sort" data-v="recent">Recientes</button>
-        <button class="fsopt" data-f="sort" data-v="rating">Más valorados</button>
-        <button class="fsopt" data-f="sort" data-v="spicy">Más spicy</button>
-        <button class="fsopt" data-f="sort" data-v="az">A–Z</button>
-      </div>
-    </div>
     <!-- Toggles +18 -->
     <div class="fsheet-toggles">
       <div class="fsheet-toggle-row" id="fsAdultHideRow">
@@ -6240,7 +6253,7 @@ let activeModalItem = null;
 let authModeState = 'login';
 
 // ── SPICY (nivel spicy votado por la comunidad) ────────────
-const SPICY_LABELS = ['0/5 Sin Steam','1/5 Mini Steam','2/5 Soft Steam','3/5 Spicy Light','4/5 Spicy','5/5 Infernal'];
+const SPICY_LABELS = ['0/5 Sin spicy','1/5 Mini Steam','2/5 Soft Steam','3/5 Spicy Light','4/5 Spicy','5/5 Infernal'];
 let spicyMap     = {};   // { manga_id: { avg, count } }
 let mySpicyVotes = {};   // { manga_id: score }
 let pendingSpicy = -1;
@@ -7027,7 +7040,7 @@ function buildSpicyVoteSectionHTML(e) {
   if (!currentUser) return `<p class="login-prompt-m">Para votar el nivel spicy, <a onclick="closeModal();openAuthModal()">inicia sesión</a>.</p>`;
   if (votesPending()) return LOADING_NOTE;
   const myScore = mySpicyVotes.hasOwnProperty(e.id) ? mySpicyVotes[e.id] : null;
-  const zeroBtn = `<button class="schile zero${pendingSpicy === 0 ? ' lit' : ''}" data-s="0" title="${SPICY_LABELS[0]}" onclick="selectSpicy(0)">Sin steam</button>`;
+  const zeroBtn = `<button class="schile zero${pendingSpicy === 0 ? ' lit' : ''}" data-s="0" title="${SPICY_LABELS[0]}" onclick="selectSpicy(0)">Sin spicy</button>`;
   const chiles = [1,2,3,4,5].map(n => `<button class="schile${n <= pendingSpicy ? ' lit' : ''}" data-s="${n}" title="${SPICY_LABELS[n]}" onclick="selectSpicy(${n})">${ic('flame')}</button>`).join('');
   return `
     <p class="vote-prompt-m">${myScore !== null ? 'Tu voto actual: ' + SPICY_LABELS[myScore] : 'Tu voto de nivel spicy:'}</p>
@@ -7153,7 +7166,7 @@ function renderReadDoneModal() {
   const autorStr = autores.join(', ');
   const coverHtml = coverImgHTML('rd', e.imagen, '', { title: e.titulo });
   const starBtns = [1,2,3,4,5].map(n => `<button class="sstar${n <= rdStar ? ' lit' : ''}" data-n="${n}" onclick="rdSelectStar(${n})">★</button>`).join('');
-  const zeroBtn = `<button class="schile zero${rdSpicy === 0 ? ' lit' : ''}" data-s="0" title="${SPICY_LABELS[0]}" onclick="rdSelectSpicy(0)">Sin steam</button>`;
+  const zeroBtn = `<button class="schile zero${rdSpicy === 0 ? ' lit' : ''}" data-s="0" title="${SPICY_LABELS[0]}" onclick="rdSelectSpicy(0)">Sin spicy</button>`;
   const chiles = [1,2,3,4,5].map(n => `<button class="schile${n <= rdSpicy && rdSpicy > 0 ? ' lit' : ''}" data-s="${n}" title="${SPICY_LABELS[n]}" onclick="rdSelectSpicy(${n})">${ic('flame')}</button>`).join('');
   body.innerHTML = `
     <div class="rd-eyebrow">He terminado de leer</div>
@@ -7306,7 +7319,7 @@ function buildShelfSectionHTML(e) {
   if (!currentUser) return `
       <div class="rating-locked-box">
         <div class="rlb-icon"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></div>
-        <p>Tu estantería personal es solo para personas registradas.<br><a onclick="closeModal();openAuthModal()">Inicia sesión</a> para guardar tu progreso.</p>
+        <p><a onclick="closeModal();openAuthModal()">Inicia sesión</a> para guardarla en tu estantería, votar y ver los tropos, los personajes y lo que opina la comunidad.</p>
       </div>`;
   const cur = myReadingStatus[e.id];
   const dates = myReadingDates[e.id] || {};
@@ -7419,7 +7432,7 @@ let shelfQ = '';
 let shelfSeccion = 'all';
 let shelfSort = 'titulo';
 
-const SHELF_TAB_LABELS = { all: 'Todos los libros', want: 'Quiero leer', reading: 'Leyendo', read: 'Terminados' };
+const SHELF_TAB_LABELS = { all: 'Todas las historias', want: 'Quiero leer', reading: 'Leyendo', read: 'Terminados' };
 
 function buildShelfSeccionOptions() {
   const sel = document.getElementById('shelfSeccionSel');
@@ -7504,7 +7517,7 @@ function renderShelfView() {
 
   const items = sortShelfItems(shelfEntries());
 
-  document.getElementById('shelfMainTitle').textContent = SHELF_TAB_LABELS[shelfTab] || 'Todos los libros';
+  document.getElementById('shelfMainTitle').textContent = SHELF_TAB_LABELS[shelfTab] || 'Todas las historias';
 
   // FASE 8.2: sin catálogo o sin datos personales todavía no se puede saber si la estantería está vacía → skeleton
   const _shelfGrid = document.getElementById('shelfGrid');
@@ -7631,8 +7644,7 @@ function estadoInfo(raw) {
   if (Object.prototype.hasOwnProperty.call(ESTADO_INFO, txt)) return ESTADO_INFO[txt];
   return { key:'other', icon:'', label: txt };
 }
-// Badge sobre portada (tarjetas): icono siempre; el texto se ve en pantallas anchas
-// y queda accesible (title + texto oculto visualmente) en móvil.
+// Badge sobre portada (tarjetas): icono y texto en pantallas anchas; en móvil, solo el texto.
 function estadoCardBadgeHTML(raw) {
   const s = estadoInfo(raw);
   if (!s) return '';
@@ -8332,6 +8344,10 @@ function homeJourneyRender(byId) {
   const dateOf = (id, f) => (myReadingDates[id] && myReadingDates[id][f]) || '';
   const el = id => document.getElementById(id);
 
+  // Estantería vacía: una sola invitación en lugar de tres cajas sin nada
+  const vacia = !personalLoading && !entries.length;
+  el('homeFirst').hidden = !vacia; el('homeJourneyGrid').hidden = vacia;
+
   // Leyendo ahora
   const reading = entries.filter(x => x.st === 'reading')
     .sort((a, b) => dateOf(b.id, 'start_date').localeCompare(dateOf(a.id, 'start_date')) || String(a.e.titulo).localeCompare(String(b.e.titulo), 'es'));
@@ -8436,6 +8452,11 @@ function homeRender() {
   if (his) his.hidden = !loggedIn;
   const meta = el('homeExploreLibraryMeta');
   if (meta) meta.textContent = entries.length + (entries.length === 1 ? ' título en tu biblioteca' : ' títulos en tu biblioteca');
+
+  // Últimas añadidas: el JSON va de la más nueva a la más antigua, igual que el orden «Recientes»
+  const nuevas = allData.filter(e => !hideAdult || !e.adult).slice(0, 12);
+  el('homeNewSection').hidden = !nuevas.length;
+  el('homeNewList').innerHTML = nuevas.map(e => `<button type="button" class="home-new-item" data-home-open="${esc(String(e.id))}" aria-label="Abrir la ficha de ${esc(e.titulo)}">${homeCover(e)}${e.adult ? adultChipHTML() : ''}<span class="home-new-t">${esc(e.titulo)}</span><small>${esc(e.seccion || '')}</small></button>`).join('');
 
   // Metas de las tarjetas públicas
   const inkData = allData.filter(e => e.ink_club);
@@ -8646,8 +8667,8 @@ function buildTropoFilter() {
 function updateTropoDropUI() {
   const hasTropo = fTropos.length > 0;
   const lbl = hasTropo
-    ? fTropos.length === 1 ? tagLabel(fTropos[0]) : `${fTropos.length} tropes`
-    : 'Tropes';
+    ? fTropos.length === 1 ? tagLabel(fTropos[0]) : `${fTropos.length} tropos`
+    : 'Tropos';
   updateDropLabel('dropTropo', 'valTropo', lbl, hasTropo, 'on-pink');
   const panel = document.getElementById('panelTropo');
   if (panel) panel.querySelectorAll('.dopt').forEach(o => {
@@ -9017,7 +9038,7 @@ function renderInkGrid() {
       <div class="card-info">
         ${shelfBadge}
         <div class="card-title">${esc(e.titulo)}</div>
-        <div class="card-tags">${(e.tags||[]).slice(0,3).map(t=>`<span class="ctag">${esc(tagLabel(t))}</span>`).join('')}</div>
+        <div class="card-tags">${(e.tags||[]).slice(0,2).map(t=>`<span class="ctag">${esc(tagLabel(t))}</span>`).join('')}</div>
       </div>
       ${ratingsMap[e.id] ? `<div class="card-avg"><span class="cstar">★</span>${ratingsMap[e.id].avg}</div>` : ''}
       ${spicyMap[e.id] && spicyMap[e.id].avg > 0 ? `<div class="card-spicy">${ic('flame')} ${spicyMap[e.id].avg}/5</div>` : ''}`;
@@ -9043,11 +9064,6 @@ function applyStateToUI() {
   if (hideAdult) {
     document.getElementById('adultBtn').classList.add('active');
     document.getElementById('adultLbl').textContent = '+18 oculto';
-    document.getElementById('adultPillBtn').classList.add('on');
-    document.getElementById('adultPillLbl').textContent = '+18 oculto';
-  }
-  if (fOnlyAdult) {
-    document.getElementById('onlyAdultBtn').classList.add('on');
   }
   if (activeSort !== 'recent') {
     const label = activeSort === 'rating' ? 'Más valorados' : activeSort === 'spicy' ? 'Más spicy' : 'A–Z';
@@ -9324,8 +9340,8 @@ function renderSections(resetPages, opts) {
     document.getElementById('emptyState').classList.remove('show');
     return;
   }
-  // opts.search: la llamada viene solo de escribir en el buscador; INK CLUB y la
-  // colección de temporada no dependen de la consulta, así que no se reconstruyen.
+  // opts.search: la llamada viene solo de escribir en el buscador; INK CLUB
+  // no depende de la consulta, así que no se reconstruye.
   const fromSearch = !!(opts && opts.search);
   if (fromSearch) document.body.classList.remove('show-top10'); // buscar desde el Top 10 lleva a los resultados
   syncAdultProtection();
@@ -9344,8 +9360,8 @@ function renderSections(resetPages, opts) {
   // INK CLUB section: show only on 'all' and 'ink_club' — renderInkClub handles visibility
   if (!fromSearch) {
     renderInkClub();
-    seasonRenderCollection(); // colección de temporada (solo con un tema activo)
   }
+  seasonRenderCollection(); // colección de temporada (solo con un tema activo y sin filtros)
 
   // FASE 6.5.2: contadores que dependen solo del estado (pestañas, insignia «Filtros» y botón «Ver N»),
   // también cuando el render no viene de onFsheetChange (+18, «Solo +18», cambio de pestaña, búsqueda).
@@ -9513,7 +9529,7 @@ function buildCard(e, bgColor, opts) {
   d.dataset.id = e.id;
   if (e.adult) d.dataset.adult = '1';   // el desenfoque lo aplica el CSS con body.hide-adult
 
-  const tags = (e.tags||[]).slice(0,3).map(t =>
+  const tags = (e.tags||[]).slice(0,2).map(t =>
     `<span class="ctag${t.toLowerCase()==='erotica'?' adult':''}">${esc(tagLabel(t))}</span>`).join('');
 
   const coverHtml = coverImgHTML('card', e.imagen, e.titulo, { adult: e.adult, bg: bgColor, title: e.titulo });
@@ -9683,7 +9699,6 @@ function openModal(e, isRefresh) {
   // Solo se pinta cada bloque si el campo real tiene contenido. Tropes y personajes siguen reservados a personas registradas.
   const asArr = v => Array.isArray(v) ? v.filter(Boolean) : (v ? [v] : []);
   const mhChip = (txt, kind, go, val) => `<button type="button" class="mtag mh-tag mh-tag--${kind}" data-go="${go}" data-v="${esc(String(val === undefined ? txt : val))}">${esc(txt)}</button>`;
-  const mhLocked = what => `<div class="modal-extra-locked">${ic('lock')} ${what} solo para personas registradas. <a onclick="closeModal();openAuthModal()">Inicia sesión</a></div>`;
   const mhGroup = (label, chips) => chips ? `<div class="mh-tag-group"><div class="mh-tag-label">${label}</div><div class="mh-chips">${chips}</div></div>` : '';
   const mhBlock = (cls, title, inner) => inner ? `<section class="mh-block mh-block--${cls}" aria-label="${title}"><h3 class="mh-block-title">${title}</h3>${inner}</section>` : '';
 
@@ -9695,19 +9710,18 @@ function openModal(e, isRefresh) {
   const tagsInner =
     mhGroup('Géneros', (e.tags || []).map(t => mhChip(tagLabel(t), String(t).toLowerCase() === 'erotica' ? 'adult' : 'genre', 'tag', t)).join('')) +
     mhGroup('Subgéneros', asArr(e.subgeneros).filter(t => !generos.has(searchNorm(t))).map(t => mhChip(tagLabel(t), 'sub', 'sub', t)).join('')) +
-    (tropoArr.length ? (currentUser ? mhGroup('Tropes', tropoArr.map(t => mhChip(tagLabel(t), 'trope', 'trope', t)).join('')) : mhLocked('Los tropes están disponibles')) : '');
-  const tagsHTML = mhBlock('tags', 'Tags', tagsInner);
+    (currentUser ? mhGroup('Tropos', tropoArr.map(t => mhChip(tagLabel(t), 'trope', 'trope', t)).join('')) : '');
+  const tagsHTML = mhBlock('tags', 'Etiquetas', tagsInner);
 
   const altArr = asArr(e.titulos_alt);
   const altHTML = mhBlock('alt', 'Títulos alternativos', altArr.length ? `<ul class="mh-alt-list">${altArr.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '');
 
   const dinArr = asArr(e.dinamica_pareja), ideArr = asArr(e.identidad_genero), edaArr = asArr(e.edad_protagonistas);
-  const persHTML = mhBlock('chars', 'Protagonistas', (persArr.length || dinArr.length || ideArr.length || edaArr.length) ? (currentUser ?
+  const persHTML = mhBlock('chars', 'Protagonistas', currentUser ?
     mhGroup('Personajes', persArr.map(t => mhChip(tagLabel(t), 'char', 'char', t)).join('')) +
     mhGroup('Dinámica de pareja', dinArr.map(t => mhChip(t, 'trope', 'dinamica')).join('')) +
     mhGroup('Identidad', ideArr.map(t => mhChip(t, 'char', 'identidad')).join('')) +
-    mhGroup('Edad', edaArr.map(t => mhChip(t, 'info', 'edad')).join(''))
-    : mhLocked('Los personajes, la dinámica y la edad están disponibles')) : '');
+    mhGroup('Edad', edaArr.map(t => mhChip(t, 'info', 'edad')).join('')) : '');
 
   const infoRow = (label, chips) => chips ? `<div class="mh-info-row"><div class="mh-tag-label">${label}</div><div class="mh-chips">${chips}</div></div>` : '';
   const infoHTML = mhBlock('info', 'Información adicional',
@@ -9735,28 +9749,20 @@ function openModal(e, isRefresh) {
           <div class="modal-cw-tags">${e.advertencias.map(a => `<span class="cw-tag">${esc(a)}</span>`).join('')}</div>
         </div>` : ''}
         ${detailsHTML ? `<div class="mh-details">${detailsHTML}</div>` : ''}
-    <div class="rating-spicy-row">
+    ${currentUser ? `<div class="rating-spicy-row">
       <div class="rating-block rating-block-half">
         <div class="rating-block-title">Valoraciones de la comunidad</div>
-        ${currentUser ? `
+
         <div class="community-row" id="communityRow">${buildCommunityRowHTML(e)}</div>
-        <div id="voteSection">${buildVoteSectionHTML(e)}</div>` : `
-        <div class="rating-locked-box">
-          <div class="rlb-icon"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></div>
-          <p>Las valoraciones son solo para personas registradas.<br><a onclick="closeModal();openAuthModal()">Inicia sesión</a> para verlas y votar.</p>
-        </div>`}
+        <div id="voteSection">${buildVoteSectionHTML(e)}</div>
       </div>
       <div class="rating-block rating-block-half">
         <div class="rating-block-title">Nivel spicy (comunidad)</div>
-        ${currentUser ? `
+
         <div class="spicy-community-row" id="spicyCommunityRow">${buildSpicyCommunityRowHTML(e)}</div>
-        <div id="spicyVoteSection">${buildSpicyVoteSectionHTML(e)}</div>` : `
-        <div class="rating-locked-box">
-          <div class="rlb-icon"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></div>
-          <p>El nivel spicy es solo para personas registradas.<br><a onclick="closeModal();openAuthModal()">Inicia sesión</a> para verlo y votar.</p>
-        </div>`}
+        <div id="spicyVoteSection">${buildSpicyVoteSectionHTML(e)}</div>
       </div>
-    </div>
+    </div>` : ''}
       </div>
     </div>
     ${(() => { const sim = getSimilarBooks(e); return sim.length ? `
@@ -10157,22 +10163,6 @@ function bindEvents() {
     toggleAdult();
   });
 
-  // Filter bar adult pill
-  document.getElementById('adultPillBtn').addEventListener('click', () => {
-    toggleAdult();
-  });
-  document.getElementById('onlyAdultBtn').addEventListener('click', () => {
-    fOnlyAdult = !fOnlyAdult;
-    if (fOnlyAdult) hideAdult = false; // can't hide and show-only at same time
-    document.getElementById('onlyAdultBtn').classList.toggle('on', fOnlyAdult);
-    // sync hideAdult UI
-    document.getElementById('adultBtn').classList.toggle('active', hideAdult);
-    document.getElementById('adultLbl').textContent = hideAdult ? '+18 oculto' : '+18 visible';
-    document.getElementById('adultPillBtn').classList.toggle('on', hideAdult);
-    document.getElementById('adultPillLbl').textContent = hideAdult ? '+18 oculto' : 'Ocultar +18';
-    onFsheetChange(); // FASE 6.5.3
-  });
-
   // Category tabs
   document.getElementById('catTabs').addEventListener('click', e => {
     const tab = e.target.closest('[data-sec]');
@@ -10284,15 +10274,11 @@ function bindEvents() {
 
 function toggleAdult() {
   hideAdult = !hideAdult;
-  if (hideAdult) { fOnlyAdult = false; document.getElementById('onlyAdultBtn').classList.remove('on'); }
+  if (hideAdult) fOnlyAdult = false;
   // sync topbar btn
   const ab = document.getElementById('adultBtn');
   ab.classList.toggle('active', hideAdult);
   document.getElementById('adultLbl').textContent = hideAdult ? '+18 oculto' : '+18 visible';
-  // sync filter pill
-  const pb = document.getElementById('adultPillBtn');
-  pb.classList.toggle('on', hideAdult);
-  document.getElementById('adultPillLbl').textContent = hideAdult ? '+18 oculto' : 'Ocultar +18';
   onFsheetChange(); // FASE 6.5.3
 }
 
@@ -10453,7 +10439,6 @@ function syncFsheetState() {
     if (o.dataset.v === '__all__') o.className = 'fsopt' + (fAutor.length === 0 ? ' on-pink' : '');
     else o.className = 'fsopt' + (fAutor.includes(o.dataset.v) ? ' on-pink' : '');
   });
-  applyOpts(document.getElementById('fsSortOpts'), 'sort', activeSort, 'on');
   const fsAnioOptsEl = document.getElementById('fsAnioOpts');
   if (fsAnioOptsEl) applyOpts(fsAnioOptsEl, 'anio', String(fAnio), 'on');
   document.getElementById('fsAdultHideTog').classList.toggle('on', hideAdult);
@@ -10489,10 +10474,6 @@ function activeFilterChips() {
   if (fAnio !== 'all') add('anio', 'Año', String(fAnio), 'mob-chip-estado', () => { fAnio = 'all'; });
   if (hideAdult) add('adult', '+18', 'Ocultar +18', 'mob-chip-adult', () => { hideAdult = false; });
   if (fOnlyAdult) add('adult', '+18', 'Solo +18', 'mob-chip-adult', () => { fOnlyAdult = false; });
-  if (activeSort !== 'recent') {
-    const l = activeSort === 'rating' ? 'Más valorados' : activeSort === 'spicy' ? 'Más spicy' : activeSort === 'az' ? 'A–Z' : activeSort;
-    add('orden', 'Orden', l, 'mob-chip-sort', () => { activeSort = 'recent'; });
-  }
   return chips;
 }
 
@@ -10543,11 +10524,15 @@ function focusAfterChip(id, i, cleared) {
   if (target && target.focus && !target.disabled) target.focus();
 }
 
-function updateMobBar() { renderActiveFilters(); }
+document.querySelectorAll('.js-sort').forEach(s => s.addEventListener('change', () => { activeSort = s.value; onFsheetChange(); }));
+function updateMobBar() {
+  document.querySelectorAll('.js-sort').forEach(s => { s.value = activeSort; s.parentElement.hidden = activeSec === 'ink_club'; });
+  renderActiveFilters();
+}
 
 // ── FILTROS badge + per-section active dots + accordion ──────
 function countActiveFilters() {
-  return activeFilterChips().length; // incluye +18 y orden (antes la insignia no contaba el +18)
+  return activeFilterChips().length; // incluye +18 (antes la insignia no lo contaba)
 }
 
 function fsheetFieldHasActive(field) {
@@ -10562,7 +10547,6 @@ function fsheetFieldHasActive(field) {
     case 'anio': return fAnio !== 'all';
     case 'demo': return fDemo !== 'all';
     case 'shelf': return fShelf !== 'all';
-    case 'sort': return activeSort !== 'recent';
     default: return !!(fX[field] && fX[field].length);
   }
 }
@@ -10639,9 +10623,6 @@ function syncFilterUI() { // etiquetas, hoja, chips e insignia a partir del esta
   // adult UI sync
   document.getElementById('adultBtn').classList.toggle('active', hideAdult);
   document.getElementById('adultLbl').textContent = hideAdult ? '+18 oculto' : '+18 visible';
-  document.getElementById('adultPillBtn').classList.toggle('on', hideAdult);
-  document.getElementById('adultPillLbl').textContent = hideAdult ? '+18 oculto' : 'Ocultar +18';
-  document.getElementById('onlyAdultBtn').classList.toggle('on', fOnlyAdult);
   syncFsheetState();
   updateMobBar();
   updateFiltersTrigger();
@@ -10680,18 +10661,17 @@ function bindFsheetEvents() {
   });
 
   // Option buttons (estado, demo, sub, sort, shelf, anio — tag/subgenero/tropo/personaje/autor handled by their own build*Filter)
-  ['fsEstadoOpts','fsDemoOpts','fsSubOpts','fsSortOpts','fsShelfOpts','fsAnioOpts'].forEach(id => {
+  ['fsEstadoOpts','fsDemoOpts','fsSubOpts','fsShelfOpts','fsAnioOpts'].forEach(id => {
     document.getElementById(id).addEventListener('click', e => {
       const opt = e.target.closest('.fsopt');
       if (!opt) return;
       const f = opt.dataset.f, v = opt.dataset.v;
-      const clsMap = { estado: 'on', demo: 'on', sub: 'on-teal', sort: 'on', shelf: 'on', anio: 'on' };
+      const clsMap = { estado: 'on', demo: 'on', sub: 'on-teal', shelf: 'on', anio: 'on' };
       document.getElementById(id).querySelectorAll('.fsopt').forEach(o => o.className = 'fsopt');
       opt.classList.add(clsMap[f]);
       if (f === 'estado') fEstado = v;
       if (f === 'demo')   fDemo   = v;
       if (f === 'sub')    fSub    = v;
-      if (f === 'sort')   activeSort = v;
       if (f === 'shelf')  fShelf  = v;
       if (f === 'anio')   fAnio   = v;
       onFsheetChange();
@@ -11202,11 +11182,12 @@ function seasonCard(e) {
   return buildCard(e, pal[0]);
 }
 
+function seasonConFiltros() { return !!fQ || activeFilterChips().some(c => !(c.kind === 'adult' && hideAdult)); }
 function seasonRenderCollection() {
   const sec = document.getElementById('seasonCollection');
   const cfg = SEASON_COLLECTION[SEASON];
   if (!sec || !cfg) return;
-  const visible = (activeSec === 'all') ? seasonVisibleItems() : [];
+  const visible = (activeSec === 'all' && !seasonConFiltros()) ? seasonVisibleItems() : [];
   const coll = visible.filter(e => seasonIsMatch(e, cfg));
   const pool = cfg.fillGaps ? visible : coll; // de dónde pueden salir las 3 de la vista previa
   if (!pool.length) { sec.classList.remove('on'); return; }
@@ -11279,7 +11260,7 @@ var MODAL_DATA = {
       '<p style="font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:1rem">La idea es simple: que ning\u00fan manga GL quede sin descubrir. Aqu\u00ed encontrar\u00e1s obras de todo tipo \u2014 romance, fantas\u00eda, drama, slice of life \u2014 con filtros por g\u00e9nero, estado, idioma e idioma original para que encuentres exactamente lo que buscas.</p>',
       '<p style="font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:1.25rem">El cat\u00e1logo se mantiene activo gracias a la comunidad. Si detectas un error, quieres sugerir un t\u00edtulo o simplemente quieres saludar, puedes encontrarnos en X.</p>',
       '<div style="margin-bottom:1.25rem;padding:12px 14px;background:var(--surface2);border-radius:10px;border-left:2px solid var(--neon3)"><div style="font-size:10.5px;font-weight:700;color:var(--neon3);letter-spacing:.1em;margin-bottom:6px">SOBRE EL CONTENIDO</div><p style="font-size:12.5px;color:var(--muted);line-height:1.75;margin:0 0 .6rem"><strong style="color:var(--paper)">GL Panels no aloja, distribuye ni permite la descarga de ning\u00fan manga o manhwa.</strong> Es un cat\u00e1logo informativo que redirige a las plataformas oficiales de publicaci\u00f3n.</p><p style="font-size:12.5px;color:var(--muted);line-height:1.75;margin:0 0 .6rem">Las portadas y datos de cada t\u00edtulo (sinopsis, autor\u00eda, g\u00e9neros) se recopilan de fuentes p\u00fablicas y sitios informativos sobre manga y manhwa, con fines exclusivamente de catalogaci\u00f3n y descubrimiento \u2014 igual que har\u00eda cualquier directorio o base de datos de obras. Todo el contenido pertenece a sus respectivas autoras y editoriales.</p><p style="font-size:12.5px;color:var(--muted);line-height:1.75;margin:0">Si eres titular de derechos de alguna portada o dato y quieres que se corrija, actualice o retire, cont\u00e1ctanos y lo resolveremos de inmediato.</p></div>',
-      '<div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:1.25rem"><span style="font-size:11px;padding:3px 10px;border-radius:20px;border:1px solid var(--neon);color:var(--neon);font-weight:600;opacity:.85">&#10022; Hecho con amor</span><span style="font-size:11px;padding:3px 10px;border-radius:20px;border:1px solid var(--neon2);color:var(--neon2);font-weight:600;opacity:.85">&#127800; 100% GL &amp; Yuri</span><span style="font-size:11px;padding:3px 10px;border-radius:20px;border:1px solid var(--neon3);color:var(--neon3);font-weight:600;opacity:.85">&#128214; Manga &middot; Manhwa &middot; Manhua</span><span style="font-size:11px;padding:3px 10px;border-radius:20px;border:1px solid var(--neon);color:var(--neon);font-weight:600;opacity:.85">&#127757; T\u00edtulos de todo el mundo</span></div>'
+      '<div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:1.25rem"><span style="font-size:11px;padding:3px 10px;border-radius:20px;border:1px solid var(--neon);color:var(--neon);font-weight:600;opacity:.85">&#10022; Hecho con amor</span><span style="font-size:11px;padding:3px 10px;border-radius:20px;border:1px solid var(--neon2);color:var(--neon2);font-weight:600;opacity:.85">100% GL &amp; Yuri</span><span style="font-size:11px;padding:3px 10px;border-radius:20px;border:1px solid var(--neon3);color:var(--neon3);font-weight:600;opacity:.85">Manga &middot; Manhwa &middot; Manhua</span><span style="font-size:11px;padding:3px 10px;border-radius:20px;border:1px solid var(--neon);color:var(--neon);font-weight:600;opacity:.85">T\u00edtulos de todo el mundo</span></div>'
     ]
   },
   privacidad: {
@@ -11349,7 +11330,7 @@ document.addEventListener('keydown', function(e) {
     links = links.filter(function(l) { return l && typeof safeHttpUrl === 'function' && safeHttpUrl(l.url); });
     if (!links.length) return;
     row.innerHTML = links.map(function(l) {
-      return '<a href="' + esc(l.url.trim()) + '" target="_blank" rel="noopener noreferrer" class="hv-footer-link">&#128279; ' + esc(l.label || safeHttpUrl(l.url).host) + '</a>';
+      return '<a href="' + esc(l.url.trim()) + '" target="_blank" rel="noopener noreferrer" class="hv-footer-link">' + esc(l.label || safeHttpUrl(l.url).host) + '</a>';
     }).join('');
     zone.style.display = 'block';
   }

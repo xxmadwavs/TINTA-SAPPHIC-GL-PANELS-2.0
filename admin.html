@@ -2038,6 +2038,13 @@ body.light :is(.sel,.fsel){background-image:url("data:image/svg+xml,%3Csvg xmlns
   .stat-card{padding:10px 8px;text-align:center}.stat-n{font-size:1.45rem}.stat-l{font-size:.68rem;line-height:1.25}
   .adm-tab{padding:10px 6px;font-size:var(--fs-small)}.adm-tab-n{margin-left:2px}
 }
+.cpa-lista{display:grid;gap:8px;margin-bottom:10px}.cpa-lista:empty{display:none}
+.cpa-bar{position:sticky;top:55px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;background:var(--cmp-surface-2);border:1px solid var(--cmp-border-strong);border-radius:var(--cmp-r-card)}
+.cpa-bar span{flex:1 1 140px;font-size:var(--fs-small)}
+.cpa-item{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:10px 24px;padding:12px 16px;background:var(--cmp-surface);border:1px solid var(--cmp-border);border-radius:var(--cmp-r-card)}
+.cpa-t small{display:block;margin-top:3px;color:var(--gl-text-muted);font-size:var(--fs-meta)}.cpa-t a{color:var(--info)}.cpa-t .cpa-duda{color:var(--warning)}
+.cpa-c{display:grid;gap:5px;align-content:start}.cpa-c .chk{align-items:flex-start}.cpa-c .chk input{margin-top:3px;flex:none}.cpa-c b{font-weight:var(--fw-medium);color:var(--gl-text-muted)}
+@media(max-width:640px){.cpa-item{grid-template-columns:1fr}.cpa-bar{position:static}}
 </style>
 </head>
 <body>
@@ -2186,6 +2193,11 @@ body.light :is(.sel,.fsel){background-image:url("data:image/svg+xml,%3Csvg xmlns
       <label class="tb-btn"><svg class="ic" aria-hidden="true"><use href="#i-merge"/></svg> Combinar JSON<input type="file" accept=".json" id="combineFile" hidden></label>
     </div>
     <div class="dat-row">
+      <div><h2>Completar desde AniList</h2><p id="cpaTxt">Busca clasificación, país, tropos y otros datos que faltan. Tú decides qué se aplica.</p></div>
+      <button class="tb-btn" id="cpaBtn" onclick="cpaBusca()">Buscar lo que falta</button>
+    </div>
+    <div class="cpa-lista" id="cpaLista" onchange="cpaCuenta()"></div>
+    <div class="dat-row">
       <div><h2>Comprobar todas las portadas</h2><p id="covCheckTxt">Prueba las portadas una a una y te deja solo las que no cargan.</p></div>
       <button class="tb-btn" id="covCheckBtn" onclick="comprobarPortadas()"><svg class="ic" aria-hidden="true"><use href="#i-img"/></svg> Comprobar</button>
     </div>
@@ -2267,7 +2279,7 @@ body.light :is(.sel,.fsel){background-image:url("data:image/svg+xml,%3Csvg xmlns
               <div class="cov-box"><img id="covThumb" class="cov-thumb" alt="Vista previa de la portada" referrerpolicy="no-referrer"><span class="cov-none">Sin portada</span></div>
               <div class="cov-side">
                 <label class="flbl" for="fImagen">Dirección de la portada</label>
-                <input type="url" id="fImagen" class="finput" placeholder="https://…">
+                <input type="text" id="fImagen" class="finput" placeholder="https://…" autocomplete="off" spellcheck="false">
                 <div class="fhint" id="covHint" role="status"></div>
                 <button type="button" class="tb-btn" onclick="buscarPortada()">Buscar portada en AniList</button>
               </div>
@@ -2663,8 +2675,7 @@ function pegarFicha(){
 // ── TAG NORMALIZATION ─────────────────────────────────────
 const TAG_NORMALIZE_MAP = {
   'slice of life':'Slice of Life','slice_of_life':'Slice of Life','slice of like':'Slice of Life',
-  'vida_escolar':'Escolar','vida escolar':'Escolar',
-  'historico':'Histórica','histórico':'Histórica','historica':'Histórica','histórica':'Histórica',
+    'historico':'Histórica','histórico':'Histórica','historica':'Histórica','histórica':'Histórica',
   'horro':'Horror','vamipiras':'Vampiras','vampiras':'Vampiras',
   'psicologico':'Psicológico','psicológico':'Psicológico',
   'accion':'Acción','acción':'Acción','fantasia':'Fantasía','fantasía':'Fantasía',
@@ -2939,7 +2950,7 @@ function covHTML(e){
 }
 document.addEventListener('error',ev=>{
   const i=ev.target;if(!(i instanceof HTMLImageElement)||!i.dataset.cov)return;
-  if(!i.dataset.px&&/^https?:/.test(i.src)){i.dataset.px='1';i.src='https://wsrv.nl/?w=200&output=webp&url='+encodeURIComponent(i.getAttribute('src'));return;}
+  if(!i.dataset.px&&/^https?:/.test(i.getAttribute('src'))){i.dataset.px='1';i.src='https://wsrv.nl/?w=200&output=webp&url='+encodeURIComponent(i.getAttribute('src'));return;}
   markBroken(i.dataset.cov);i.remove();
 },true);
 
@@ -3130,7 +3141,7 @@ function saveEntry(){
   let _changed=true;
   if(editingId){
     const i=allData.findIndex(x=>x.id===editingId);
-    if(i>=0){_changed=_stableStr(allData[i])!==_stableStr(entry);allData[i]=entry;}else _changed=false;
+    if(i>=0){if(allData[i].imagen_origen&&allData[i].imagen===entry.imagen)entry.imagen_origen=allData[i].imagen_origen;_changed=_stableStr(allData[i])!==_stableStr(entry);allData[i]=entry;}else _changed=false;
     // Si se cambió la imagen, quitar de la lista de rotas
     brokenIds.delete(editingId);
   }
@@ -3508,6 +3519,82 @@ async function cpRetomar(id){
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cpFichaCopia();if(cpT)cpEscribe();}});
 
+/* ── COMPLETAR DESDE ANILIST ──
+   Busca en AniList las historias a las que les falta algún dato y enseña una propuesta. No cambia nada hasta pulsar «Aplicar lo marcado»,
+   y solo rellena campos vacíos. Ocho historias por consulta y una consulta cada 2 segundos, que es lo que admite AniList. */
+let cpaProp=[],cpaPara=false;
+const CPA={content_rating:'Clasificación',pais_cultura:'País',tropos:'Tropos',autor:'Autora',anio_inicio:'Año',capitulos_totales:'Capítulos',demografico:'Demográfico',titulos_alt:'Títulos alternativos'};
+const cpaVacio=(e,k)=>{const v=e[k];return Array.isArray(v)?!v.length:!v;};
+function cpaFalta(e){return Object.keys(CPA).filter(k=>cpaVacio(e,k)&&(k!=='capitulos_totales'||e.estado==='Finalizado')&&(k!=='demografico'||e.seccion==='Manga'));}
+const cpaN=t=>String(t||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'');
+function cpaPropuesta(e,m){
+  const f=cpaFalta(e),p={},tags=[...m.genres,...m.tags.filter(t=>t.rank>=60&&!t.isMediaSpoiler).map(t=>t.name)],pon=(k,v)=>{if(f.includes(k)&&v&&(!Array.isArray(v)||v.length))p[k]=v;};
+  pon('content_rating',m.isAdult||e.adult?'erotica':m.genres.includes('Ecchi')||m.tags.some(t=>t.name==='Nudity'&&t.rank>=50)?'sugestiva':'safe');
+  pon('pais_cultura',AL_PAIS[m.countryOfOrigin]&&[AL_PAIS[m.countryOfOrigin]]);
+  pon('tropos',[...new Set(tags.map(t=>AL_TAGS[t]).filter(x=>x&&x[0]==='trope').map(x=>x[1]))]);
+  pon('autor',[...new Set(m.staff.edges.filter(x=>/story|art|original/i.test(x.role)&&!/assist|translat|letter|touch/i.test(x.role)).map(x=>x.node.name.full))]);
+  pon('anio_inicio',m.startDate.year);
+  if(m.status==='FINISHED')pon('capitulos_totales',m.chapters);
+  pon('demografico',tags.map(t=>AL_DEMO[t]).find(Boolean));
+  pon('titulos_alt',[...new Set([m.title.native,m.title.romaji,m.title.english])].filter(t=>t&&cpaN(t)!==cpaN(e.titulo)));
+  return p;
+}
+async function cpaBusca(){
+  const btn=document.getElementById('cpaBtn'),txt=document.getElementById('cpaTxt');
+  if(btn.dataset.on){cpaPara=true;return;}
+  btn.dataset.on='1';btn.textContent='Parar';cpaPara=false;cpaProp=[];cpaPinta();
+  const cola=allData.filter(e=>cpaFalta(e).length),total=cola.length;let hechas=0,fallo=false;
+  const F='{siteUrl title{romaji english native}synonyms startDate{year}chapters status countryOfOrigin isAdult genres tags{name rank isMediaSpoiler}staff(perPage:6){edges{role node{name{full native}}}}}';
+  while(cola.length&&!cpaPara){
+    const g=cola.splice(0,8),query='query('+g.map((_,i)=>`$q${i}:String`).join(',')+'){'+g.map((_,i)=>`a${i}:Page(perPage:5){media(search:$q${i},type:MANGA,format_not:NOVEL)${F}}`).join('')+'}';
+    let data=null;
+    for(let k=0;k<4&&!data&&!cpaPara;k++){
+      try{const r=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({query,variables:Object.fromEntries(g.map((e,i)=>['q'+i,e.titulo]))})});if(r.ok)data=(await r.json()).data;}catch(err){}
+      if(!data){txt.textContent=`AniList pide esperar un poco… (${hechas} de ${total})`;await new Promise(r=>setTimeout(r,20000));}
+    }
+    if(!data){fallo=!cpaPara;break;}
+    g.forEach((e,i)=>{
+      const nombres=new Set([e.titulo,...(e.titulos_alt||[])].map(cpaN)),pal=t=>cpaN(t);
+      const m=(data['a'+i]&&data['a'+i].media||[]).find(x=>[x.title.romaji,x.title.english,x.title.native,...x.synonyms].some(t=>t&&nombres.has(cpaN(t))));
+      if(!m)return;
+      const cambios=cpaPropuesta(e,m);if(!Object.keys(cambios).length)return;
+      // segura: además del título coincide el año o la autora; si no, sale sin marcar para que la mires
+      const au=(e.autor||[]).map(pal),segura=(e.anio_inicio&&m.startDate.year&&Math.abs(e.anio_inicio-m.startDate.year)<=1)||m.staff.edges.some(x=>[x.node.name.full,x.node.name.native].some(n=>n&&au.some(a=>a.length>2&&(a.includes(pal(n))||pal(n).includes(a)))));
+      cpaProp.push({id:e.id,titulo:e.titulo,m:{t:alTitulo(m),y:m.startDate.year,u:m.siteUrl},cambios,segura:!!segura});
+    });
+    hechas+=g.length;txt.textContent=`Buscadas ${hechas} de ${total}. Propuestas: ${cpaProp.length}.`;
+    if(cola.length)await new Promise(r=>setTimeout(r,2100));
+  }
+  delete btn.dataset.on;btn.textContent='Buscar lo que falta';
+  txt.textContent=(fallo?'AniList ha dejado de responder. ':cpaPara?'Búsqueda parada. ':'')+(cpaProp.length?`${cpaProp.length} historias con propuesta, de ${hechas} buscadas. Revísalas y aplica solo lo que quieras.`:'No hay propuestas nuevas.');
+  cpaPinta();
+}
+const cpaVer=(k,v)=>k==='content_rating'?{safe:'Safe',sugestiva:'Sugestiva',erotica:'Erótica'}[v]:k==='demografico'?v[0].toUpperCase()+v.slice(1):Array.isArray(v)?v.join(', '):v;
+function cpaPinta(){
+  const box=document.getElementById('cpaLista');
+  if(!cpaProp.length){box.innerHTML='';return;}
+  const orden=[...cpaProp].sort((a,b)=>a.segura-b.segura);
+  box.innerHTML=`<div class="cpa-bar"><span id="cpaN"></span><button class="tb-btn" onclick="cpaMarca(true)">Marcar todo</button><button class="tb-btn" onclick="cpaMarca(false)">Desmarcar todo</button><button class="tb-btn tb-pink" onclick="cpaAplica()">Aplicar lo marcado</button></div>`+
+    orden.map(p=>`<article class="cpa-item"><div class="cpa-t"><strong>${esc(p.titulo)}</strong><small>AniList: <a href="${esc(p.m.u)}" target="_blank" rel="noopener">${esc(p.m.t)}</a>${p.m.y?' · '+p.m.y:''}</small>${p.segura?'':`<small class="cpa-duda">${ic('alert')} Solo coincide el título: puede ser otra obra</small>`}</div><div class="cpa-c">${Object.entries(p.cambios).map(([k,v])=>`<label class="chk"><input type="checkbox" data-id="${esc(p.id)}" data-k="${k}"${p.segura?' checked':''}><span><b>${CPA[k]}:</b> ${esc(String(cpaVer(k,v)))}</span></label>`).join('')}</div></article>`).join('');
+  cpaCuenta();
+}
+function cpaMarca(on){document.querySelectorAll('#cpaLista input').forEach(i=>{i.checked=on;});cpaCuenta();}
+function cpaCuenta(){const n=document.querySelectorAll('#cpaLista input:checked').length,el=document.getElementById('cpaN');if(el)el.textContent=n===1?'1 dato marcado':n+' datos marcados';}
+function cpaAplica(){
+  const hechos={};
+  document.querySelectorAll('#cpaLista input:checked').forEach(i=>{
+    const p=cpaProp.find(x=>x.id===i.dataset.id),e=allData.find(x=>x.id===i.dataset.id),k=i.dataset.k;
+    if(!e||!cpaVacio(e,k))return; // si entretanto lo has rellenado tú, se respeta
+    e[k]=p.cambios[k];(hechos[e.id]=hechos[e.id]||[]).push(k);
+  });
+  const n=Object.keys(hechos).length;
+  if(!n){toast('No hay nada marcado','err');return;}
+  cpaProp=cpaProp.map(p=>({...p,cambios:Object.fromEntries(Object.entries(p.cambios).filter(([k])=>!(hechos[p.id]||[]).includes(k)))})).filter(p=>Object.keys(p.cambios).length);
+  _optsCache={};markPending('catalogo');buildStats();updateIncompleteCount();updateDupCount();renderTable();cpaPinta();
+  document.getElementById('cpaTxt').textContent=`Completadas ${n} historias. Acuérdate de exportar el JSON.`;
+  toast(n+(n===1?' historia completada':' historias completadas'),'ok');
+}
+
 /* Comprueba todas las portadas del catálogo y deja en la lista solo las que no cargan */
 async function comprobarPortadas(){
   const btn=document.getElementById('covCheckBtn'),txt=document.getElementById('covCheckTxt'),cola=allData.filter(e=>e.imagen),total=cola.length;
@@ -3613,7 +3700,8 @@ const MANGA_JSON_OPTIONAL_FIELDS={
   advertencias:'string[]',
   dinamica_pareja:'string[]',
   ink_club:'boolean',
-  ink_categories:'string[]'
+  ink_categories:'string[]',
+  imagen_origen:'string'
 };
 
 function _mangaJSONMatchesType(value, expected){

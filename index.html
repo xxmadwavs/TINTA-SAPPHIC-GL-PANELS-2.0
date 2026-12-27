@@ -5296,6 +5296,56 @@ body.show-top10 :is(#mainContent,.season-collection,.filter-strip,.mob-filter-ba
   .tt-item{gap:12px;padding:10px 12px}.tt-pos{width:24px}
   .tt-p1{gap:14px;padding:16px 12px}.tt-p1 .tt-pos{width:28px;font-size:2.4rem}.tt-p1 .tt-cover{width:70px}.tt-p1 .tt-title{font-size:1.4rem}.tt-p1 .tt-avg{font-size:1.1rem}
 }
+/* Ficha a página completa, con la estructura de la de La Estantería */
+#modalWrap{display:none;padding:0;background:var(--gl-bg);-webkit-backdrop-filter:none;backdrop-filter:none;overflow-y:auto;overscroll-behavior:contain}
+body.theme-halloween #modalWrap,body.theme-christmas #modalWrap{background:var(--screen)}
+#modalWrap.open{display:block}
+.fp{position:relative;max-width:1080px;margin:0 auto}
+.fp-bar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;gap:10px;padding:12px 24px;background:var(--screen)}
+.fp-back{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border:1px solid var(--ctl-border);border-radius:var(--ctl-radius);background:none;color:var(--gl-text-secondary);font:var(--fw-medium) var(--fs-small) var(--font-ui);cursor:pointer}
+.fp-back:hover{border-color:var(--ctl-accent);color:var(--gl-text)}
+.fp-back.copied{border-color:var(--success);color:var(--success)}
+.fp .modal-body{padding:14px 24px 60px}
+.fp-grid{display:grid;grid-template-columns:260px minmax(0,1fr);grid-template-areas:"cover head" "cover main" "side main";grid-template-rows:auto min-content 1fr;column-gap:36px}
+.fp-cover{grid-area:cover;margin-bottom:18px}.fp-head{grid-area:head;min-width:0;margin-bottom:20px}.fp-side{grid-area:side;min-width:0}.fp-main{grid-area:main;min-width:0}
+.fp-cover :is(img,.modal-cover-gen){width:100%;height:auto;border-radius:var(--cmp-r-card)}
+.fp-cover .modal-cover-gen .cov-ini{font-size:6rem}
+.fp-sec{font:inherit;font-size:var(--fs-label);font-weight:var(--fw-semibold);cursor:pointer;margin-bottom:12px}
+.fp-title{font-size:clamp(2rem,4vw,3rem);line-height:1.08;overflow-wrap:anywhere}
+.fp-author{margin-top:8px;color:var(--gl-text-muted);font-size:var(--fs-body)}
+.fp-link{padding:0;border:0;background:none;color:var(--gl-text-secondary);font:inherit;text-align:left;cursor:pointer}
+.fp-link:hover{color:var(--ctl-accent-text);text-decoration:underline;text-underline-offset:3px}
+.fp button.mbadge{font-family:var(--font-ui);cursor:pointer}
+.fp [data-go]:is(.mtag,.mbadge,.modal-sec){cursor:pointer;transition:border-color .16s,background-color .16s}
+.fp .mh-chips .mtag[data-go]:hover{border-color:var(--tg-c);background:color-mix(in srgb,var(--tg-c) 20%,transparent)}
+.fp :is(.mbadge,.modal-sec)[data-go]:hover{border-color:var(--gl-text)}
+.fp [data-go]:focus-visible,.fp-back:focus-visible{outline:2px solid var(--ctl-focus);outline-offset:2px}
+.fp .mh-actions{margin:0}
+.fp-side .shelf-btns-row{display:grid;grid-template-columns:1fr}
+.fp .modal-cw-box{margin:0 0 14px}
+.fp .similar-block{margin:34px 0 0;padding-top:24px;border-top:1px solid var(--cmp-border)}
+.fp .similar-title{font:400 1.5rem/1.2 var(--font-display);color:var(--gl-text);margin-bottom:14px}
+@media(min-width:760px){.fp .similar-row{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));overflow:visible}.fp .similar-card{width:auto;flex:none;min-width:0}.fp .similar-cover{width:100%;height:auto}}
+@media(max-width:759px){
+  .fp-bar{padding:8px 14px}.fp .modal-body{padding:8px 14px 40px}
+  .fp-grid{grid-template-columns:112px minmax(0,1fr);grid-template-areas:"cover head" "side side" "main main";grid-template-rows:auto;column-gap:16px}
+  .fp-side{margin-bottom:14px}.fp-title{font-size:1.65rem}.fp-sec{margin-bottom:8px}
+  .fp-side .shelf-btns-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fp-cover .modal-cover-gen .cov-ini{font-size:3.4rem}
+}
+.fp-side .modal-read-link{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 8px}
+.fp-side .modal-read-link .olink-host{grid-row:2}.fp-side .modal-read-link .olink-host::before{content:none}.fp-side .modal-read-link .olink-ico{grid-column:2;grid-row:1/3;align-self:center}
+.fp .mh-facts{margin:12px 0}
+.fsheet-section.collapsed .fsheet-locked-msg{display:none}
+/* Inicio: ¿Qué te pareció? */
+.home-rate{display:flex;align-items:center;gap:16px;margin:0 clamp(.75rem,1.7vw,1.35rem) clamp(.75rem,1.7vw,1.35rem);padding:12px 16px 12px 12px;border:1px solid color-mix(in srgb,var(--hc-accent) 40%,transparent);border-radius:var(--hc-r);background:var(--hc-soft)}
+.home-rate[hidden]{display:none}
+.home-rate-body{min-width:0}
+.home-rate-q{font:400 1.25rem/1.25 var(--font-display);color:var(--gl-text)}
+.home-rate-q .home-reading-t{display:inline;font:inherit;font-style:italic}
+.home-rate-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:6px}
+.home-rate-stars{display:inline-flex;gap:2px}
+.home-rate-msg{font-size:.78rem;color:var(--gl-text-muted)}.home-rate-msg:empty{display:none}
 </style>
 </head>
 <body>
@@ -5323,6 +5373,7 @@ body.show-top10 :is(#mainContent,.season-collection,.filter-strip,.mob-filter-ba
 <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3" /> <circle cx="6" cy="12" r="3" /> <circle cx="18" cy="19" r="3" /> <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /> <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></symbol>
 <symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6" /></symbol>
 <symbol id="i-cal" viewBox="0 0 24 24"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol>
 </defs></svg>
 <script>
 // Icono de línea del sprite de arriba: ic('book') → <svg>. Sustituye a los emojis en toda la web.
@@ -5466,6 +5517,7 @@ function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria
           <div id="homeNextContent" class="home-journey-content" aria-live="polite"><p class="home-journey-empty">Tu próxima lectura aparecerá aquí.</p></div>
         </section>
       </div>
+      <div class="home-rate" id="homeRate" aria-live="polite" hidden></div>
     </section>
 
     <section class="home-clean-section home-clean-explore" aria-labelledby="homeExploreTitle">
@@ -5975,6 +6027,11 @@ function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria
         <button class="fsopt on-pink" data-f="tag" data-v="__all__">Todos</button>
       </div>
     </div>
+    <!-- No quiero ver -->
+    <div class="fsheet-section" data-field="no">
+      <div class="fsheet-sec-label"><span class="fsc-left"><span class="fsc-dot"></span>No quiero ver</span><span class="fsc-chevron">▼</span></div>
+      <div class="fsheet-opts" id="fsx-no"></div>
+    </div>
     <!-- Subgénero -->
     <div class="fsheet-section" data-field="subgenero">
       <div class="fsheet-sec-label"><span class="fsc-left"><span class="fsc-dot"></span>Subgénero <span style="font-size:9px;color:var(--dim);letter-spacing:0;text-transform:none">(multi)</span></span><span class="fsc-chevron">▼</span></div>
@@ -5995,6 +6052,26 @@ function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria
       <div class="fsheet-opts" id="fsPersonajeOpts">
         <button class="fsopt on-pink" data-f="personaje" data-v="__all__">Todos</button>
       </div>
+    </div>
+    <!-- Dinámica de pareja -->
+    <div class="fsheet-section" data-field="dinamica">
+      <div class="fsheet-sec-label"><span class="fsc-left"><span class="fsc-dot"></span>Dinámica de pareja</span><span class="fsc-chevron">▼</span></div>
+      <div class="fsheet-opts" id="fsx-dinamica"></div>
+    </div>
+    <!-- Identidad -->
+    <div class="fsheet-section" data-field="identidad">
+      <div class="fsheet-sec-label"><span class="fsc-left"><span class="fsc-dot"></span>Identidad</span><span class="fsc-chevron">▼</span></div>
+      <div class="fsheet-opts" id="fsx-identidad"></div>
+    </div>
+    <!-- Edad de las protagonistas -->
+    <div class="fsheet-section" data-field="edad">
+      <div class="fsheet-sec-label"><span class="fsc-left"><span class="fsc-dot"></span>Edad de las protagonistas</span><span class="fsc-chevron">▼</span></div>
+      <div class="fsheet-opts" id="fsx-edad"></div>
+    </div>
+    <!-- País -->
+    <div class="fsheet-section" data-field="pais">
+      <div class="fsheet-sec-label"><span class="fsc-left"><span class="fsc-dot"></span>País</span><span class="fsc-chevron">▼</span></div>
+      <div class="fsheet-opts" id="fsx-pais"></div>
     </div>
     <!-- Autor/a -->
     <div class="fsheet-section" data-field="autor">
@@ -6119,10 +6196,11 @@ function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria
 
 <!-- MODAL -->
 <div class="modal-wrap" id="modalWrap">
-  <div class="modal" id="modal">
-    <div class="modal-drag-handle" id="modalDragHandle"></div>
-    <button class="modal-x" id="modalX">✕</button>
-    <button class="modal-share-btn" id="modalShareBtn" onclick="shareBook()" title="Compartir ficha"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg></button>
+  <div class="fp" id="modal">
+    <div class="fp-bar">
+    <button type="button" class="fp-back" id="modalX"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg> Volver</button>
+    <button type="button" class="fp-back"  id="modalShareBtn" onclick="shareBook()" title="Copiar el enlace de esta ficha"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg> Compartir</button>
+    </div>
     <div class="modal-body" id="modalBody"></div>
   </div>
 </div>
@@ -6317,6 +6395,7 @@ function navRuleta()       { closeNavDropdowns(); openRuletaModal(); }
 function navTop10() {
   closeNavDropdowns(); navLeaveShelf();
   showCatalog('all');
+  renderTop10(); // con los votos de esta misma visita
   document.body.classList.add('show-top10'); // el Top 10 solo se muestra al venir de Comunidad › Top 10 (showCatalog lo quita en cualquier otra navegación)
   const sec = document.getElementById('top10Section');
   if (sec) { sec.setAttribute('tabindex', '-1'); sec.focus({ preventScroll: true }); }
@@ -6853,16 +6932,28 @@ function selectStar(n) {
   const btn = document.getElementById('voteSubmitBtn');
   if (btn) btn.disabled = false;
 }
+// Guarda (o cambia) la valoración de la usuaria y actualiza la media en pantalla. Devuelve { error }.
+async function saveRating(id, score) {
+  const existing = myRatings[id];
+  const res = await (existing
+    ? sb.from('ratings').update({ score }).eq('user_id', currentUser.id).eq('manga_id', id)
+    : sb.from('ratings').insert({ user_id: currentUser.id, manga_id: id, score }));
+  if (res.error) return res;
+  const r = ratingsMap[id] || { avg: 0, count: 0 };
+  const count = existing ? r.count : r.count + 1;
+  const avg = (r.avg * r.count - (existing || 0) + score) / count;
+  ratingsMap[id] = { avg: Math.round(avg * 10) / 10, count };
+  myRatings[id] = score;
+  refreshCardBadge(id);
+  return res;
+}
 async function submitVote() {
   if (!SB_READY || !currentUser || pendingStar === 0 || !activeModalItem) return;
   const submitBtn = document.getElementById('voteSubmitBtn');
   const delBtn    = document.getElementById('voteDelBtn');
   if (submitBtn) submitBtn.disabled = true;
   if (delBtn)    delBtn.disabled    = true;
-  const existing = myRatings[activeModalItem.id];
-  const { error } = await withBusy([submitBtn], () => existing
-    ? sb.from('ratings').update({ score: pendingStar }).eq('user_id', currentUser.id).eq('manga_id', activeModalItem.id)
-    : sb.from('ratings').insert({ user_id: currentUser.id, manga_id: activeModalItem.id, score: pendingStar }));
+  const { error } = await withBusy([submitBtn], () => saveRating(activeModalItem.id, pendingStar));
   if (error) {
     const fb = document.getElementById('voteFeedbackM');
     if (fb) fb.textContent = 'Error al guardar.';
@@ -6870,15 +6961,6 @@ async function submitVote() {
     if (delBtn)    delBtn.disabled    = false;
     return;
   }
-  const r = ratingsMap[activeModalItem.id] || { avg: 0, count: 0 };
-  const oldScore = existing || 0;
-  const newCount = existing ? r.count : r.count + 1;
-  const newAvg   = existing
-    ? (r.avg * r.count - oldScore + pendingStar) / newCount
-    : (r.avg * r.count + pendingStar) / newCount;
-  ratingsMap[activeModalItem.id] = { avg: Math.round(newAvg * 10) / 10, count: newCount };
-  myRatings[activeModalItem.id]  = pendingStar;
-  refreshCardBadge(activeModalItem.id);
   const fb = document.getElementById('voteFeedbackM');
   if (fb) fb.textContent = '✓ Valoración guardada';
   setTimeout(refreshVoteSection, 400);
@@ -7496,6 +7578,7 @@ const TAG_NORMALIZE = {
 
 // Labels for display (key = canonical tag)
 const TAG_LABELS = {
+  'Erotica': 'Erótica',
   'Slice_of_Life': 'Slice of Life',
   'Psicologico': 'Psicológico',
   'Accion': 'Acción',
@@ -7675,6 +7758,41 @@ let fShelf = 'all'; // all | want | reading | read — filtro de estantería per
 let fTropos = [], fPersonajes = [];
 let fAutor = [], fSubgeneros = [], fAnio = 'all';
 let autorFilterBuilt = false;
+/* Filtros de varias opciones que comparten el mismo código. Cada clave es también su parámetro en la URL.
+   priv: solo para personas registradas, como tropos y personajes. «no» excluye: quita las historias que tengan esa etiqueta o advertencia. */
+const FX = {
+  no:        { label: 'Sin' },
+  dinamica:  { label: 'Dinámica',  campo: 'dinamica_pareja',    priv: true },
+  identidad: { label: 'Identidad', campo: 'identidad_genero',   priv: true },
+  edad:      { label: 'Edad',      campo: 'edad_protagonistas', priv: true },
+  pais:      { label: 'País',      campo: 'pais_cultura' }
+};
+const FX_KEYS = Object.keys(FX);
+let fX = fxEmpty();
+function fxEmpty() { return Object.fromEntries(FX_KEYS.map(k => [k, []])); }
+function fxCopy(o) { return Object.fromEntries(FX_KEYS.map(k => [k, (o[k] || []).slice()])); }
+function fxValues(e, k) { // «no» mira géneros, subgéneros y advertencias, sin distinguir mayúsculas ni tildes
+  return k === 'no' ? [...(e.tags || []).map(tagLabel), ...(e.subgeneros || []), ...(e.advertencias || [])].map(searchNorm) : (e[FX[k].campo] || []);
+}
+function fxMatches(e) {
+  return FX_KEYS.every(k => {
+    if (!fX[k].length) return true;
+    const v = fxValues(e, k);
+    return k === 'no' ? !fX.no.some(x => v.includes(searchNorm(x))) : fX[k].every(x => v.includes(x));
+  });
+}
+function fxBuild() {
+  FX_KEYS.forEach(k => {
+    const vals = new Map(); // forma normalizada → texto: une «Erótica» de géneros y de subgéneros
+    allData.forEach(e => (k === 'no' ? [...(e.tags || []).map(tagLabel), ...(e.subgeneros || []), ...(e.advertencias || [])] : (e[FX[k].campo] || []))
+      .forEach(v => { if (!vals.has(searchNorm(v))) vals.set(searchNorm(v), v); }));
+    document.getElementById('fsx-' + k).innerHTML = [...vals.values()].sort((a, b) => a.localeCompare(b, 'es'))
+      .map(v => `<button type="button" class="fsopt" data-fx="${k}" data-v="${esc(v)}">${esc(v)}</button>`).join('');
+  });
+}
+function fxSync() {
+  document.querySelectorAll('#fsheetBody .fsopt[data-fx]').forEach(o => o.classList.toggle('on-pink', fX[o.dataset.fx].includes(o.dataset.v)));
+}
 let activeSec = 'all'; // active category tab
 let activeSort = 'recent'; // recent | rating | az
 let homeActive = false; // home view state — set by init()
@@ -7797,6 +7915,7 @@ function buildCatalogParams() {
   if (fAutor.length > 0)     p.set('autor', fAutor.join(','));
   if (fSubgeneros.length > 0) p.set('subgeneros', fSubgeneros.join(','));
   if (fAnio        !== 'all') p.set('anio', fAnio);
+  FX_KEYS.forEach(k => { if (fX[k].length) p.set(k, fX[k].join(',')); });
   if (hideAdult)            p.set('adult', '1');
   if (activeSort !== 'recent') p.set('sort', activeSort);
   if (fOnlyAdult)             p.set('only18', '1');
@@ -7826,7 +7945,7 @@ function saveCatalogContext() { // posición del catálogo en la entrada actual 
   return ctx;
 }
 function restoreCatalogScroll(ctx) {
-  if (!ctx || typeof ctx.y !== 'number') return;
+  if (_skipCatalogRestore || !ctx || typeof ctx.y !== 'number') return;
   let tries = 0;
   const go = () => {
     window.scrollTo({ top: ctx.y, behavior: 'instant' });
@@ -7837,6 +7956,7 @@ function restoreCatalogScroll(ctx) {
 function resetCatalogState() {
   activeSec = 'all'; fEstado = 'all'; fDemo = 'all'; fSub = 'all'; fShelf = 'all'; fAnio = 'all';
   fTags = []; fTropos = []; fPersonajes = []; fSubgeneros = []; fAutor = [];
+  fX = fxEmpty();
   hideAdult = false; fOnlyAdult = false; activeSort = 'recent'; fQ = '';
   Object.keys(secPages).forEach(k => delete secPages[k]);
 }
@@ -7877,6 +7997,7 @@ function loadState() {
   if (p.has('autor'))       fAutor      = p.get('autor').split(',').filter(Boolean);
   if (p.has('subgeneros'))  fSubgeneros = p.get('subgeneros').split(',').filter(Boolean);
   if (p.has('anio'))        fAnio       = p.get('anio');
+  FX_KEYS.forEach(k => { if (p.has(k)) fX[k] = p.get(k).split(',').filter(Boolean); });
   if (p.get('adult') === '1') hideAdult = true;
   if (p.has('sort'))  activeSort = p.get('sort');
   if (p.get('only18') === '1') fOnlyAdult = true;
@@ -8003,6 +8124,7 @@ async function init() {
   buildTropoFilter();
   buildPersonajeFilter();
   buildAnioFilter();
+  fxBuild();
   buildShelfSeccionOptions();
   if (shelfActive) renderShelfView(); // FASE 8.2: la estantería abierta durante la carga sustituye su skeleton
   updateAuthGatedUI();
@@ -8035,7 +8157,6 @@ async function init() {
   bindEvents();
   bindShelfEvents();
   bindFsheetEvents();
-  bindModalSwipe();
   updateMobBar();
 
   if (_initP.get('view') === 'shelf' && currentUser) {
@@ -8233,6 +8354,8 @@ function homeJourneyRender(byId) {
     ? homeJourneyBookHTML(prev, 'Terminado · ' + homeFmtDate(prevDate))
     : '<p class="home-journey-empty">Tu última lectura terminada aparecerá aquí.</p>';
 
+  homeRateRender(entries, dateOf);
+
   // Siguiente
   const wants = entries.filter(x => x.st === 'want');
   const chosenId = homeNextGet();
@@ -8246,6 +8369,43 @@ function homeJourneyRender(byId) {
   }
   return entries;
 }
+
+/* «¿Qué te pareció?»: lo último que ha terminado y aún no ha valorado. «Ahora no» lo aparta en este navegador. */
+function homeRateKey() { return 'glRateSkip_' + (currentUser ? currentUser.id : ''); }
+function homeRateSkipped() { try { return JSON.parse(localStorage.getItem(homeRateKey()) || '[]'); } catch (err) { return []; } }
+function homeRateRender(entries, dateOf) {
+  const box = document.getElementById('homeRate');
+  if (!box) return;
+  const skip = homeRateSkipped();
+  const x = votesPending() ? null : entries.filter(r => r.st === 'read' && !myRatings[r.id] && !skip.includes(String(r.id)))
+    .sort((a, b) => dateOf(b.id, 'end_date').localeCompare(dateOf(a.id, 'end_date')))[0];
+  box.hidden = !x;
+  if (!x) { box.innerHTML = ''; return; }
+  const id = esc(String(x.e.id)), t = esc(x.e.titulo);
+  box.innerHTML = `<button type="button" class="home-cover-btn" data-home-open="${id}" aria-label="Abrir la ficha de ${t}">${homeCover(x.e)}</button>
+    <div class="home-rate-body"><p class="home-rate-q">¿Qué te pareció <button type="button" class="home-reading-t" data-home-open="${id}">${t}</button>?</p>
+      <div class="home-rate-row"><span class="home-rate-stars" role="group" aria-label="Tu valoración">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="sstar" data-home-rate="${n}" data-id="${id}" aria-label="${n} de 5">★</button>`).join('')}</span>
+      <button type="button" class="home-next-btn" data-home-rate-skip="${id}">Ahora no</button></div><p class="home-rate-msg" id="homeRateMsg"></p></div>`;
+}
+async function homeRateSave(btn) {
+  const all = document.querySelectorAll('#homeRate button'), n = Number(btn.dataset.homeRate);
+  all.forEach(b => { b.disabled = true; });
+  document.querySelectorAll('#homeRate .sstar').forEach(s => s.classList.toggle('lit', Number(s.dataset.homeRate) <= n));
+  const { error } = await saveRating(btn.dataset.id, n);
+  if (error) { all.forEach(b => { b.disabled = false; }); document.getElementById('homeRateMsg').textContent = 'No se ha podido guardar. Prueba otra vez.'; return; }
+  document.getElementById('homeRateMsg').textContent = '¡Gracias! Ya cuenta para el Top 10.';
+  setTimeout(renderHomeStats, 1200);
+}
+document.addEventListener('click', e => {
+  const r = e.target.closest('[data-home-rate]');
+  if (r) { homeRateSave(r); return; }
+  const k = e.target.closest('[data-home-rate-skip]');
+  if (k) { try { localStorage.setItem(homeRateKey(), JSON.stringify([...homeRateSkipped(), k.dataset.homeRateSkip])); } catch (err) {} k.closest('#homeRate').hidden = true; renderHomeStats(); }
+});
+document.addEventListener('mouseover', e => {
+  const r = e.target.closest('[data-home-rate]'), box = e.target.closest('#homeRate');
+  if (box && !(r || box.querySelector('.sstar')).disabled) box.querySelectorAll('.sstar').forEach(s => s.classList.toggle('lit', !!r && Number(s.dataset.homeRate) <= Number(r.dataset.homeRate)));
+});
 
 function homeRender() {
   const el = id => document.getElementById(id);
@@ -8719,6 +8879,10 @@ function buildAnioFilter() {
 function updateAuthGatedUI() {
   const locked = !currentUser;
 
+  if (locked && FX_KEYS.some(k => FX[k].priv && fX[k].length)) {
+    FX_KEYS.forEach(k => { if (FX[k].priv) fX[k] = []; });
+    renderSections(true);
+  }
   if (locked && (fTropos.length || fPersonajes.length)) {
     fTropos = [];
     fPersonajes = [];
@@ -8741,7 +8905,7 @@ function updateAuthGatedUI() {
     if (el) { el.classList.toggle('locked', locked); if (locked) el.classList.remove('open'); }
   });
 
-  ['fsTropoOpts', 'fsPersonajeOpts', 'fsShelfOpts'].forEach(id => {
+  ['fsTropoOpts', 'fsPersonajeOpts', 'fsShelfOpts', ...FX_KEYS.filter(k => FX[k].priv).map(k => 'fsx-' + k)].forEach(id => {
     const opts = document.getElementById(id);
     if (!opts) return;
     const section = opts.closest('.fsheet-section');
@@ -9010,14 +9174,14 @@ function hasActiveFilters() {
 let _filterUndo = null, _undoNext = null; // instantánea para «Deshacer» tras limpiar todo
 function filterSnapshot() {
   return { fEstado, fDemo, fSub, fShelf, fAnio, activeSort, hideAdult, fOnlyAdult,
-    fTags: fTags.slice(), fTropos: fTropos.slice(), fPersonajes: fPersonajes.slice(), fSubgeneros: fSubgeneros.slice(), fAutor: fAutor.slice() };
+    fTags: fTags.slice(), fTropos: fTropos.slice(), fPersonajes: fPersonajes.slice(), fSubgeneros: fSubgeneros.slice(), fAutor: fAutor.slice(), fX: fxCopy(fX) };
 }
 function restoreFilterSnapshot(sn) {
   fEstado = sn.fEstado; fDemo = sn.fDemo; fSub = sn.fSub; fShelf = sn.fShelf; fAnio = sn.fAnio; activeSort = sn.activeSort;
   hideAdult = sn.hideAdult; fOnlyAdult = sn.fOnlyAdult;
-  fTags = sn.fTags.slice(); fTropos = sn.fTropos.slice(); fPersonajes = sn.fPersonajes.slice(); fSubgeneros = sn.fSubgeneros.slice(); fAutor = sn.fAutor.slice();
+  fTags = sn.fTags.slice(); fTropos = sn.fTropos.slice(); fPersonajes = sn.fPersonajes.slice(); fSubgeneros = sn.fSubgeneros.slice(); fAutor = sn.fAutor.slice(); fX = fxCopy(sn.fX);
   // Permisos: tropos, personajes y estantería solo existen con sesión
-  if (!currentUser) { fTropos = []; fPersonajes = []; fShelf = 'all'; }
+  if (!currentUser) { fTropos = []; fPersonajes = []; fShelf = 'all'; FX_KEYS.forEach(k => { if (FX[k].priv) fX[k] = []; }); }
   onFsheetChange();
 }
 function undoClearFilters() {
@@ -9029,7 +9193,7 @@ function undoClearFilters() {
 function resetFilterState() { // «Limpiar todo»: filtros, orden y +18; no toca la pestaña ni el texto de búsqueda
   if (activeFilterChips().length) _undoNext = filterSnapshot();
   fEstado = 'all'; fDemo = 'all'; fSub = 'all'; fShelf = 'all'; fAnio = 'all';
-  fTags = []; fTropos = []; fPersonajes = []; fSubgeneros = []; fAutor = [];
+  fTags = []; fTropos = []; fPersonajes = []; fSubgeneros = []; fAutor = []; fX = fxEmpty();
   hideAdult = false; fOnlyAdult = false; activeSort = 'recent';
   onFsheetChange();
   if (_filterUndo) announceFilters('Filtros eliminados. Puedes deshacer.');
@@ -9051,7 +9215,7 @@ function announceSearch(total) {
 function clearFiltersKeepSort() {
   if (activeFilterChips().some(c => c.kind !== 'orden')) _undoNext = filterSnapshot();
   fEstado = 'all'; fDemo = 'all'; fSub = 'all'; fShelf = 'all'; fAnio = 'all';
-  fTags = []; fTropos = []; fPersonajes = []; fSubgeneros = []; fAutor = [];
+  fTags = []; fTropos = []; fPersonajes = []; fSubgeneros = []; fAutor = []; fX = fxEmpty();
   hideAdult = false; fOnlyAdult = false;
   onFsheetChange();
   if (_filterUndo) announceFilters('Filtros eliminados. Puedes deshacer.');
@@ -9371,6 +9535,36 @@ function buildCard(e, bgColor, opts) {
 
 /* ── MODAL ──────────────────────────────────────────────── */
 let _preModalUrl = null;
+let _fpShown = null; // última historia pintada en la ficha
+/* Etiquetas de la ficha: al pulsarlas se cierra la ficha y el catálogo se abre con ese filtro, sumado a los que ya hubiera.
+   El texto de búsqueda se vacía. «Atrás» devuelve al catálogo como estaba. */
+let _skipCatalogRestore = false;
+function fichaFiltra(kind, val) {
+  const go = () => {
+    _skipCatalogRestore = false;
+    if (!homeActive) history.pushState(null, '', location.href);
+    navLeaveShelf();
+    const lista = { tag: fTags, sub: fSubgeneros, trope: fTropos, char: fPersonajes, autor: fAutor }[kind] || fX[kind];
+    if (lista) { if (!lista.includes(val)) lista.push(val); }
+    else if (kind === 'anio') fAnio = val;
+    else if (kind === 'demo') fDemo = val;
+    else if (kind === 'estado') fEstado = val;
+    fQ = '';
+    ['srch', 'srchMobile'].forEach(id => { const el = document.getElementById(id); if (el) el.innerText = ''; });
+    if (window.GLSearch) window.GLSearch.refresh();
+    showCatalog(kind === 'sec' ? val : activeSec === 'ink_club' ? 'all' : activeSec);
+    syncFilterUI();
+  };
+  const espera = !!(_modalMangaId && history.state && history.state.manga); // closeModal() retrocede en el historial: hay que esperar a que termine
+  _skipCatalogRestore = espera;
+  if (espera) window.addEventListener('popstate', () => setTimeout(go, 0), { once: true });
+  closeModal();
+  if (!espera) go();
+}
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('#modalBody [data-go]');
+  if (b) fichaFiltra(b.dataset.go, b.dataset.v);
+});
 function getSimilarBooks(e, limit) {
   limit = limit || 10;
   const myTags = new Set(e.tags || []);
@@ -9434,13 +9628,13 @@ function openModal(e, isRefresh) {
   const factChips = [];
   if (estadoInfo(e.estado)) factChips.push(estadoMetaBadgeHTML(e.estado));
   if (e.capitulos_totales) factChips.push(`<span class="mbadge mb-caps">${esc(String(e.capitulos_totales))} cap.</span>`);
-  if (e.anio_inicio) factChips.push(`<span class="mbadge mb-year" title="Año de inicio">${esc(String(e.anio_inicio))}</span>`);
+  if (e.anio_inicio) factChips.push(`<button type="button" class="mbadge mb-year" data-go="anio" data-v="${esc(String(e.anio_inicio))}" title="Ver las de este año">${esc(String(e.anio_inicio))}</button>`);
   // el aviso grande de +18 ya va debajo (modal-adult-warn); +18 suelto solo si no hay rating de contenido que ya lo comunique.
   if (crBadgeData) factChips.push(`<span class="mbadge mb-cr mb-cr-${esc(e.content_rating)}">${crBadgeData.label}</span>`);
   else if (e.adult) factChips.push('<span class="mbadge mb-adult">+18</span>');
   if (e.adaptacion) factChips.push(`<span class="mbadge mb-adapt">${esc(typeof e.adaptacion === 'string' ? e.adaptacion : 'Tiene adaptación')}</span>`);
   const autoresArr = Array.isArray(e.autor) ? e.autor : (e.autor ? [e.autor] : []);
-  const autorStr = autoresArr.join(', ');
+  const autorHTML = autoresArr.map(a => `<button type="button" class="fp-link" data-go="autor" data-v="${esc(a)}">${esc(a)}</button>`).join(', ');
   const spicyR = spicyMap[e.id];
   const extraGroups = [
     (e.in_biblioteca || e.in_files) ? `<div class="meta-group">
@@ -9476,7 +9670,7 @@ function openModal(e, isRefresh) {
   // FASE 7.4 · información secundaria en bloques: sinopsis, tags, títulos alternativos, personajes e información adicional.
   // Solo se pinta cada bloque si el campo real tiene contenido. Tropes y personajes siguen reservados a personas registradas.
   const asArr = v => Array.isArray(v) ? v.filter(Boolean) : (v ? [v] : []);
-  const mhChip = (txt, kind) => `<span class="mtag mh-tag mh-tag--${kind}">${esc(txt)}</span>`;
+  const mhChip = (txt, kind, go, val) => `<button type="button" class="mtag mh-tag mh-tag--${kind}" data-go="${go}" data-v="${esc(String(val === undefined ? txt : val))}">${esc(txt)}</button>`;
   const mhLocked = what => `<div class="modal-extra-locked">${ic('lock')} ${what} solo para personas registradas. <a onclick="closeModal();openAuthModal()">Inicia sesión</a></div>`;
   const mhGroup = (label, chips) => chips ? `<div class="mh-tag-group"><div class="mh-tag-label">${label}</div><div class="mh-chips">${chips}</div></div>` : '';
   const mhBlock = (cls, title, inner) => inner ? `<section class="mh-block mh-block--${cls}" aria-label="${title}"><h3 class="mh-block-title">${title}</h3>${inner}</section>` : '';
@@ -9485,55 +9679,50 @@ function openModal(e, isRefresh) {
   const synopsisHTML = mhBlock('synopsis', 'Sinopsis', synopsisParas.length ? `<div class="mh-synopsis">${synopsisParas.map(x => `<p>${esc(x)}</p>`).join('')}</div>` : '');
 
   const tropoArr = asArr(e.tropos), persArr = asArr(e.personajes);
+  const generos = new Set((e.tags || []).map(t => searchNorm(tagLabel(t)))); // lo que ya sale en géneros no se repite en subgéneros
   const tagsInner =
-    mhGroup('Géneros', (e.tags || []).map(t => mhChip(tagLabel(t), String(t).toLowerCase() === 'erotica' ? 'adult' : 'genre')).join('')) +
-    mhGroup('Subgéneros', asArr(e.subgeneros).map(t => mhChip(tagLabel(t), 'sub')).join('')) +
-    (tropoArr.length ? (currentUser ? mhGroup('Tropes', tropoArr.map(t => mhChip(tagLabel(t), 'trope')).join('')) : mhLocked('Los tropes están disponibles')) : '');
+    mhGroup('Géneros', (e.tags || []).map(t => mhChip(tagLabel(t), String(t).toLowerCase() === 'erotica' ? 'adult' : 'genre', 'tag', t)).join('')) +
+    mhGroup('Subgéneros', asArr(e.subgeneros).filter(t => !generos.has(searchNorm(t))).map(t => mhChip(tagLabel(t), 'sub', 'sub', t)).join('')) +
+    (tropoArr.length ? (currentUser ? mhGroup('Tropes', tropoArr.map(t => mhChip(tagLabel(t), 'trope', 'trope', t)).join('')) : mhLocked('Los tropes están disponibles')) : '');
   const tagsHTML = mhBlock('tags', 'Tags', tagsInner);
 
   const altArr = asArr(e.titulos_alt);
   const altHTML = mhBlock('alt', 'Títulos alternativos', altArr.length ? `<ul class="mh-alt-list">${altArr.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '');
 
-  const persHTML = mhBlock('chars', 'Personajes', persArr.length ? (currentUser ? `<div class="mh-chips">${persArr.map(t => mhChip(tagLabel(t), 'char')).join('')}</div>` : mhLocked('Los personajes están disponibles')) : '');
+  const dinArr = asArr(e.dinamica_pareja), ideArr = asArr(e.identidad_genero), edaArr = asArr(e.edad_protagonistas);
+  const persHTML = mhBlock('chars', 'Protagonistas', (persArr.length || dinArr.length || ideArr.length || edaArr.length) ? (currentUser ?
+    mhGroup('Personajes', persArr.map(t => mhChip(tagLabel(t), 'char', 'char', t)).join('')) +
+    mhGroup('Dinámica de pareja', dinArr.map(t => mhChip(t, 'trope', 'dinamica')).join('')) +
+    mhGroup('Identidad', ideArr.map(t => mhChip(t, 'char', 'identidad')).join('')) +
+    mhGroup('Edad', edaArr.map(t => mhChip(t, 'info', 'edad')).join(''))
+    : mhLocked('Los personajes, la dinámica y la edad están disponibles')) : '');
 
   const infoRow = (label, chips) => chips ? `<div class="mh-info-row"><div class="mh-tag-label">${label}</div><div class="mh-chips">${chips}</div></div>` : '';
   const infoHTML = mhBlock('info', 'Información adicional',
-    infoRow('País o cultura', asArr(e.pais_cultura).map(t => mhChip(String(t), 'info')).join('')) +
-    infoRow('Demográfico', e.demografico ? mhChip(demoLabel(e.demografico), 'info') : ''));
+    infoRow('País o cultura', asArr(e.pais_cultura).map(t => mhChip(String(t), 'info', 'pais')).join('')) +
+    infoRow('Demográfico', e.demografico ? mhChip(demoLabel(e.demografico), 'info', 'demo', e.demografico) : ''));
 
   const detailsHTML = (synopsisHTML + tagsHTML + altHTML + persHTML + infoHTML);
 
   document.getElementById('modalBody').innerHTML = `
-    <div class="modal-top">
-      <div class="modal-cover">${coverHtml}</div>
-      <div class="mh-head">
-        <div class="modal-sec">${esc(e.seccion)}</div>
-        <div class="modal-title">${esc(e.titulo)}</div>
-      </div>
-      <div class="mh-body">
+    <div class="fp-grid">
+      <div class="modal-cover fp-cover">${coverHtml}</div>
+      <header class="fp-head">
+        <button type="button" class="modal-sec fp-sec" data-go="sec" data-v="${esc(e.seccion)}">${esc(e.seccion)}</button>
+        <h1 class="modal-title fp-title">${esc(e.titulo)}</h1>
+        ${autorHTML ? `<div class="fp-author">${autorHTML}</div>` : ''}
         ${factChips.length ? `<div class="mh-facts" role="group" aria-label="Datos de publicación">${factChips.join('')}</div>` : ''}
-        ${autorStr ? `<div class="modal-autor">${esc(autorStr)}</div>` : ''}
         ${e.adult ? '<div class="modal-adult-warn">Contenido para mayores de 18 años</div>' : ''}
         ${extraGroups ? `<div class="mh-extra">${extraGroups}</div>` : ''}
-      </div>
-    </div>
-    ${actionsHTML}
-    ${e.advertencias && e.advertencias.length ? `
-    <div class="modal-cw-box">
-      <div class="modal-cw-title">Advertencias de contenido</div>
-      <div class="modal-cw-tags">${e.advertencias.map(a => `<span class="cw-tag">${esc(a)}</span>`).join('')}</div>
-    </div>` : ''}
-    ${detailsHTML ? `<div class="mh-details">${detailsHTML}</div>` : ''}
-    ${(() => { const sim = getSimilarBooks(e); return sim.length ? `
-    <div class="similar-block">
-      <div class="similar-title">Historias similares</div>
-      <div class="similar-row">${sim.map(s => `
-        <div class="similar-card" onclick="ruletaOpenBook(${jsArg(s.id)})">
-          ${s.adult ? adultChipHTML() : ''}
-          <div class="similar-cover">${coverImgHTML('similar', s.imagen, s.titulo, { adult: s.adult })}</div>
-          <div class="similar-card-title">${esc(s.titulo)}</div>
-        </div>`).join('')}</div>
-    </div>` : ''; })()}
+      </header>
+      <aside class="fp-side">${actionsHTML}</aside>
+      <div class="fp-main">
+        ${e.advertencias && e.advertencias.length ? `
+        <div class="modal-cw-box">
+          <div class="modal-cw-title">Advertencias de contenido</div>
+          <div class="modal-cw-tags">${e.advertencias.map(a => `<span class="cw-tag">${esc(a)}</span>`).join('')}</div>
+        </div>` : ''}
+        ${detailsHTML ? `<div class="mh-details">${detailsHTML}</div>` : ''}
     <div class="rating-spicy-row">
       <div class="rating-block rating-block-half">
         <div class="rating-block-title">Valoraciones de la comunidad</div>
@@ -9555,9 +9744,24 @@ function openModal(e, isRefresh) {
           <p>El nivel spicy es solo para personas registradas.<br><a onclick="closeModal();openAuthModal()">Inicia sesión</a> para verlo y votar.</p>
         </div>`}
       </div>
-    </div>`;
+    </div>
+      </div>
+    </div>
+    ${(() => { const sim = getSimilarBooks(e); return sim.length ? `
+    <div class="similar-block">
+      <div class="similar-title">Historias similares</div>
+      <div class="similar-row">${sim.map(s => `
+        <div class="similar-card" onclick="ruletaOpenBook(${jsArg(s.id)})">
+          ${s.adult ? adultChipHTML() : ''}
+          <div class="similar-cover">${coverImgHTML('similar', s.imagen, s.titulo, { adult: s.adult })}</div>
+          <div class="similar-card-title">${esc(s.titulo)}</div>
+        </div>`).join('')}</div>
+    </div>` : ''; })()}`;
 
-  document.getElementById('modalWrap').classList.add('open');
+  const _wrap = document.getElementById('modalWrap');
+  _wrap.classList.add('open');
+  if (!isRefresh || _fpShown !== e.id) _wrap.scrollTop = 0; // al refrescar datos se conserva la posición
+  _fpShown = e.id;
   document.body.style.overflow = 'hidden';
   attachStarEvents();
   attachSpicyEvents();
@@ -9610,7 +9814,7 @@ async function shareBook() {
     await navigator.clipboard.writeText(url);
     if (btn) {
       const prevContent = btn.innerHTML;
-      btn.innerHTML = '✓';
+      btn.innerHTML = 'Enlace copiado';
       btn.classList.add('copied');
       setTimeout(() => { btn.innerHTML = prevContent; btn.classList.remove('copied'); }, 1600);
     }
@@ -9697,7 +9901,7 @@ function matchesFilters(e) {
   }
   // Año exacto
   if (fAnio !== 'all' && String(e.anio_inicio) !== String(fAnio)) return false;
-  return true;
+  return fxMatches(e);
 }
 // Filtros + texto de búsqueda. (FASE 5.4: matchesFilters se reutiliza para las sugerencias.)
 function matches(e) {
@@ -10058,9 +10262,6 @@ function bindEvents() {
 
   // Modal
   document.getElementById('modalX').addEventListener('click', closeModal);
-  document.getElementById('modalWrap').addEventListener('click', e => {
-    if (e.target === document.getElementById('modalWrap')) closeModal();
-  });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); document.querySelectorAll('.fdrop.open').forEach(d => d.classList.remove('open')); closeFsheet(); } });
 
   // Scroll top
@@ -10209,6 +10410,7 @@ function syncFsheetState() {
   applyOpts(document.getElementById('fsSubOpts'), 'sub', fSub, 'on-teal');
   const fsShelfOptsEl = document.getElementById('fsShelfOpts');
   if (fsShelfOptsEl) applyOpts(fsShelfOptsEl, 'shelf', fShelf, 'on');
+  fxSync();
   // Multi-tag sync on fsheet
   const fsTagOpts = document.getElementById('fsTagOpts');
   if (fsTagOpts) fsTagOpts.querySelectorAll('.fsopt').forEach(o => {
@@ -10271,6 +10473,7 @@ function activeFilterChips() {
   fTropos.forEach(t => add('tropo', 'Tropo', tagLabel(t), 'mob-chip-tag', () => { fTropos = fTropos.filter(x => x !== t); }));
   fPersonajes.forEach(t => add('personaje', 'Personaje', tagLabel(t), 'mob-chip-tag', () => { fPersonajes = fPersonajes.filter(x => x !== t); }));
   fAutor.forEach(t => add('autor', 'Autor/a', t, 'mob-chip-tag', () => { fAutor = fAutor.filter(x => x !== t); }));
+  FX_KEYS.forEach(k => fX[k].forEach(t => add(k, FX[k].label, t, k === 'no' ? 'mob-chip-adult' : 'mob-chip-tag', () => { fX[k] = fX[k].filter(x => x !== t); })));
   if (fAnio !== 'all') add('anio', 'Año', String(fAnio), 'mob-chip-estado', () => { fAnio = 'all'; });
   if (hideAdult) add('adult', '+18', 'Ocultar +18', 'mob-chip-adult', () => { hideAdult = false; });
   if (fOnlyAdult) add('adult', '+18', 'Solo +18', 'mob-chip-adult', () => { fOnlyAdult = false; });
@@ -10348,7 +10551,7 @@ function fsheetFieldHasActive(field) {
     case 'demo': return fDemo !== 'all';
     case 'shelf': return fShelf !== 'all';
     case 'sort': return activeSort !== 'recent';
-    default: return false;
+    default: return !!(fX[field] && fX[field].length);
   }
 }
 
@@ -10483,6 +10686,14 @@ function bindFsheetEvents() {
     });
   });
 
+  document.getElementById('fsheetBody').addEventListener('click', e => {
+    const o = e.target.closest('.fsopt[data-fx]');
+    if (!o) return;
+    const l = fX[o.dataset.fx], i = l.indexOf(o.dataset.v);
+    if (i >= 0) l.splice(i, 1); else l.push(o.dataset.v);
+    onFsheetChange();
+  });
+
   // Toggle rows
   document.getElementById('fsAdultHideRow').addEventListener('click', () => {
     hideAdult = !hideAdult;
@@ -10531,39 +10742,6 @@ function bindFsheetSwipe() {
     el.addEventListener('touchmove', onMove, { passive: true });
     el.addEventListener('touchend', onEnd);
   });
-}
-
-/* ══════════════════════════════════════════════════════════
-   SWIPE-TO-CLOSE MODAL
-══════════════════════════════════════════════════════════ */
-function bindModalSwipe() {
-  const modal = document.getElementById('modal');
-  const handle = document.getElementById('modalDragHandle');
-  if (!handle) return;
-  let startY = 0, dragging = false;
-
-  const onStart = e => {
-    if (!isMobile()) return;
-    startY = e.touches[0].clientY;
-    dragging = true;
-    modal.style.transition = 'none';
-  };
-  const onMove = e => {
-    if (!dragging) return;
-    const dy = e.touches[0].clientY - startY;
-    if (dy > 0) modal.style.transform = `translateY(${dy}px)`;
-  };
-  const onEnd = e => {
-    if (!dragging) return; dragging = false;
-    modal.style.transition = '';
-    modal.style.transform = '';
-    const dy = e.changedTouches[0].clientY - startY;
-    if (dy > 80) closeModal();
-  };
-
-  handle.addEventListener('touchstart', onStart, { passive: true });
-  document.addEventListener('touchmove', e => { if (dragging) onMove(e); }, { passive: true });
-  document.addEventListener('touchend', e => { if (dragging) onEnd(e); });
 }
 
 // ── CALENDARIO DE LECTURA ──────────────────────────────────────
@@ -10909,9 +11087,9 @@ const SEASON_COLLECTION = {
   },
   christmas: {
     eyebrow: 'Selección de diciembre',
-    titleHtml: 'Los libros <span>bajo el árbol</span>',
+    titleHtml: 'Las historias <span>bajo el árbol</span>',
     sub: 'Historias para leer envueltas en una manta, con una taza caliente cerca.',
-    modalTitle: 'LOS LIBROS BAJO EL ÁRBOL',
+    modalTitle: 'LAS HISTORIAS BAJO EL ÁRBOL',
     modalSub: n => `${n} historia${n === 1 ? '' : 's'} para las noches de diciembre`,
     keywords: ['navidad','navideñ','invierno','nieve','helad','frio','frío','fiesta','celebra','regalo','diciembre','año nuevo',
       'winter','christmas','snow'],

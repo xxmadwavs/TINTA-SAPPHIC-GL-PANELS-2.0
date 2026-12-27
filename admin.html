@@ -1866,8 +1866,205 @@ tr.row-dup > td:first-child { box-shadow: inset 3px 0 0 var(--row-c); }
   .toast, .modal, .logros-modal, .auth-modal, .rd-modal, .ruleta-modal, .ag-card, .fsheet { transition: none; animation: none; }
 }
 </style>
+<style id="admin-libros">
+/* ══════════════════════════════════════════════════════════════
+   ADMIN · misma estructura que el de La Estantería, con los colores de GL Panels
+   ══════════════════════════════════════════════════════════════ */
+.ic{width:1em;height:1em;flex:none;display:inline-block;vertical-align:-.125em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body{cursor:default}
+body::before,body::after,#authGate::before,#authGate::after{display:none}
+[hidden]{display:none!important}
+.tb-btn{min-height:34px;font-size:var(--fs-meta);font-weight:var(--fw-medium);cursor:pointer}
+.tb-btn.tb-pink:not(#confirmDel,#impConfYes),#saveBtn,#addBtn{background:var(--ctl-accent);border-color:var(--ctl-accent);color:var(--ctl-on-accent);font-weight:var(--fw-semibold)}
+
+/* Cabecera */
+.adm-top{position:sticky;top:0;z-index:300;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 20px;padding:10px max(20px,calc((100% - 1100px)/2));background:var(--gl-bg);border-bottom:1px solid var(--cmp-border-strong)}
+.logo-main{color:var(--gl-text)}
+.logo{align-items:center}
+.logo-badge{border-radius:var(--cmp-r-pill);color:var(--brand-text)}
+.adm-top-acts{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.theme-btn{width:34px;height:34px;padding:0;justify-content:center;font-size:var(--fs-body)}
+.pending-badge{border:0;background:none;padding:0 4px;color:var(--warning);font-size:var(--fs-meta);letter-spacing:0;white-space:normal}
+.pending-badge.mal{color:var(--error);font-weight:var(--fw-semibold)}
+
+/* Título, cifras y pestañas */
+.page{max-width:1140px;padding:34px 20px 80px}
+.adm-h1{font:400 var(--fs-h2)/1.1 var(--font-display);color:var(--gl-text)}
+.adm-h1 em{color:var(--brand-text)}
+.adm-sub{margin:8px 0 24px;color:var(--gl-text-muted);font-size:var(--fs-small)}
+.stats-row{grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin-bottom:28px}
+.stat-card{padding:14px 14px 12px}
+.stat-card::before{display:none}
+.stat-n{font-size:1.9rem;color:var(--brand-text)}
+.stat-l{letter-spacing:.02em;text-transform:none;font-size:var(--fs-meta);font-weight:var(--fw-regular)}
+.adm-tabs{display:flex;gap:4px;margin-bottom:22px;border-bottom:1px solid var(--cmp-border-strong);overflow-x:auto;scrollbar-width:none}
+.adm-tab{padding:10px 18px;border:1px solid transparent;border-bottom:0;border-radius:10px 10px 0 0;background:none;color:var(--gl-text-muted);font-size:var(--fs-body);font-weight:var(--fw-medium);white-space:nowrap;cursor:pointer}
+.adm-tab:hover{color:var(--gl-text)}
+.adm-tab.on{background:var(--cmp-surface);border-color:var(--cmp-border-strong);color:var(--gl-text);font-weight:var(--fw-semibold)}
+.adm-tab-n{margin-left:4px;color:var(--gl-text-muted);font-size:var(--fs-meta);font-weight:var(--fw-regular)}
+.adm-panel{display:none}.adm-panel.on{display:block}
+
+/* Filtros */
+.adm-filters{display:grid;gap:12px;padding:16px;margin-bottom:14px;background:var(--cmp-surface);border:1px solid var(--cmp-border);border-radius:var(--cmp-r-panel)}
+.srch-wrap{max-width:none}
+.srch-wrap input{background:var(--gl-bg);padding:10px 14px 10px 36px}
+.srch-wrap input::placeholder{font-size:inherit}
+.srch-wrap .si{left:13px}
+.adm-chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip-opt small{opacity:.65;font-size:.92em;margin-left:2px}
+.adm-selects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.adm-selects .sel{width:100%;background-color:var(--gl-bg);padding:9px 26px 9px 12px}
+.adm-review{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:12px;border-top:1px solid var(--cmp-border)}
+.adm-review-l{font-size:var(--fs-meta);color:var(--gl-text-muted);margin-right:2px}
+.rev-chip{padding:5px 12px;border:1px solid var(--ctl-border);border-radius:var(--cmp-r-pill);background:none;color:var(--gl-text-secondary);font-size:var(--fs-label);line-height:1.4;cursor:pointer}
+.rev-chip span{opacity:.65}
+.rev-chip:hover{border-color:var(--ctl-border-hover);color:var(--gl-text)}
+.rev-chip.on{background:var(--warning-soft);border-color:var(--warning);color:var(--warning)}
+
+/* Lista de historias */
+.adm-list{display:grid;gap:8px}
+.adm-item{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;align-items:center;gap:16px;padding:10px 16px 10px 10px;background:var(--cmp-surface);border:1px solid var(--cmp-border);border-radius:var(--cmp-r-card)}
+.adm-item:hover{border-color:var(--cmp-border-strong)}
+.adm-cov{position:relative;display:grid;place-items:center;flex:none;width:44px;aspect-ratio:2/3;overflow:hidden;border-radius:var(--cmp-r-cover-sm);background:linear-gradient(160deg,color-mix(in srgb,var(--cmp-pink) 22%,var(--cmp-surface-2)),var(--cmp-surface-2) 75%);font:400 1.4rem/1 var(--font-display);color:var(--gl-text-muted)}
+.adm-cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.adm-name{font-weight:var(--fw-semibold);font-size:var(--fs-body);line-height:1.35;overflow-wrap:anywhere}
+.adm-meta{margin-top:2px;font-size:var(--fs-meta);color:var(--gl-text-muted);overflow-wrap:anywhere}
+.adm-warn{display:flex;gap:6px;align-items:baseline;margin-top:4px;font-size:var(--fs-meta);color:var(--warning)}
+.adm-badges{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;max-width:260px}
+.adm-acts{display:flex;gap:6px}
+.adm-del{color:var(--error)}
+.adm-del:hover:not(:disabled){background:var(--error-soft);border-color:var(--error);color:var(--error)}
+.link-empty{padding:28px}
+.pag-btn{width:32px;height:32px;font-size:var(--fs-meta)}
+
+/* INK CLUB, fuentes y datos */
+.adm-note{color:var(--gl-text-muted);font-size:var(--fs-small);margin-bottom:16px}
+.adm-note-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}.adm-note-row .adm-note{flex:1 1 240px;margin:0}
+.ink-cat-group{background:var(--cmp-surface);border-radius:var(--cmp-r-panel)}
+.ink-cat-head{padding:12px 16px}
+.ink-cat-name{color:var(--gl-text);font-size:var(--fs-body);text-transform:none;letter-spacing:0}
+.ink-cat-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));padding:12px 16px}
+.ink-item{border-color:var(--cmp-border);background:var(--cmp-surface-2)}
+.ink-item .adm-cov{width:32px;font-size:1rem}
+.ink-item-title{max-width:none;font-size:var(--fs-small)}
+.ink-item-sec{text-transform:none;letter-spacing:0}
+.link-add-row{background:none;border:0;padding:0;margin:0 0 10px}
+.link-row{background:var(--cmp-surface);padding:10px 14px}
+.link-row-acts button{display:grid;place-items:center;width:32px;height:32px;padding:0}
+.dat-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:18px;margin-bottom:10px;background:var(--cmp-surface);border:1px solid var(--cmp-border);border-radius:var(--cmp-r-panel)}
+.dat-row>div{flex:1 1 280px}
+.dat-row h2{font:400 1.3rem/1.2 var(--font-display)}.dat-row p{margin-top:4px;font-size:var(--fs-small);color:var(--gl-text-muted)}
+.cp-aviso{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 16px;margin-bottom:12px;background:var(--warning-soft);border:1px solid color-mix(in srgb,var(--warning) 40%,transparent);border-radius:var(--cmp-r-card);font-size:var(--fs-body)}
+.cp-aviso:last-child{margin-bottom:24px}
+.cp-aviso span{flex:1 1 260px}.cp-aviso small{display:block;font-size:var(--fs-meta);color:var(--gl-text-muted)}
+
+/* Ficha */
+.modal-wide{max-width:1100px;height:90vh;display:flex;flex-direction:column;overflow:hidden}
+.modal::before{display:none}
+.m-header{top:0}
+.modal-wide .m-split{flex:1;min-height:0}
+.modal-wide :is(.m-left,.m-right){padding:16px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--cmp-border-strong) transparent;display:flex;flex-direction:column;gap:8px}
+.modal-wide .m-left{border-right:1px solid var(--cmp-border)}
+.modal-wide .acc-group{flex:none;border-radius:var(--cmp-r-card);overflow:hidden}
+.acc-head{width:100%;justify-content:flex-start;gap:9px;padding:11px 14px;border:0;background:none;color:inherit;text-align:left}
+.acc-head:hover{background:var(--ctl-bg-hover)}
+.acc-title{flex:none;color:var(--brand-text);font-size:var(--fs-small);text-transform:none;letter-spacing:0}
+.acc-sum{flex:1;min-width:0;text-align:right;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:var(--fs-meta);color:var(--gl-text)}
+.acc-sum.is-empty{color:var(--gl-text-faint)}
+.acc-group.open .acc-sum{visibility:hidden}
+.acc-body{padding:4px 14px 14px}
+.acc-group.open .acc-body{display:grid;gap:10px;padding-top:4px}
+.acc-body>*{min-width:0}
+.chip-group{margin:0}
+.flbl{text-transform:none;letter-spacing:0;font-size:var(--fs-meta);font-weight:var(--fw-medium)}
+.fhint{font-size:var(--fs-meta);color:var(--gl-text-muted)}.fhint:empty{display:none}.fhint.mal{color:var(--warning)}
+.row-inp{display:flex;gap:8px}.row-inp .finput{flex:1;min-width:0}.row-end{justify-content:flex-end}
+.finput:disabled{opacity:.5}
+.tags-wrap{border-radius:var(--ctl-radius)}
+.tpill{color:var(--gl-text);background:var(--ctl-bg-hover);border-color:var(--ctl-border)}
+.ftxt-l{min-height:150px}
+.dup-warn{display:flex;gap:8px;padding:9px 12px;border-radius:var(--cmp-r-block);background:var(--warning-soft);color:var(--warning);font-size:var(--fs-meta);line-height:1.45}
+.dup-warn .ic{margin-top:2px}
+.checks{padding:0;gap:18px}.chk{font-size:var(--fs-small);color:var(--gl-text)}
+.cov-row{align-items:flex-start;gap:14px}
+.cov-box{position:relative;flex:none;display:grid;place-items:center;width:96px;aspect-ratio:2/3;border-radius:var(--cmp-r-cover);background:var(--cmp-surface-3);overflow:hidden}
+.cov-none{font-size:var(--fs-label);color:var(--gl-text-muted)}
+.cov-thumb{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cov-side{flex:1;min-width:0;display:grid;gap:7px;justify-items:start}.cov-side .finput{width:100%}
+.cov-results{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.cov-results:empty,.al-results:empty{display:none}
+.cov-results button{padding:0;border:2px solid transparent;border-radius:var(--cmp-r-cover);background:none;overflow:hidden;cursor:pointer}
+.cov-results button:hover{border-color:var(--ctl-accent)}
+.cov-results img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover}
+.al-results{display:grid;gap:6px}
+.al-item{display:flex;align-items:center;gap:10px;padding:7px 10px;border:1px solid var(--cmp-border);border-radius:var(--cmp-r-block);background:var(--cmp-surface-3);color:var(--gl-text);text-align:left;cursor:pointer}
+.al-item:hover{border-color:var(--ctl-accent)}
+.al-item img{width:34px;aspect-ratio:2/3;object-fit:cover;border-radius:var(--cmp-r-cover-sm)}
+.al-item span{min-width:0}.al-item strong{display:block;font-size:var(--fs-small);font-weight:var(--fw-semibold)}.al-item small{color:var(--gl-text-muted)}
+.m-footer{flex:none}
+.del-ico{font-size:2rem;color:var(--gl-text-muted)}
+.ag-title{color:var(--gl-text)}.ag-card::before{display:none}
+
+@media(max-width:1000px){.stats-row{grid-template-columns:repeat(4,minmax(0,1fr))}.adm-item{grid-template-columns:44px minmax(0,1fr) auto}.adm-badges{grid-column:2;grid-row:2;justify-content:flex-start;max-width:none;margin-top:-8px}.adm-acts{grid-column:3;grid-row:1/3}.adm-cov{grid-row:1/3}}
+@media(max-width:800px){
+  .modal-wide .m-split{display:block;overflow-y:auto}
+  .modal-wide :is(.m-left,.m-right){overflow:visible;border:0;padding:12px}
+  .modal-wide .m-right{padding-top:0}
+}
+@media(max-width:640px){
+  .page{padding:22px 14px 60px}
+  .adm-top{position:static;padding:12px 14px}
+  .adm-top-acts{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .adm-top-acts>*{justify-content:center}
+  .adm-top-acts .theme-btn{width:100%}
+  .adm-top-acts :is(.pending-badge,#addBtn){grid-column:1/-1}
+  .stats-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .adm-selects{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tb-count{margin-left:0;width:100%}
+  .adm-tab{padding:10px 12px;flex:1}
+  .adm-item{grid-template-columns:52px minmax(0,1fr);gap:4px 12px;padding:10px}
+  .adm-cov{width:52px;grid-row:1/4;align-self:start}
+  .adm-badges{margin:4px 0}
+  .adm-acts{grid-column:2;grid-row:3}.adm-acts .tb-btn{flex:1;justify-content:center}
+  .mwrap{padding:0;align-items:flex-end}
+  .modal-wide{height:94dvh}
+  .cov-results{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .form-grid{grid-template-columns:1fr 1fr!important}.form-grid .form-full{grid-column:1/-1!important}
+}
+body.light :is(.sel,.fsel){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='rgba(20,20,40,0.55)'/%3E%3C/svg%3E")}
+@media(max-width:640px){
+  .adm-top{position:relative}
+  .adm-top-acts .theme-btn{position:absolute;top:12px;right:14px;width:34px}
+  .stats-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .stat-card{padding:10px 8px;text-align:center}.stat-n{font-size:1.45rem}.stat-l{font-size:.68rem;line-height:1.25}
+  .adm-tab{padding:10px 6px;font-size:var(--fs-small)}.adm-tab-n{margin-left:2px}
+}
+</style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 3v12" /> <path d="m17 8-5-5-5 5" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol>
+<symbol id="i-merge" viewBox="0 0 24 24"><path d="M14 3a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1" /> <path d="M19 3a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1" /> <path d="m7 15 3 3" /> <path d="m7 21 3-3H5a2 2 0 0 1-2-2v-2" /> <rect x="14" y="14" width="7" height="7" rx="1" /> <rect x="3" y="3" width="7" height="7" rx="1" /></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" /> <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" /> <path d="m9 15 6-6" /></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol>
+<symbol id="i-club" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3" /> <path d="M3 5v14a9 3 0 0 0 18 0V5" /> <path d="M3 12a9 3 0 0 0 18 0" /></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol>
+<symbol id="i-img" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></symbol>
+<symbol id="i-imgoff" viewBox="0 0 24 24"><line x1="2" x2="22" y1="2" y2="22" /> <path d="M10.41 10.41a2 2 0 1 1-2.83-2.83" /> <line x1="13.5" x2="6" y1="13.5" y2="21" /> <line x1="18" x2="21" y1="12" y2="15" /> <path d="M3.59 3.59A2 2 0 0 0 3 5v14a2 2 0 0 0 2 2h14c.55 0 1.052-.22 1.41-.59" /> <path d="M21 15V5a2 2 0 0 0-2-2H9" /></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
+</defs></svg>
 
 <!-- AUTH GATE — shown while unauthenticated, hidden once verified -->
 <div id="authGate">
@@ -1877,7 +2074,7 @@ tr.row-dup > td:first-child { box-shadow: inset 3px 0 0 var(--row-c); }
       <div class="ag-title">ADMIN</div>
       <div class="ag-sub">GL PANELS · Panel de gestión</div>
       <div class="ag-warn">
-        <span class="ag-warn-icon">🔒</span>
+        <span class="ag-warn-icon"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span>
         Acceso restringido. Solo cuentas autorizadas pueden gestionar el catálogo.
       </div>
       <label class="ag-label">Email</label>
@@ -1893,121 +2090,86 @@ tr.row-dup > td:first-child { box-shadow: inset 3px 0 0 var(--row-c); }
 <!-- APP SHELL — hidden until auth verified -->
 <div id="appShell">
 
-<div class="topbar-inner" style="position:sticky;top:0;z-index:300">
-<header class="topbar" style="position:relative;z-index:1">
+<header class="adm-top">
   <div class="logo">
     <span class="logo-main">GL PANELS</span>
-    <span class="logo-jp">管理</span>
-    <span class="logo-badge">ADMIN</span>
+    <span class="logo-badge">Admin</span>
   </div>
-  <div class="tb-right">
-    <div class="admin-user-chip" id="adminUserChip" style="display:none">
-      <div class="admin-avatar" id="adminAvatar">A</div>
-      <span class="admin-email" id="adminEmail">—</span>
-      <button class="admin-logout" onclick="doAdminLogout()">salir</button>
-    </div>
-    <button class="theme-btn" id="themeBtn" title="Cambiar tema">☀︎</button>
-    
-    <a href="index.html" class="tb-btn">← Catálogo</a>
-    <label class="tb-btn" style="cursor:pointer" title="Añade las historias del archivo a tu catálogo actual, sin borrar nada">📂➕ Combinar<input type="file" accept=".json" id="combineFile" style="display:none"></label>
-    <label class="tb-btn" style="cursor:pointer">📂 Importar<input type="file" accept=".json" id="importFile" style="display:none"></label>
+  <div class="adm-top-acts">
     <span class="pending-badge" id="pendingBadge" role="status" aria-live="polite"></span>
-    <button class="tb-btn tb-neon" id="exportBtn">💾 Exportar JSON</button>
-    <button class="tb-btn tb-pink" id="addBtn">+ Nueva historia</button>
+    <a href="index.html" class="tb-btn"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg> Catálogo</a>
+    <label class="tb-btn" title="Sustituye el catálogo por el del archivo"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg> Importar JSON<input type="file" accept=".json" id="importFile" hidden></label>
+    <button class="tb-btn tb-neon" id="exportBtn"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg> Exportar JSON</button>
+    <button class="theme-btn" id="themeBtn" title="Cambiar tema" aria-label="Cambiar tema"></button>
+    <button class="tb-btn" id="adminUserChip" onclick="doAdminLogout()" style="display:none">Salir</button>
+    <button class="tb-btn tb-pink" id="addBtn"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> Nueva historia</button>
   </div>
 </header>
-</div>
 
 <div class="page">
+  <div id="cpAvisos"></div>
+  <h1 class="adm-h1">Panel de <em>administración</em></h1>
+  <p class="adm-sub">Los cambios se guardan en este navegador mientras trabajas. Para publicarlos, exporta el JSON y súbelo a GitHub.</p>
+
   <div class="stats-row" id="statsRow"></div>
 
-  <div class="export-bar">
-    <div><div class="export-t">Gestión de datos</div><div class="export-s">Cambios en memoria · Exporta el JSON para GitHub</div></div>
-    <div class="export-acts">
-      <label class="tb-btn" style="cursor:pointer" title="Añade las historias del archivo a tu catálogo actual, sin borrar nada">📂➕ Combinar JSON<input type="file" accept=".json" id="combineFile2" style="display:none"></label>
-      <label class="tb-btn" style="cursor:pointer">📂 Importar JSON<input type="file" accept=".json" id="importFile2" style="display:none"></label>
-      <button class="tb-btn tb-neon" id="exportBtn2">💾 Exportar manga_data.json</button>
-    </div>
+  <div class="adm-tabs" role="tablist" aria-label="Secciones del panel">
+    <button class="adm-tab on" role="tab" aria-selected="true" data-tab="historias">Historias</button>
+    <button class="adm-tab" role="tab" aria-selected="false" data-tab="ink">INK CLUB <span class="adm-tab-n" id="inkAdminCount">0</span></button>
+    <button class="adm-tab" role="tab" aria-selected="false" data-tab="fuentes">Fuentes <span class="adm-tab-n" id="linkAdminCount">0</span></button>
+    <button class="adm-tab" role="tab" aria-selected="false" data-tab="datos">Datos</button>
   </div>
 
-  <div class="toolbar">
-    <div class="srch-wrap"><span class="si">⌕</span><input type="search" id="adminSearch" placeholder="Buscar título, tags…" autocomplete="off"></div>
-    <select class="sel" id="fSec">
-      <option value="all">Todas las secciones</option>
-      <option>Manhwa</option><option>Manga</option><option>Manhua</option>
-      <option>Webtoon</option><option>Sin Clasificación</option><option>Cómic</option><option>Novela Gráfica</option>
-    </select>
-    <select class="sel" id="fEst">
-      <option value="all">Todos los estados</option>
-      <option>Continúa</option><option>Finalizado</option><option>Hiatus</option><option>Cancelado</option>
-    </select>
-    <select class="sel" id="fAdv">
-      <option value="all">Todo contenido</option>
-      <option value="adult">Solo +18</option>
-      <option value="safe">Solo no +18</option>
-    </select>
-    <select class="sel" id="fInk">
-      <option value="all">Todo el catálogo</option>
-      <option value="ink">Solo INK CLUB</option>
-      <option value="noink">Sin INK CLUB</option>
-    </select>
-    <select class="sel" id="perPage">
-      <option value="25">25 / pág</option><option value="50">50 / pág</option><option value="100">100 / pág</option>
-    </select>
-    <span class="tb-count" id="tbCount"></span>
-    <button class="act act-broken" id="btnBroken" onclick="toggleBrokenFilter()" title="Mostrar solo imágenes rotas">⚠ IMG ROTAS <span id="brokenCount" style="font-size:9px;opacity:.7"></span></button>
-    <button class="act act-incomplete" id="btnIncomplete" onclick="toggleIncompleteFilter()" title="Mostrar historias con datos incompletos">✎ INCOMPLETAS <span id="incompleteCount" style="font-size:9px;opacity:.7"></span></button>
-    <button class="act act-dup" id="btnDup" onclick="toggleDupFilter()" title="Mostrar posibles fichas duplicadas (título o autor muy parecidos)">⧉ DUPLICADOS <span id="dupCount" style="font-size:9px;opacity:.7"></span></button>
-    </div>
-
-  <div class="table-wrap">
-    <table>
-      <thead><tr>
-        <th style="width:50px">Cover</th>
-        <th>Título</th><th>Sección</th><th>Tags</th><th>Estado</th><th>Subido</th>
-        <th style="width:100px">Acciones</th>
-      </tr></thead>
-      <tbody id="adminTable"></tbody>
-    </table>
-  </div>
-
-  <div class="pagination">
-    <div class="pag-info" id="pagInfo"></div>
-    <div class="pag-btns" id="pagBtns"></div>
-  </div>
-
-  <!-- INK CLUB ADMIN SECTION -->
-  <div class="ink-admin-section">
-    <div class="ink-admin-head">
-      <div>
-        <div class="ink-admin-title">📖 INK <span>CLUB</span></div>
-        <div class="ink-admin-sub">Lecturas leídas en el club · <span id="inkAdminCount">0</span> historias</div>
+  <section class="adm-panel on" id="tab-historias" role="tabpanel">
+    <div class="adm-filters">
+      <div class="srch-wrap"><span class="si"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span><input type="search" id="adminSearch" placeholder="Buscar por título, autora o etiqueta…" autocomplete="off" aria-label="Buscar en el catálogo"></div>
+      <div class="adm-chips" id="secChips" role="group" aria-label="Sección"></div>
+      <div class="adm-selects">
+        <select class="sel" id="fEst" aria-label="Estado">
+          <option value="all">Todos los estados</option>
+          <option>Continúa</option><option>Finalizado</option><option>Hiatus</option><option>Cancelado</option>
+        </select>
+        <select class="sel" id="fAdv" aria-label="Contenido">
+          <option value="all">Todo el contenido</option>
+          <option value="adult">Solo +18</option>
+          <option value="safe">Sin +18</option>
+        </select>
+        <select class="sel" id="fInk" aria-label="INK CLUB">
+          <option value="all">Con y sin club</option>
+          <option value="ink">Solo INK CLUB</option>
+          <option value="noink">Fuera de INK CLUB</option>
+        </select>
+        <select class="sel" id="perPage" aria-label="Historias por página">
+          <option value="25">25 por página</option><option value="50">50 por página</option><option value="100">100 por página</option>
+        </select>
       </div>
-      <div style="display:flex;gap:8px;align-items:center">
-        <input type="text" id="inkNewCat" class="ink-club-cats-inp" placeholder="Nueva categoría…" style="width:160px">
-        <button class="tb-btn tb-pink" id="inkAddCatBtn">+ Categoría</button>
+      <div class="adm-review" role="group" aria-label="Para revisar">
+        <span class="adm-review-l">Para revisar</span>
+        <button class="rev-chip" id="btnIncomplete" onclick="toggleIncompleteFilter()" aria-pressed="false">Incompletas <span id="incompleteCount"></span></button>
+        <button class="rev-chip" id="btnDup" onclick="toggleDupFilter()" aria-pressed="false">Posibles duplicadas <span id="dupCount"></span></button>
+        <button class="rev-chip" id="btnBroken" onclick="toggleBrokenFilter()" aria-pressed="false">Portadas que fallan <span id="brokenCount"></span></button>
+        <span class="tb-count" id="tbCount"></span>
       </div>
     </div>
-    <div class="ink-admin-body">
-      <div class="ink-cats-list" id="inkCatsList">
-        <div class="ink-empty-cat">Ninguna historia marcada como INK CLUB todavía.<br>Edita una historia y activa la opción INK CLUB.</div>
-      </div>
+    <div class="adm-list" id="adminList"></div>
+    <div class="pagination">
+      <div class="pag-info" id="pagInfo"></div>
+      <div class="pag-btns" id="pagBtns"></div>
     </div>
-  </div>
+  </section>
 
-  <!-- FUENTES Y REFERENCIA ADMIN SECTION -->
-  <div class="link-admin-section">
-    <div class="link-admin-head">
-      <div>
-        <div class="link-admin-title">🔗 FUENTES <span>Y REFERENCIA</span></div>
-        <div class="link-admin-sub">Bases de datos y plataformas de referencia · <span id="linkAdminCount">0</span> enlaces</div>
-      </div>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <label class="tb-btn" style="cursor:pointer">📂 Importar<input type="file" accept=".json" id="importLinksFile" style="display:none"></label>
-        <button class="tb-btn tb-neon" id="exportLinksBtn">💾 Exportar official_links.json</button>
-      </div>
+  <section class="adm-panel" id="tab-ink" role="tabpanel">
+    <p class="adm-note">Lecturas del club, agrupadas por categoría. Para añadir una, edita la historia y marca INK CLUB.</p>
+    <div class="ink-cats-list" id="inkCatsList">
     </div>
-    <div class="link-admin-body">
+  </section>
+
+  <section class="adm-panel" id="tab-fuentes" role="tabpanel">
+    <div class="adm-note-row">
+      <p class="adm-note">Webs de referencia que salen al pie de la portada.</p>
+      <label class="tb-btn"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg> Importar<input type="file" accept=".json" id="importLinksFile" hidden></label>
+      <button class="tb-btn" id="exportLinksBtn"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg> Exportar official_links.json</button>
+    </div>
       <div class="link-add-row">
         <input type="text" id="newLinkLabel" class="link-inp" placeholder="Nombre (ej: MangaBaka)">
         <input type="url" id="newLinkUrl" class="link-inp" placeholder="https://...">
@@ -2016,8 +2178,18 @@ tr.row-dup > td:first-child { box-shadow: inset 3px 0 0 var(--row-c); }
       <div class="link-list" id="linksList">
         <div class="link-empty">Sin fuentes ni referencias todavía.</div>
       </div>
+  </section>
+
+  <section class="adm-panel" id="tab-datos" role="tabpanel">
+    <div class="dat-row">
+      <div><h2>Combinar con otro archivo</h2><p>Añade las historias nuevas de otro JSON sin tocar las que ya tienes.</p></div>
+      <label class="tb-btn"><svg class="ic" aria-hidden="true"><use href="#i-merge"/></svg> Combinar JSON<input type="file" accept=".json" id="combineFile" hidden></label>
     </div>
-  </div>
+    <div class="dat-row">
+      <div><h2>Comprobar todas las portadas</h2><p id="covCheckTxt">Prueba las portadas una a una y te deja solo las que no cargan.</p></div>
+      <button class="tb-btn" id="covCheckBtn" onclick="comprobarPortadas()"><svg class="ic" aria-hidden="true"><use href="#i-img"/></svg> Comprobar</button>
+    </div>
+  </section>
 </div>
 
 <!-- EDIT MODAL -->
@@ -2025,267 +2197,181 @@ tr.row-dup > td:first-child { box-shadow: inset 3px 0 0 var(--row-c); }
   <div class="modal modal-wide">
     <div class="m-header">
       <div class="m-title" id="mEditTitle">Nueva historia</div>
-      <button class="m-x" data-close="editWrap">✕</button>
-    </div>
-    <div class="m-navpills">
-      <button type="button" class="nav-pill" data-jump="secBasicos">📋 Básicos</button>
-      <button type="button" class="nav-pill" data-jump="secGeneros">🎭 Géneros</button>
-      <button type="button" class="nav-pill" data-jump="secSubgeneros">🌈 Subgéneros</button>
-      <button type="button" class="nav-pill" data-jump="secDinamica">💞 Dinámica</button>
-      <button type="button" class="nav-pill" data-jump="secTropos">🪢 Tropos</button>
-      <button type="button" class="nav-pill" data-jump="secPersonajes">🦋 Personajes</button>
-      <button type="button" class="nav-pill" data-jump="secIdentidad">🏳️‍⚧️ Identidad</button>
-      <button type="button" class="nav-pill" data-jump="secEdad">🎂 Edad</button>
-      <button type="button" class="nav-pill" data-jump="secPais">🌍 País</button>
-      <button type="button" class="nav-pill" data-jump="secAdvertencias">⚠️ Advertencias</button>
+      <button class="m-x" data-close="editWrap" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="m-body m-split">
-      <div class="m-left" id="secBasicos">
-        <div class="form-grid">
-          <div class="form-full fg" id="mdSearchBox" style="background:var(--surface2);border:1px solid var(--border);padding:12px 14px">
-            <label class="flbl" style="color:var(--neon3)">🔎 Buscar en MangaDex</label>
-            <div class="link-add-row" style="margin-bottom:0;padding:0;background:transparent;border:none">
-              <input type="text" id="mdQuery" class="link-inp" placeholder="Título (inglés o romanizado funciona mejor)" onkeydown="if(event.key==='Enter'){event.preventDefault();searchMangaDex();}">
-              <button type="button" class="tb-btn tb-neon" onclick="searchMangaDex()">Buscar</button>
-            </div>
-            <div class="fhint" id="mdStatus" style="margin-top:6px"></div>
-            <div id="mdResults" style="display:none;flex-direction:column;gap:6px;margin-top:8px"></div>
+      <div class="m-left">
+        <div class="acc-group" id="secTools">
+          <button type="button" class="acc-head" onclick="toggleAcc(this)" aria-expanded="false"><svg class="ic acc-chevron" aria-hidden="true"><use href="#i-chev"/></svg><span class="acc-title">Buscar y autocompletar</span><span class="acc-sum" id="sumTools"></span></button>
+          <div class="acc-body">
+            <label class="flbl" for="alQuery">Buscar en AniList</label>
+            <div class="row-inp"><input type="text" id="alQuery" class="finput" placeholder="Título en inglés, romanizado u original" onkeydown="if(event.key==='Enter'){event.preventDefault();searchAniList();}"><button type="button" class="tb-btn" onclick="searchAniList()">Buscar</button></div>
+            <div class="fhint" id="alStatus" role="status"></div>
+            <div id="alResults" class="al-results"></div>
+            <label class="flbl" for="pasteInput">Pegar una ficha</label>
+            <textarea id="pasteInput" class="ftxt" placeholder="Pega aquí la información con sus nombres: Título: … Autora: … Géneros: … Sinopsis: …"></textarea>
+            <div class="row-inp row-end"><button type="button" class="tb-btn" onclick="pegarFicha()">Rellenar la ficha</button></div>
+            <div class="fhint" id="pasteStatus" role="status"></div>
           </div>
-          <input type="hidden" id="fId">
-          <div class="form-full fg">
-            <label class="flbl">Título <span class="req">*</span></label>
-            <input type="text" id="fTitulo" class="finput" placeholder="Título de la historia">
-          </div>
-          <div class="form-full fg">
-            <label class="flbl">Títulos alternativos</label>
-            <div class="tags-wrap" id="altWrap" onclick="document.getElementById('altInp').focus()">
-              <input type="text" id="altInp" class="tag-inp" placeholder="Título alternativo, Enter para añadir…">
-            </div>
-            <div class="fhint">Enter o coma para añadir · Backspace elimina el último · Ej: título original japonés, inglés…</div>
-          </div>
-          <div class="fg">
-            <label class="flbl">Sección <span class="req">*</span></label>
-            <select id="fSeccion" class="fsel">
-              <option>Manhwa</option><option>Manga</option><option>Manhua</option>
-              <option>Webtoon</option><option>Sin Clasificación</option><option>Cómic</option><option>Novela Gráfica</option>
-            </select>
-          </div>
-          <div class="fg">
-            <label class="flbl">Estado <span class="req">*</span></label>
-            <select id="fEstado" class="fsel">
-              <option>Continúa</option><option>Finalizado</option><option>Hiatus</option><option>Cancelado</option>
-            </select>
-          </div>
-          <div class="fg" id="capsField" style="display:none">
-            <label class="flbl">Capítulos totales</label>
-            <input type="number" id="fCaps" class="finput" min="1" placeholder="Ej: 48">
-          </div>
-          <div class="form-full fg">
-            <label class="flbl">Autor / Artista</label>
-            <div class="tags-wrap" id="autorWrap" onclick="document.getElementById('autorInp').focus()">
-              <input type="text" id="autorInp" class="tag-inp" placeholder="Nombre del autor/a, Enter para añadir…">
-            </div>
-            <div class="fhint">Enter o coma para añadir · Backspace elimina el último · Para historias con varios autores/artistas</div>
-          </div>
-          <div class="fg">
-            <label class="flbl">Año de inicio</label>
-            <input type="number" id="fAnioInicio" class="finput" min="1900" max="2100" placeholder="Ej: 2019">
-          </div>
-          <div class="fg">
-            <label class="flbl">Clasificación de contenido</label>
-            <select id="fContentRating" class="fsel">
-              <option value="">— Sin especificar —</option>
-              <option value="safe">🟢 Safe</option>
-              <option value="sugestiva">🟡 Sugestiva</option>
-              <option value="erotica">🔴 Erótica</option>
-            </select>
-            <div class="fhint">Referencia tipo MangaDex (safe / sugestiva / erótica)</div>
-          </div>
-          <div class="fg">
-            <label class="flbl">Demográfico</label>
-            <select id="fDemografico" class="fsel">
-              <option value="">— Sin especificar —</option>
-              <option value="shoujo">🎀 Shoujo</option>
-              <option value="shounen">⚔️ Shounen</option>
-              <option value="seinen">🗡️ Seinen</option>
-              <option value="josei">🌹 Josei</option>
-            </select>
-            <div class="fhint">Demográfico editorial original de la obra</div>
-          </div>
-          <div class="form-full fg">
-            <label class="flbl">URL de portada</label>
-            <div class="cov-row">
-              <input type="url" id="fImagen" class="finput" placeholder="https://…">
-              <img id="covThumb" class="cov-thumb" alt="preview">
-            </div>
-          </div>
-          <div class="form-full fg">
-            <label class="flbl">Descripción</label>
-            <textarea id="fDesc" class="ftxt" placeholder="Sinopsis…"></textarea>
-          </div>
-          <div class="form-full fg">
-            <label class="flbl">📖 Dónde leer oficialmente</label>
-            <div class="fhint" style="margin-top:-2px;margin-bottom:8px">Plataformas donde esta historia se puede leer de forma oficial (ej: Ivrea, Tapas, MangaPlus…)</div>
-            <div class="link-add-row" style="margin-bottom:10px">
-              <input type="text" id="newLecturaLabel" class="link-inp" placeholder="Nombre (ej: Ivrea)">
-              <input type="url" id="newLecturaUrl" class="link-inp" placeholder="https://...">
-              <button type="button" class="tb-btn tb-pink" id="addLecturaBtn">+ Añadir enlace</button>
-            </div>
-            <div class="link-list" id="lecturaLinksList">
-              <div class="link-empty">Sin enlaces de lectura todavía.</div>
-            </div>
-          </div>
-          <div class="fg">
-            <label class="flbl">Ubicación</label>
-            <div class="checks">
-              <label class="chk"><input type="checkbox" id="fBib"> 📚 Biblioteca</label>
-              <label class="chk"><input type="checkbox" id="fFiles"> 📁 FILES</label>
-            </div>
-          </div>
-          <div class="fg" style="justify-content:flex-end">
-            <label class="flbl"> </label>
-            <label class="chk chk-adult" id="adultLbl">
-              <input type="checkbox" id="fAdult"> 🔞 Contenido +18
-            </label>
-          </div>
-          <div class="form-full fg">
-            <label class="flbl" style="color:var(--neon2)">📖 INK CLUB</label>
-            <div class="ink-club-form">
-              <label class="chk" style="margin-bottom:8px">
-                <input type="checkbox" id="fInkClub" style="accent-color:var(--neon2)">
-                <span style="color:var(--neon2)">Marcar como lectura del club INK CLUB</span>
-              </label>
-              <div id="inkCatField" style="display:none">
-                <div class="fhint" style="margin-bottom:5px">Categorías del club (separadas por coma):</div>
-                <input type="text" id="fInkCats" class="ink-club-cats-inp" placeholder="Ej: Enero 2025, Romance, Favoritas…">
+        </div>
+        <div class="acc-group" id="secBasicos">
+          <button type="button" class="acc-head" onclick="toggleAcc(this)" aria-expanded="false"><svg class="ic acc-chevron" aria-hidden="true"><use href="#i-chev"/></svg><span class="acc-title">Información básica</span><span class="acc-sum" id="sumBasicos"></span></button>
+          <div class="acc-body">
+            <input type="hidden" id="fId">
+            <div class="form-grid">
+              <div class="form-full fg">
+                <label class="flbl" for="fTitulo">Título <span class="req">*</span></label>
+                <input type="text" id="fTitulo" class="finput" placeholder="Título de la historia" autocomplete="off">
+                <div class="dup-warn" id="dupWarn" role="status" hidden></div>
               </div>
+              <div class="form-full fg">
+                <label class="flbl" for="altInp">Títulos alternativos</label>
+                <div class="tags-wrap" id="altWrap" onclick="document.getElementById('altInp').focus()"><input type="text" id="altInp" class="tag-inp" placeholder="Escribe y pulsa Enter…"></div>
+              </div>
+              <div class="form-full fg">
+                <label class="flbl" for="autorInp">Autora o artista</label>
+                <div class="tags-wrap" id="autorWrap" onclick="document.getElementById('autorInp').focus()"><input type="text" id="autorInp" class="tag-inp" placeholder="Escribe y pulsa Enter…"></div>
+              </div>
+              <div class="fg">
+                <label class="flbl" for="fSeccion">Sección <span class="req">*</span></label>
+                <select id="fSeccion" class="fsel"><option>Manhwa</option><option>Manga</option><option>Manhua</option><option>Webtoon</option><option>Cómic</option><option>Novela Gráfica</option><option>Sin Clasificación</option></select>
+              </div>
+              <div class="fg">
+                <label class="flbl" for="fEstado">Estado <span class="req">*</span></label>
+                <select id="fEstado" class="fsel"><option>Continúa</option><option>Finalizado</option><option>Hiatus</option><option>Cancelado</option></select>
+              </div>
+              <div class="fg">
+                <label class="flbl" for="fAnioInicio">Año de inicio</label>
+                <input type="number" id="fAnioInicio" class="finput" min="1900" max="2100" placeholder="2019">
+              </div>
+              <div class="fg">
+                <label class="flbl" for="fCaps">Capítulos totales</label>
+                <input type="number" id="fCaps" class="finput" min="1">
+              </div>
+              <div class="fg">
+                <label class="flbl" for="fContentRating">Clasificación</label>
+                <select id="fContentRating" class="fsel"><option value="">Sin especificar</option><option value="safe">Safe</option><option value="sugestiva">Sugestiva</option><option value="erotica">Erótica</option></select>
+              </div>
+              <div class="fg">
+                <label class="flbl" for="fDemografico">Demográfico</label>
+                <select id="fDemografico" class="fsel"><option value="">Sin especificar</option><option value="shoujo">Shoujo</option><option value="shounen">Shounen</option><option value="seinen">Seinen</option><option value="josei">Josei</option></select>
+              </div>
+              <label class="chk chk-adult form-full" id="adultLbl"><input type="checkbox" id="fAdult"> Contenido +18</label>
+            </div>
+          </div>
+        </div>
+        <div class="acc-group" id="secMedia">
+          <button type="button" class="acc-head" onclick="toggleAcc(this)" aria-expanded="false"><svg class="ic acc-chevron" aria-hidden="true"><use href="#i-chev"/></svg><span class="acc-title">Portada y sinopsis</span><span class="acc-sum" id="sumMedia"></span></button>
+          <div class="acc-body">
+            <div class="cov-row">
+              <div class="cov-box"><img id="covThumb" class="cov-thumb" alt="Vista previa de la portada" referrerpolicy="no-referrer"><span class="cov-none">Sin portada</span></div>
+              <div class="cov-side">
+                <label class="flbl" for="fImagen">Dirección de la portada</label>
+                <input type="url" id="fImagen" class="finput" placeholder="https://…">
+                <div class="fhint" id="covHint" role="status"></div>
+                <button type="button" class="tb-btn" onclick="buscarPortada()">Buscar portada en AniList</button>
+              </div>
+            </div>
+            <div id="covResults" class="cov-results"></div>
+            <label class="flbl" for="fDesc">Sinopsis</label>
+            <textarea id="fDesc" class="ftxt ftxt-l" placeholder="Sinopsis…"></textarea>
+          </div>
+        </div>
+        <div class="acc-group" id="secLectura">
+          <button type="button" class="acc-head" onclick="toggleAcc(this)" aria-expanded="false"><svg class="ic acc-chevron" aria-hidden="true"><use href="#i-chev"/></svg><span class="acc-title">Dónde leer oficialmente</span><span class="acc-sum" id="sumLectura"></span></button>
+          <div class="acc-body">
+            <div class="link-add-row">
+              <input type="text" id="newLecturaLabel" class="link-inp" placeholder="Nombre (Ivrea, Tapas…)" aria-label="Nombre de la plataforma">
+              <input type="url" id="newLecturaUrl" class="link-inp" placeholder="https://…" aria-label="Dirección">
+              <button type="button" class="tb-btn" id="addLecturaBtn">Añadir</button>
+            </div>
+            <div class="link-list" id="lecturaLinksList"></div>
+          </div>
+        </div>
+        <div class="acc-group" id="secClub">
+          <button type="button" class="acc-head" onclick="toggleAcc(this)" aria-expanded="false"><svg class="ic acc-chevron" aria-hidden="true"><use href="#i-chev"/></svg><span class="acc-title">Ubicación e INK CLUB</span><span class="acc-sum" id="sumClub"></span></button>
+          <div class="acc-body">
+            <div class="checks">
+              <label class="chk"><input type="checkbox" id="fBib"> Biblioteca</label>
+              <label class="chk"><input type="checkbox" id="fFiles"> FILES</label>
+              <label class="chk"><input type="checkbox" id="fInkClub"> Lectura de INK CLUB</label>
+            </div>
+            <div id="inkCatField" class="fg" style="display:none">
+              <label class="flbl" for="fInkCats">Categorías del club, separadas por comas</label>
+              <input type="text" id="fInkCats" class="finput" placeholder="2026, Manhwa…">
             </div>
           </div>
         </div>
       </div>
       <div class="m-right">
         <div class="acc-group" id="secGeneros">
-          <div class="acc-head" onclick="toggleAcc(this)">
-            <span class="acc-title">🎭 Géneros</span>
-            <span class="acc-right"><span class="acc-count" id="cntGeneros"></span><span class="acc-chevron">▸</span></span>
-          </div>
+          <button type="button" class="acc-head" onclick="toggleAcc(this)" aria-expanded="false"><svg class="ic acc-chevron" aria-hidden="true"><use href="#i-chev"/></svg><span class="acc-title">Géneros</span><span class="acc-sum" id="sumGeneros"></span></button>
           <div class="acc-body">
-            <div class="tags-wrap" id="tagsWrap" onclick="document.getElementById('tagInp').focus()">
-              <input type="text" id="tagInp" class="tag-inp" placeholder="Escribe y pulsa Enter…" list="generoSuggestions">
-            </div>
-            <div class="fhint">Enter o coma para añadir · Backspace elimina el último · Si no aparece en la lista, escríbelo igualmente · "Erótica" activa +18 auto</div>
             <div class="chip-group" id="generoChips"></div>
+            <div class="row-inp"><input type="text" id="tagInp" class="finput" placeholder="Añadir otra…" list="generoSuggestions" aria-label="Añadir a Géneros"></div>
           </div>
         </div>
         <div class="acc-group" id="secSubgeneros">
-          <div class="acc-head" onclick="toggleAcc(this)">
-            <span class="acc-title">🌈 Subgéneros / Temáticas</span>
-            <span class="acc-right"><span class="acc-count" id="cntSubgeneros"></span><span class="acc-chevron">▸</span></span>
-          </div>
+          <button type="button" class="acc-head" onclick="toggleAcc(this)" aria-expanded="false"><svg class="ic acc-chevron" aria-hidden="true"><use href="#i-chev"/></svg><span class="acc-title">Subgéneros y temáticas</span><span class="acc-sum" id="sumSubgeneros"></span></button>
           <div class="acc-body">
-            <div class="tags-wrap" id="subgenerosWrap" onclick="document.getElementById('subgeneroInp').focus()">
-              <input type="text" id="subgeneroInp" class="tag-inp" placeholder="Escribe y pulsa Enter…" list="subgeneroSuggestions">
-            </div>
-            <div class="fhint">Enter o coma para añadir · Backspace elimina el último · Si no aparece en la lista, escríbelo igualmente</div>
             <div class="chip-group" id="subgeneroChips"></div>
+            <div class="row-inp"><input type="text" id="subgeneroInp" class="finput" placeholder="Añadir otra…" list="subgeneroSuggestions" aria-label="Añadir a Subgéneros y temáticas"></div>
           </div>
         </div>
         <div class="acc-group" id="secDinamica">
-          <div class="acc-head" onclick="toggleAcc(this)">
-            <span class="acc-title">💞 Dinámica de Pareja</span>
-            <span class="acc-right"><span class="acc-count" id="cntDinamica"></span><span class="acc-chevron">▸</span></span>
-          </div>
+          <button type="button" class="acc-head" onclick="toggleAcc(this)" aria-expanded="false"><svg class="ic acc-chevron" aria-hidden="true"><use href="#i-chev"/></svg><span class="acc-title">Dinámica de pareja</span><span class="acc-sum" id="sumDinamica"></span></button>
           <div class="acc-body">
-            <div class="tags-wrap" id="dinamicaWrap" onclick="document.getElementById('dinamicaInp').focus()">
-              <input type="text" id="dinamicaInp" class="tag-inp" placeholder="Escribe y pulsa Enter…" list="dinamicaSuggestions">
-            </div>
-            <div class="fhint">Enter o coma para añadir · Backspace elimina el último · Si no aparece en la lista, escríbelo igualmente</div>
             <div class="chip-group" id="dinamicaChips"></div>
+            <div class="row-inp"><input type="text" id="dinamicaInp" class="finput" placeholder="Añadir otra…" list="dinamicaSuggestions" aria-label="Añadir a Dinámica de pareja"></div>
           </div>
         </div>
         <div class="acc-group" id="secTropos">
-          <div class="acc-head" onclick="toggleAcc(this)">
-            <span class="acc-title">🪢 Tropos Narrativos</span>
-            <span class="acc-right"><span class="acc-count" id="cntTropos"></span><span class="acc-chevron">▸</span></span>
-          </div>
+          <button type="button" class="acc-head" onclick="toggleAcc(this)" aria-expanded="false"><svg class="ic acc-chevron" aria-hidden="true"><use href="#i-chev"/></svg><span class="acc-title">Tropos</span><span class="acc-sum" id="sumTropos"></span></button>
           <div class="acc-body">
-            <div class="tags-wrap" id="tropesWrap" onclick="document.getElementById('tropeInp').focus()">
-              <input type="text" id="tropeInp" class="tag-inp" placeholder="Escribe y pulsa Enter…" list="tropeSuggestions">
-            </div>
-            <div class="fhint">Enter o coma para añadir · Backspace elimina el último · Si no aparece en la lista, escríbelo igualmente</div>
             <div class="chip-group" id="tropeChips"></div>
+            <div class="row-inp"><input type="text" id="tropeInp" class="finput" placeholder="Añadir otra…" list="tropeSuggestions" aria-label="Añadir a Tropos"></div>
           </div>
         </div>
         <div class="acc-group" id="secPersonajes">
-          <div class="acc-head" onclick="toggleAcc(this)">
-            <span class="acc-title">🦋 Personajes / Profesiones</span>
-            <span class="acc-right"><span class="acc-count" id="cntPersonajes"></span><span class="acc-chevron">▸</span></span>
-          </div>
+          <button type="button" class="acc-head" onclick="toggleAcc(this)" aria-expanded="false"><svg class="ic acc-chevron" aria-hidden="true"><use href="#i-chev"/></svg><span class="acc-title">Personajes y profesiones</span><span class="acc-sum" id="sumPersonajes"></span></button>
           <div class="acc-body">
-            <div class="tags-wrap" id="personajesWrap" onclick="document.getElementById('personajeInp').focus()">
-              <input type="text" id="personajeInp" class="tag-inp" placeholder="Escribe y pulsa Enter…" list="personajeSuggestions">
-            </div>
-            <div class="fhint">Enter o coma para añadir · Backspace elimina el último · Si no aparece en la lista, escríbelo igualmente</div>
             <div class="chip-group" id="personajeChips"></div>
+            <div class="row-inp"><input type="text" id="personajeInp" class="finput" placeholder="Añadir otra…" list="personajeSuggestions" aria-label="Añadir a Personajes y profesiones"></div>
           </div>
         </div>
         <div class="acc-group" id="secIdentidad">
-          <div class="acc-head" onclick="toggleAcc(this)">
-            <span class="acc-title">🏳️‍⚧️ Identidad / Expresión de Género</span>
-            <span class="acc-right"><span class="acc-count" id="cntIdentidad"></span><span class="acc-chevron">▸</span></span>
-          </div>
+          <button type="button" class="acc-head" onclick="toggleAcc(this)" aria-expanded="false"><svg class="ic acc-chevron" aria-hidden="true"><use href="#i-chev"/></svg><span class="acc-title">Identidad y expresión de género</span><span class="acc-sum" id="sumIdentidad"></span></button>
           <div class="acc-body">
-            <div class="tags-wrap" id="identidadWrap" onclick="document.getElementById('identidadInp').focus()">
-              <input type="text" id="identidadInp" class="tag-inp" placeholder="Escribe y pulsa Enter…" list="identidadSuggestions">
-            </div>
-            <div class="fhint">Enter o coma para añadir · Backspace elimina el último · Si no aparece en la lista, escríbelo igualmente</div>
             <div class="chip-group" id="identidadChips"></div>
+            <div class="row-inp"><input type="text" id="identidadInp" class="finput" placeholder="Añadir otra…" list="identidadSuggestions" aria-label="Añadir a Identidad y expresión de género"></div>
           </div>
         </div>
         <div class="acc-group" id="secEdad">
-          <div class="acc-head" onclick="toggleAcc(this)">
-            <span class="acc-title">🎂 Edad Protagonistas</span>
-            <span class="acc-right"><span class="acc-count" id="cntEdad"></span><span class="acc-chevron">▸</span></span>
-          </div>
+          <button type="button" class="acc-head" onclick="toggleAcc(this)" aria-expanded="false"><svg class="ic acc-chevron" aria-hidden="true"><use href="#i-chev"/></svg><span class="acc-title">Edad de las protagonistas</span><span class="acc-sum" id="sumEdad"></span></button>
           <div class="acc-body">
-            <div class="tags-wrap" id="edadWrap" onclick="document.getElementById('edadInp').focus()">
-              <input type="text" id="edadInp" class="tag-inp" placeholder="Escribe y pulsa Enter…" list="edadSuggestions">
-            </div>
-            <div class="fhint">Enter o coma para añadir · Backspace elimina el último · Si no aparece en la lista, escríbelo igualmente</div>
             <div class="chip-group" id="edadChips"></div>
+            <div class="row-inp"><input type="text" id="edadInp" class="finput" placeholder="Añadir otra…" list="edadSuggestions" aria-label="Añadir a Edad de las protagonistas"></div>
           </div>
         </div>
         <div class="acc-group" id="secPais">
-          <div class="acc-head" onclick="toggleAcc(this)">
-            <span class="acc-title">🌍 País y Cultura</span>
-            <span class="acc-right"><span class="acc-count" id="cntPais"></span><span class="acc-chevron">▸</span></span>
-          </div>
+          <button type="button" class="acc-head" onclick="toggleAcc(this)" aria-expanded="false"><svg class="ic acc-chevron" aria-hidden="true"><use href="#i-chev"/></svg><span class="acc-title">País y cultura</span><span class="acc-sum" id="sumPais"></span></button>
           <div class="acc-body">
-            <div class="tags-wrap" id="paisWrap" onclick="document.getElementById('paisInp').focus()">
-              <input type="text" id="paisInp" class="tag-inp" placeholder="Escribe y pulsa Enter…" list="paisSuggestions">
-            </div>
-            <div class="fhint">Enter o coma para añadir · Backspace elimina el último · Si no aparece en la lista, escríbelo igualmente</div>
             <div class="chip-group" id="paisChips"></div>
+            <div class="row-inp"><input type="text" id="paisInp" class="finput" placeholder="Añadir otra…" list="paisSuggestions" aria-label="Añadir a País y cultura"></div>
           </div>
         </div>
         <div class="acc-group" id="secAdvertencias">
-          <div class="acc-head" onclick="toggleAcc(this)">
-            <span class="acc-title" style="color:#ffc847">⚠️ Advertencias de contenido</span>
-            <span class="acc-right"><span class="acc-count" id="cntAdvertencias"></span><span class="acc-chevron">▸</span></span>
-          </div>
+          <button type="button" class="acc-head" onclick="toggleAcc(this)" aria-expanded="false"><svg class="ic acc-chevron" aria-hidden="true"><use href="#i-chev"/></svg><span class="acc-title">Advertencias de contenido</span><span class="acc-sum" id="sumAdvertencias"></span></button>
           <div class="acc-body">
-            <div class="tags-wrap" id="advertenciasWrap" onclick="document.getElementById('advertenciaInp').focus()">
-              <input type="text" id="advertenciaInp" class="tag-inp" placeholder="Escribe y pulsa Enter…" list="advertenciaSuggestions">
-            </div>
-            <div class="fhint">Enter o coma para añadir · Backspace elimina el último · Si no aparece en la lista, escríbelo igualmente</div>
             <div class="chip-group" id="advertenciaChips"></div>
+            <div class="row-inp"><input type="text" id="advertenciaInp" class="finput" placeholder="Añadir otra…" list="advertenciaSuggestions" aria-label="Añadir a Advertencias de contenido"></div>
           </div>
         </div>
       </div>
     </div>
     <div class="m-footer">
-      <button class="tb-btn" data-close="editWrap">Cancelar</button>
-      <button class="tb-btn tb-neon" id="saveBtn">💾 Guardar</button>
+      <button class="tb-btn" onclick="cpFichaDescartar()">Cancelar</button>
+      <button class="tb-btn tb-pink" id="saveBtn">Guardar historia</button>
     </div>
   </div>
 </div>
@@ -2295,10 +2381,10 @@ tr.row-dup > td:first-child { box-shadow: inset 3px 0 0 var(--row-c); }
   <div class="modal del-modal">
     <div class="m-header">
       <div class="m-title">Eliminar</div>
-      <button class="m-x" data-close="delWrap">✕</button>
+      <button class="m-x" data-close="delWrap" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="del-body">
-      <div class="del-ico">🗑️</div>
+      <div class="del-ico"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></div>
       <div class="del-txt">¿Eliminar <strong id="delTitle"></strong>?<br>Esta acción no se puede deshacer.</div>
     </div>
     <div class="m-footer">
@@ -2313,10 +2399,10 @@ tr.row-dup > td:first-child { box-shadow: inset 3px 0 0 var(--row-c); }
   <div class="modal del-modal" role="dialog" aria-modal="true" aria-labelledby="impConfTitle">
     <div class="m-header">
       <div class="m-title" id="impConfTitle">Reemplazar el catálogo</div>
-      <button class="m-x" data-close="importConfirmWrap">✕</button>
+      <button class="m-x" data-close="importConfirmWrap" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="del-body">
-      <div class="del-ico">⚠️</div>
+      <div class="del-ico"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg></div>
       <div class="del-txt" id="impConfTxt"></div>
     </div>
     <div class="m-footer">
@@ -2331,10 +2417,10 @@ tr.row-dup > td:first-child { box-shadow: inset 3px 0 0 var(--row-c); }
   <div class="modal del-modal" role="dialog" aria-modal="true" aria-labelledby="expConfTitle">
     <div class="m-header">
       <div class="m-title" id="expConfTitle">Confirmar guardado</div>
-      <button class="m-x" data-close="exportConfirmWrap">✕</button>
+      <button class="m-x" data-close="exportConfirmWrap" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="del-body">
-      <div class="del-ico">💾</div>
+      <div class="del-ico"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></div>
       <div class="del-txt">Se ha iniciado la descarga de <strong id="expConfName"></strong>.<br>El navegador no avisa de si se guardó o se canceló. ¿Has guardado el archivo?<br>Si no lo confirmas, el aviso de cambios sin exportar se mantiene.</div>
     </div>
     <div class="m-footer">
@@ -2359,6 +2445,7 @@ tr.row-dup > td:first-child { box-shadow: inset 3px 0 0 var(--row-c); }
 <div class="toast" id="toast"></div>
 
 <script>
+function ic(n){return '<svg class="ic" aria-hidden="true"><use href="#i-'+n+'"/></svg>';}
 const DATA_URL='manga_data.json';
 const LINKS_URL='official_links.json';
 const DEFAULT_LINKS=[
@@ -2369,13 +2456,12 @@ const DEFAULT_LINKS=[
 ];
 const ADULT_TAGS=new Set(['erotica','erotic','erótica']);
 const ECLS={Finalizado:'b-fin',Continúa:'b-cont',Hiatus:'b-hiatus',Cancelado:'b-cancel'};
-const EICO={Finalizado:'✓',Continúa:'▶',Hiatus:'⏸',Cancelado:'✗'};
 let allData=[],filtered=[],editingId=null,deletingId=null,page=1,perPage=25,tagsList=[],altList=[],autorList=[],tropesList=[],personajesList=[],advertenciasList=[],subgenerosList=[],dinamicaList=[],identidadList=[],edadList=[],paisList=[],lecturaLinksList=[];
 let officialLinks=[];
 
 /* ── LISTAS CANÓNICAS DE CATEGORÍAS (misma fuente que admin de libros) ── */
 const GENERO_OPTS=['Acción','Aventura','Biografía','Ciencia Ficción','Comedia Romántica','Contemporánea','Dark Academia','Distopía','Drama','Ensayo','Fantasía','Fantasía Urbana','Filosofía','Gótico','Histórica','Horror','Juvenil','Misterio','New Adult','No Ficción','Paranormal','Psicológico','Romance','Thriller','YA'];
-const SUBGENERO_OPTS=['Amnesia','Autodescubrimiento','Baihee 🐉','BDSM','Bisexual','Bullying','Celebridad','Coming of Age','Coming Out','Crimen','Dark Romance','Deporte','Erótica','Familia','Feminismo','GL Thai 🇹🇭','Interracial','Mafia','Magia','Mitología','Música','Navidad','No Binarie','Omegaverse','Poesía','Poliamor','Queer','Reality Show','Reencarnación','Segunda Oportunidad','Small Town','Sobrenatural','Trans','Universidad','Viaje en el Tiempo','Wattpad','WhyChoose'];
+const SUBGENERO_OPTS=['Amnesia','Autodescubrimiento','Baihee','BDSM','Bisexual','Bullying','Celebridad','Coming of Age','Coming Out','Crimen','Dark Romance','Deporte','Erótica','Familia','Feminismo','GL Thai','Interracial','Mafia','Magia','Mitología','Música','Navidad','No Binarie','Omegaverse','Poesía','Poliamor','Queer','Reality Show','Reencarnación','Segunda Oportunidad','Small Town','Sobrenatural','Trans','Universidad','Viaje en el Tiempo','Wattpad','WhyChoose'];
 const DINAMICA_OPTS=['Alfa × Omega','Andrógina × Andrógina','Andrógina × Butch','Andrógina × Femme','Bodyguard × VIP','Boss × Employee','Bruja × Mortal','Butch × Butch','Butch × Femme','Caos × Control','Cazadora × Monstruo','Cazadora × Presa','Chapera × Butch','Chapera × Femme','Dark × Light','Detective × Sospechosa','Diosa × Devota','Dominante × Sumisa','Famosa × Anónima','Femme × Femme','Feroz × Tierna','Fría × Cálida','Grumpy × Sunshine','Hada × Humana','Ice Queen × Softie','Ice Queen × Sunshine','Introvertida × Extrovertida','Jefa × Subordinada','Masc × Femme','Masc × Masc','Masc × Soft Butch','Mentora × Aprendiz','Nerd × Jock','Nerd × Popular','Protectora × Delicada','Realeza × Plebeya','Rich × Poor','Seria × Divertida','Sirena × Marinera','Soft Butch × Femme','Stud × Femme','Switch × Switch','Top × Bottom','Vampira × Humana','Veterana × Novata'];
 const TROPE_OPTS=['Age Gap','Alpha/Beta/Omega','Arranged Marriage',"Best Friend's Sister",'Bi Awakening','Bodyguard / VIP','Childhood Friends','Coming Out tardío','Conexión Mental / Bond','Destined Lovers','Enemies to Lovers','Fake Relationship','Forbidden Love','Forced Proximity','Found Family','Friends to Lovers','Friends with Benefits','Hurt/Comfort','Ice Queen × Toaster Oven','Jealousy Trope','Lesbian Awakening','Love Triangle','Marriage of Convenience','May-December Romance','One Night Stand → More','Only One Bed','Opposites Attract','Reencarnación','Revenge Romance','Rich / Poor Romance','Rivals to Lovers','Road Trip','Roommates','Second Chance Romance','Secret Relationship','Slow Burn','Soulmates','Sex Toys / Juguetes Sexuales','Stranded Together','Strangers to Lovers','Student × Teacher','Toaster Oven','Unrequited Love','Vacation Romance','WhyChoose','Workplace Romance'];
 const PERSONAJE_OPTS=['Abogada','Actriz','Ángel','Arqueóloga','Artista','Azafata','Bailarina','Bombera','Bruja','Camarera','Cambiaformas','Cantante','CEO','Chef','Científica','Demonio','Deportista','Detective','Diosa','Doctora / Médica','Editora','Empresaria','Enfermera','Escritora','Espíritu / Fantasma','Estudiante','Famosa','Farmacéutica','Florista','Fotógrafa','Futbolista','Granjera','Guardaespaldas','Hacker','Hada','Inspectora','Investigadora','Jardinera','Madre Soltera','Millonaria / Billonaria','Modelo','Mujer Lobo','Música','Piloto','Pirata','Policía','Política','Profesora','Psicóloga','Realeza','Reportera / Periodista','Sirena','Tatuadora','Vampira','Veterinaria','Zombie'];
@@ -2384,35 +2470,43 @@ const EDAD_OPTS=['Young Adult (15–18)','New Adult (18–24)','25–39','+40'];
 const PAIS_OPTS=['Alemania','Argentina','Australia','Brasil','Canadá','Chile','China','Colombia','Corea del Sur','España','Estados Unidos','Francia','India','Italia','Japón','México','Reino Unido','Tailandia','Taiwán','Vietnam','Ambientación africana','Ambientación árabe','Ambientación asiática','Ambientación europea','Ambientación latinoamericana','Ambientación nórdica','Cultura indígena','Mundo fantástico'];
 const ADVERTENCIA_OPTS=['Abandono','Aborto','Abuso de Poder','Abuso Emocional / Gaslighting','Abuso Infantil','Abuso Sexual','Acoso / Hostigamiento','Acoso Cibernético','Acoso Sexual','Adopción Involuntaria','Adulto con Menor (relación)','Alcohol','Ansiedad / Ataques de Pánico','Anticoncepción sin Consentimiento','Autolesión','Bifobia','Bullying','Clasismo','Conflictos Familiares','Consentimiento Dudoso (Dub-Con)','Contenido Adulto (R18)','Crímenes de Odio','Crueldad Animal','Depresión','Disociación','Distanciamiento Familiar / Rechazo','Drogado sin Consentimiento','Drogas / Consumo de Sustancias','Embarazo Forzado','Enfermedad Mental','Enfermedad Terminal','Esclavitud','Esclavitud Sexual','Gordofobia / Fobia Corporal','Grooming','Guerra / Conflicto Armado','Homofobia','Hospitalización Psiquiátrica','Ideación Suicida','Incesto','Infantilización','Infertilidad / Pérdida Gestacional','Infidelidad','Islamofobia','Juego Patológico','Lesbofobia','Maltrato / Muerte de Animal','Maltrato Físico','Manipulación Psicológica','Matrimonio Forzado','Misoginia','Muerte','Muerte de un Ser Querido','Outing (revelar orientación sin consentimiento)','Parto / Complicaciones','Pensamientos Intrusivos / TOC','Persecución Religiosa','Pornografía de Venganza','Prostitución / Trabajo Sexual','PTSD / Trauma','Queerofobia / LGTBfobia','Racismo','Relación Tóxica','Secuestro / Cautiverio','Sin Consentimiento (Non-Con)','Sobredosis','Stalking','Suicidio / Intento de Suicidio','Terapia de Conversión','Terrorismo','Tráfico de Personas','Tráfico Sexual','Traición del Propio Cuerpo','Transfobia','Trastorno Bipolar','Trastornos Alimentarios','Trauma Mental','Trauma Religioso','Vergüenza Sexual (Slut Shaming)','Violación','Violación Grupal','Violencia Doméstica','Violencia Gráfica','Violencia sobre Personajes Secundarios'];
 
+/* Opciones de cada categoría: la lista fija más todo lo que ya se usa en el catálogo, para elegir siempre lo mismo y no crear variantes */
+let _optsCache={};
+function catOpts(c){
+  if(_optsCache[c.campo])return _optsCache[c.campo];
+  const set=new Set(c.opts);allData.forEach(e=>(e[c.campo]||[]).forEach(v=>set.add(v)));
+  const extra=[...set].slice(c.opts.length);
+  // las edades llevan orden propio; el resto, alfabético
+  return _optsCache[c.campo]=c.campo==='edad_protagonistas'?[...set]:extra.length?[...set].sort((a,b)=>a.localeCompare(b,'es')):c.opts;
+}
 /* Config: mapea cada categoría a su lista activa, su datalist, su contenedor de chips y sus funciones add/render */
 function getChipConfig(){
   return {
-    genero:      {opts:GENERO_OPTS,      list:tagsList,         datalist:'generoSuggestions',      chipId:'generoChips',      add:addTag,         render:renderPills},
-    subgenero:   {opts:SUBGENERO_OPTS,   list:subgenerosList,   datalist:'subgeneroSuggestions',   chipId:'subgeneroChips',   add:addSubgenero,   render:renderSubgeneroPills},
-    dinamica:    {opts:DINAMICA_OPTS,    list:dinamicaList,     datalist:'dinamicaSuggestions',    chipId:'dinamicaChips',    add:addDinamica,    render:renderDinamicaPills},
-    trope:       {opts:TROPE_OPTS,       list:tropesList,       datalist:'tropeSuggestions',       chipId:'tropeChips',       add:addTrope,       render:renderTropePills},
-    personaje:   {opts:PERSONAJE_OPTS,   list:personajesList,   datalist:'personajeSuggestions',   chipId:'personajeChips',   add:addPersonaje,   render:renderPersonajePills},
-    identidad:   {opts:IDENTIDAD_OPTS,   list:identidadList,    datalist:'identidadSuggestions',   chipId:'identidadChips',   add:addIdentidad,   render:renderIdentidadPills},
-    edad:        {opts:EDAD_OPTS,        list:edadList,         datalist:'edadSuggestions',        chipId:'edadChips',        add:addEdad,        render:renderEdadPills},
-    pais:        {opts:PAIS_OPTS,        list:paisList,         datalist:'paisSuggestions',        chipId:'paisChips',        add:addPais,        render:renderPaisPills},
-    advertencia: {opts:ADVERTENCIA_OPTS, list:advertenciasList, datalist:'advertenciaSuggestions', chipId:'advertenciaChips', add:addAdvertencia, render:renderAdvertenciaPills},
+    genero:      {campo:'tags', opts:GENERO_OPTS,      list:tagsList,         datalist:'generoSuggestions',      chipId:'generoChips',      add:addTag,         render:renderPills},
+    subgenero:   {campo:'subgeneros', opts:SUBGENERO_OPTS,   list:subgenerosList,   datalist:'subgeneroSuggestions',   chipId:'subgeneroChips',   add:addSubgenero,   render:renderSubgeneroPills},
+    dinamica:    {campo:'dinamica_pareja', opts:DINAMICA_OPTS,    list:dinamicaList,     datalist:'dinamicaSuggestions',    chipId:'dinamicaChips',    add:addDinamica,    render:renderDinamicaPills},
+    trope:       {campo:'tropos', opts:TROPE_OPTS,       list:tropesList,       datalist:'tropeSuggestions',       chipId:'tropeChips',       add:addTrope,       render:renderTropePills},
+    personaje:   {campo:'personajes', opts:PERSONAJE_OPTS,   list:personajesList,   datalist:'personajeSuggestions',   chipId:'personajeChips',   add:addPersonaje,   render:renderPersonajePills},
+    identidad:   {campo:'identidad_genero', opts:IDENTIDAD_OPTS,   list:identidadList,    datalist:'identidadSuggestions',   chipId:'identidadChips',   add:addIdentidad,   render:renderIdentidadPills},
+    edad:        {campo:'edad_protagonistas', opts:EDAD_OPTS,        list:edadList,         datalist:'edadSuggestions',        chipId:'edadChips',        add:addEdad,        render:renderEdadPills},
+    pais:        {campo:'pais_cultura', opts:PAIS_OPTS,        list:paisList,         datalist:'paisSuggestions',        chipId:'paisChips',        add:addPais,        render:renderPaisPills},
+    advertencia: {campo:'advertencias', opts:ADVERTENCIA_OPTS, list:advertenciasList, datalist:'advertenciaSuggestions', chipId:'advertenciaChips', add:addAdvertencia, render:renderAdvertenciaPills},
   };
 }
 function populateDatalists(){
-  const cfg=getChipConfig();
-  Object.values(cfg).forEach(c=>{
+  Object.values(getChipConfig()).forEach(c=>{
     const dl=document.getElementById(c.datalist);
-    if(dl && !dl.childElementCount)dl.innerHTML=c.opts.map(v=>`<option value="${esc(v)}">`).join('');
+    if(dl)dl.innerHTML=catOpts(c).map(v=>`<option value="${esc(v)}">`).join('');
   });
 }
 function renderChipGroup(kind){
   const cfg=getChipConfig()[kind];
-  if(!cfg)return;
-  const el=document.getElementById(cfg.chipId);
+  const el=cfg&&document.getElementById(cfg.chipId);
   if(!el)return;
-  el.innerHTML=cfg.opts.map(v=>{
-    const active=cfg.list.includes(v);
-    return `<button type="button" class="chip-opt${active?' active':''}" onclick="chipClick('${kind}','${v.replace(/\\/g,'\\\\').replace(/'/g,"\\'")}')">${esc(v)}</button>`;
+  const opts=catOpts(cfg),propias=cfg.list.filter(v=>!opts.includes(v)); // lo escrito a mano también sale como chip marcado
+  el.innerHTML=[...propias,...opts].map(v=>{
+    const on=cfg.list.includes(v);
+    return `<button type="button" class="chip-opt${on?' active':''}" aria-pressed="${on}" onclick="chipClick('${kind}',${jsArg(v)})">${esc(v)}</button>`;
   }).join('');
 }
 function renderAllChipGroups(){
@@ -2424,211 +2518,146 @@ function chipClick(kind,val){
   if(cfg.list.includes(val))cfg.list.splice(cfg.list.indexOf(val),1);
   else cfg.add(val);
   cfg.render();
-  renderChipGroup(kind);
 }
 
-// ── BUSCADOR MANGADEX ─────────────────────────────────────
-let mdLastResults=[];
-const MD_LANG_TO_PAIS={ja:'Japón',ko:'Corea del Sur',zh:'China','zh-hk':'Taiwán',en:'Estados Unidos',th:'Tailandia',fr:'Francia',es:'España',de:'Alemania',it:'Italia',vi:'Vietnam','pt-br':'Brasil'};
-const MD_STATUS_TO_ESTADO={ongoing:'Continúa',completed:'Finalizado',hiatus:'Hiatus',cancelled:'Cancelado'};
-const MD_RATING_TO_CONTENT={safe:'safe',suggestive:'sugestiva',erotica:'erotica',pornographic:'erotica'};
-const MD_DEMO_MAP={shounen:'shounen',shoujo:'shoujo',josei:'josei',seinen:'seinen'};
-/* Sección (tipo de obra) según el idioma original en MangaDex */
-const MD_LANG_TO_SECCION={ja:'Manga',ko:'Manhwa',zh:'Manhua','zh-hk':'Manhua',en:'Cómic',fr:'Cómic',es:'Cómic','es-la':'Cómic',de:'Cómic',it:'Cómic',ru:'Cómic','pt-br':'Cómic'};
-
-/* Capítulos totales: primero attributes.lastChapter; si viene vacío, se mira el mayor nº de capítulo en /aggregate */
-function parseChapterCountMD(v){
-  const n=parseFloat(v);
-  return (isFinite(n)&&n>0)?Math.floor(n):0;
+// ── BUSCADOR ANILIST ──────────────────────────────────────
+/* Sustituye al de MangaDex, que ahora responde con una verificación anti-bots tanto en su buscador como en sus portadas. */
+const AL_PAIS={JP:'Japón',KR:'Corea del Sur',CN:'China',TW:'Taiwán'};
+const AL_SECCION={JP:'Manga',KR:'Manhwa',CN:'Manhua',TW:'Manhua'};
+const AL_ESTADO={RELEASING:'Continúa',FINISHED:'Finalizado',HIATUS:'Hiatus',CANCELLED:'Cancelado'};
+const AL_DEMO={Shoujo:'shoujo',Shounen:'shounen',Seinen:'seinen',Josei:'josei'};
+/* Géneros y etiquetas de AniList (en inglés) → categoría y nombre que ya usa el catálogo */
+const AL_TAGS={
+  'Action':['genero','Acción'],'Adventure':['genero','Aventura'],'Comedy':['genero','Comedia'],'Drama':['genero','Drama'],'Fantasy':['genero','Fantasía'],'Horror':['genero','Horror'],'Mystery':['genero','Misterio'],'Psychological':['genero','Psicológico'],'Romance':['genero','Romance'],'Sci-Fi':['genero','Ciencia Ficción'],'Slice of Life':['genero','Slice of Life'],'Supernatural':['subgenero','Sobrenatural'],'Thriller':['genero','Thriller'],'Hentai':['genero','Erótica'],'Ecchi':['subgenero','Erótica'],'Historical':['genero','Histórica'],'Tragedy':['genero','Tragedia'],'Urban Fantasy':['genero','Fantasía Urbana'],
+  'School':['subgenero','Vida Escolar'],'College':['subgenero','Universidad'],'Office':['subgenero','Oficina'],'Magic':['subgenero','Magia'],'Reincarnation':['subgenero','Reencarnación'],'Time Manipulation':['subgenero','Viaje en el Tiempo'],'Crossdressing':['subgenero','Crossdressing'],'Omegaverse':['subgenero','Omegaverse'],'Mafia':['subgenero','Mafia'],'Crime':['subgenero','Crimen'],'Bondage':['subgenero','BDSM'],'Amnesia':['subgenero','Amnesia'],'Martial Arts':['subgenero','Artes Marciales'],'Military':['subgenero','Militar'],'Polyamorous':['subgenero','Poliamor'],'Coming of Age':['subgenero','Coming of Age'],
+  'Age Gap':['trope','Age Gap'],'Love Triangle':['trope','Love Triangle'],'Arranged Marriage':['trope','Arranged Marriage'],'Unrequited Love':['trope','Unrequited Love'],'Cohabitation':['trope','Roommates'],'Found Family':['trope','Found Family'],
+  'Vampire':['personaje','Vampira'],'Witch':['personaje','Bruja'],'Idol':['personaje','Idol'],'Villainess':['personaje','Villana'],'Ghost':['personaje','Espíritu / Fantasma'],'Zombie':['personaje','Zombie'],'Monster Girl':['personaje','Chicas Monstruo'],'Office Lady':['personaje','Oficinista'],'Teacher':['personaje','Profesora'],'Mermaid':['personaje','Sirena'],'Royal Affairs':['personaje','Realeza'],'Demons':['personaje','Demonio'],'Delinquents':['personaje','Delincuente'],'Maids':['personaje','Sirvienta'],
+  'Tomboy':['identidad','Masc'],'Transgender':['identidad','Trans'],'Asexual':['identidad','Asexual'],'Bisexual':['identidad','Bisexual'],
+  'Bullying':['advertencia','Bullying'],'Suicide':['advertencia','Suicidio / Intento de Suicidio'],'Rape':['advertencia','Violación'],'Incest':['advertencia','Incesto'],'Drugs':['advertencia','Drogas / Consumo de Sustancias'],'Gore':['advertencia','Violencia Gráfica'],'Self-Harm':['advertencia','Autolesión'],'Slavery':['advertencia','Esclavitud'],'War':['advertencia','Guerra / Conflicto Armado']
+};
+let alLast=[];
+async function alFetch(q){
+  const query='query($q:String){Page(perPage:6){media(search:$q,type:MANGA,format_not:NOVEL){id title{romaji english native}synonyms startDate{year}status chapters countryOfOrigin isAdult genres tags{name rank isMediaSpoiler}description(asHtml:false)coverImage{extraLarge medium}staff(perPage:8){edges{role node{name{full}}}}}}}';
+  const r=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({query,variables:{q}})});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  return (await r.json()).data.Page.media;
 }
-async function fetchChapterCountMD(mangaId){
+const alTitulo=m=>m.title.english||m.title.romaji||m.title.native||'';
+function alMsg(id,t,mal){const e=document.getElementById(id);e.textContent=t;e.className='fhint'+(mal?' mal':'');}
+async function searchAniList(){
+  const q=document.getElementById('alQuery').value.trim()||document.getElementById('fTitulo').value.trim(),box=document.getElementById('alResults');
+  if(!q){alMsg('alStatus','Escribe un título para buscar.',true);return;}
+  box.innerHTML='';alMsg('alStatus','Buscando…');
+  try{alLast=await alFetch(q);}catch(e){alMsg('alStatus','AniList no responde ahora mismo. Espera un minuto y vuelve a probar.',true);return;}
+  if(!alLast.length){alMsg('alStatus','Sin resultados. Prueba con el título original o romanizado.',true);return;}
+  alMsg('alStatus','Elige una. Solo se rellena lo que esté vacío.');
+  box.innerHTML=alLast.map((m,i)=>`<button type="button" class="al-item" onclick="applyAniList(${i})"><img src="${esc(m.coverImage.medium)}" alt="" referrerpolicy="no-referrer"><span><strong>${esc(alTitulo(m))}</strong><small>${[AL_SECCION[m.countryOfOrigin],m.startDate.year,AL_ESTADO[m.status]].filter(Boolean).map(esc).join(' · ')}</small></span></button>`).join('');
+}
+function applyAniList(i){
+  const m=alLast[i];if(!m)return;
+  const $=id=>document.getElementById(id),hecho=[],pon=(id,v,n)=>{if(v&&!$(id).value.trim()){$(id).value=v;hecho.push(n);}};
+  pon('fTitulo',alTitulo(m),'título');
+  if(!altList.length){
+    const ya=$('fTitulo').value.trim();
+    [...new Set([m.title.native,m.title.romaji,m.title.english,...m.synonyms])].filter(t=>t&&t!==ya).slice(0,4).forEach(addAlt);
+    if(altList.length)hecho.push('títulos alternativos');
+  }
+  if(!autorList.length){
+    m.staff.edges.filter(e=>/story|art|original/i.test(e.role)&&!/assist|translat|letter|touch/i.test(e.role)).forEach(e=>addAutor(e.node.name.full));
+    if(autorList.length)hecho.push('autora');
+  }
+  pon('fAnioInicio',m.startDate.year,'año');
+  const nueva=!editingId;
+  if(nueva&&AL_ESTADO[m.status]){$('fEstado').value=AL_ESTADO[m.status];syncCaps();hecho.push('estado');}
+  if((nueva||$('fSeccion').value==='Sin Clasificación')&&AL_SECCION[m.countryOfOrigin]){$('fSeccion').value=AL_SECCION[m.countryOfOrigin];hecho.push('sección');}
+  if(!$('fCaps').disabled)pon('fCaps',m.chapters,'capítulos');
+  if(!$('fImagen').value.trim()||covBlocked($('fImagen').value)){$('fImagen').value=m.coverImage.extraLarge;updateCov(m.coverImage.extraLarge);hecho.push('portada');}
+  pon('fDesc',(m.description||'').replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'').replace(/\n{3,}/g,'\n\n').trim(),'sinopsis (en inglés)');
+  if(!paisList.length&&AL_PAIS[m.countryOfOrigin]){addPais(AL_PAIS[m.countryOfOrigin]);hecho.push('país');}
+  const tags=[...m.genres,...m.tags.filter(t=>t.rank>=60&&!t.isMediaSpoiler).map(t=>t.name)];
+  const demo=tags.map(t=>AL_DEMO[t]).find(Boolean);if(demo)pon('fDemografico',demo,'demográfico');
+  if(m.isAdult){$('fAdult').checked=true;updateAdultLbl();}
+  const cfg=getChipConfig();let n=0;
+  tags.forEach(t=>{const x=AL_TAGS[t];if(!x)return;const c=getChipConfig()[x[0]];if(!c.list.includes(x[1])){cfg[x[0]].add(x[1]);n++;}});
+  if(n)hecho.push(n+(n===1?' etiqueta':' etiquetas'));
+  $('alResults').innerHTML='';
+  alMsg('alStatus',hecho.length?'Rellenado: '+hecho.join(', ')+'.':'No había nada vacío que rellenar.');
+  buscaDuplicado();refreshSums();
+}
+/* Solo la portada: prueba con el título y los alternativos y enseña las que encuentra */
+async function buscarPortada(){
+  const box=document.getElementById('covResults'),nombres=[document.getElementById('fTitulo').value.trim(),...altList].filter(Boolean).slice(0,3);
+  if(!nombres.length){alMsg('covHint','Escribe antes el título.',true);return;}
+  box.innerHTML='';alMsg('covHint','Buscando…');
   try{
-    const res=await fetch('https://api.mangadex.org/manga/'+mangaId+'/aggregate');
-    const data=await res.json();
-    let max=0;
-    Object.values(data.volumes||{}).forEach(v=>{
-      Object.keys((v&&v.chapters)||{}).forEach(k=>{
-        const n=parseFloat(k);
-        if(isFinite(n)&&n>max)max=n;
-      });
-    });
-    return Math.floor(max);
-  }catch(err){return 0;}
+    let ms=[];for(const q of nombres){ms=await alFetch(q);if(ms.length)break;}
+    alMsg('covHint',ms.length?'Pulsa la que sea.':'AniList no tiene esta historia. Pega la dirección de otra portada.',!ms.length);
+    box.innerHTML=ms.map(m=>`<button type="button" title="${esc(alTitulo(m))}" onclick="ponPortada(${jsArg(m.coverImage.extraLarge)})"><img src="${esc(m.coverImage.medium)}" alt="${esc(alTitulo(m))}" referrerpolicy="no-referrer"></button>`).join('');
+  }catch(e){alMsg('covHint','AniList no responde ahora mismo. Espera un minuto y vuelve a probar.',true);}
 }
+function ponPortada(u){document.getElementById('fImagen').value=u;document.getElementById('covResults').innerHTML='';updateCov(u);refreshSums();}
 
-function cleanStrMD(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]/g,'').toLowerCase();}
-function matchTagsFromTextMD(text,list){
-  const ct=cleanStrMD(text);
-  const found=[];
-  list.forEach(item=>{
-    const ci=cleanStrMD(item);
-    if(ci.length>=4 && ct.indexOf(ci)>=0) found.push(item);
+// ── PEGAR UNA FICHA ───────────────────────────────────────
+/* Lee «Campo: valor», tablas y títulos seguidos de texto. No pisa lo ya escrito; en las categorías solo marca lo que existe en las listas. */
+const PF_CAMPOS={
+  titulo:'titulo,title,nombre',alt:'titulos alternativos,titulo alternativo,otros titulos,titulo original,alternativos',
+  autor:'autor,autora,autor a,autores as,autores,autoras,autor artista,autora artista,artista,artistas,autor o artista,autora o artista,guion,dibujo,historia y arte,author',
+  seccion:'seccion,tipo,formato,categoria',estado:'estado,status,estado de publicacion',caps:'capitulos,capitulos totales,numero de capitulos,episodios',
+  anio:'ano,ano de inicio,ano de publicacion,publicacion,fecha,fecha de publicacion',rating:'clasificacion,clasificacion de contenido,rating',demo:'demografico,demografia',
+  imagen:'portada,imagen,cover,url de portada',desc:'sinopsis,descripcion,resumen,argumento',
+  genero:'genero,generos,generos principales',subgenero:'subgenero,subgeneros,tematicas,tematica,subgeneros tematicas,subgeneros y tematicas',
+  dinamica:'dinamica,dinamicas,dinamica de pareja',trope:'tropo,tropos,trope,tropes,tropos narrativos',personaje:'personaje,personajes,profesion,profesiones,personajes profesiones,personajes y profesiones',
+  identidad:'identidad,identidades,identidad de genero,identidad expresion de genero',edad:'edad,edades,edad protagonistas,edad de las protagonistas',pais:'pais,paises,pais y cultura,pais de origen,origen',
+  advertencia:'advertencia,advertencias,advertencias de contenido,avisos,avisos de contenido,content warnings'
+};
+const pfNorm=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\((\w)\)/g,'$1').replace(/[^a-z0-9+]+/g,' ').trim();
+const PF_CLAVE={};Object.entries(PF_CAMPOS).forEach(([k,v])=>v.split(',').forEach(n=>{PF_CLAVE[n]=k;}));
+function pfLee(txt){
+  const out={};let cur=null;
+  txt.replace(/\r/g,'').split('\n').forEach(raw=>{
+    let l=raw.replace(/\*\*|__/g,'').replace(/^[\s>#•*–-]+/,'').trim();
+    if(/^\|/.test(l)||l.includes('\t'))l=l.replace(/^\||\|$/g,'').split(/\||\t/).map(x=>x.trim()).filter(Boolean).join(': ').replace(/::/,':');
+    if(/^[\s:|-]*$/.test(l)){if(cur==='desc'&&out.desc)out.desc+='\n\n';return;}
+    const m=l.match(/^([^:]{2,45}):\s*(.*)$/),k=m&&PF_CLAVE[pfNorm(m[1])]||(!m&&PF_CLAVE[pfNorm(l)])||(m&&!m[2]&&PF_CLAVE[pfNorm(m[1])]);
+    if(k){cur=k;const v=m?m[2].trim():'';if(v)out[k]=out[k]?out[k]+(k==='desc'?'\n':', ')+v:v;return;}
+    if(m&&cur!=='desc'){cur=null;return;} // un campo que no conocemos: se ignora
+    if(cur)out[cur]=(out[cur]?out[cur]+(cur==='desc'?(out[cur].endsWith('\n')?'':'\n'):', '):'')+l;
+    else if(!out.titulo)out.titulo=l;
   });
-  return found;
+  if(out.desc)out.desc=out.desc.replace(/\n{3,}/g,'\n\n').trim();
+  return out;
 }
-
-async function searchMangaDex(){
-  const status=document.getElementById('mdStatus');
-  const resultsWrap=document.getElementById('mdResults');
-  const q=(document.getElementById('mdQuery').value||'').trim();
-  if(!q){status.style.color='var(--neon2)';status.textContent='Escribe un título para buscar.';return;}
-
-  status.style.color='var(--dim)';status.textContent='Buscando…';
-  resultsWrap.style.display='none';resultsWrap.innerHTML='';
-
-  try{
-    const url='https://api.mangadex.org/manga?title='+encodeURIComponent(q)+'&limit=5&includes[]=cover_art&includes[]=author&includes[]=artist&order[relevance]=desc';
-    const res=await fetch(url);
-    const data=await res.json();
-    mdLastResults=data.data||[];
-
-    if(!mdLastResults.length){
-      status.style.color='var(--neon2)';
-      status.textContent='Sin resultados. Prueba con el título en inglés o romanizado.';
-      return;
-    }
-
-    resultsWrap.innerHTML=mdLastResults.map((m,i)=>{
-      const at=m.attributes||{};
-      const titleObj=at.title||{};
-      const title=titleObj.en||titleObj['ja-ro']||titleObj.ja||Object.values(titleObj)[0]||'(sin título)';
-      const cover=(m.relationships||[]).find(r=>r.type==='cover_art');
-      const fileName=cover&&cover.attributes?cover.attributes.fileName:null;
-      const thumb=fileName?`https://uploads.mangadex.org/covers/${m.id}/${fileName}.256.jpg`:'';
-      const meta=[at.year,at.status].filter(Boolean).join(' · ');
-      return `<div style="display:flex;gap:10px;align-items:center;padding:8px 10px;background:var(--surface3);border:1px solid var(--border);cursor:pointer" onclick="applyMangaDexResult(${i})">
-        ${thumb?`<img src="${esc(thumb)}" style="width:34px;height:50px;object-fit:cover;flex-shrink:0;border:1px solid var(--border)">`:`<div style="width:34px;height:50px;display:flex;align-items:center;justify-content:center;background:var(--surface2);flex-shrink:0">📕</div>`}
-        <div style="flex:1;min-width:0">
-          <div style="font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(title)}</div>
-          <div style="font-size:10.5px;color:var(--dim)">${esc(meta)}</div>
-        </div>
-      </div>`;
-    }).join('');
-    resultsWrap.style.display='flex';
-    status.style.color='var(--neon3)';
-    status.textContent='Elige un resultado para rellenar el formulario.';
-  }catch(err){
-    status.style.color='var(--neon2)';
-    status.textContent='Error al buscar. Revisa tu conexión.';
-  }
-}
-
-async function applyMangaDexResult(i){
-  const m=mdLastResults[i];
-  if(!m) return;
-  const at=m.attributes||{};
-  let filled=0;
-  let seccionMsg='',capsMsg='';
-  document.getElementById('mdResults').style.display='none';
-
-  const titleObj=at.title||{};
-  const mainTitle=titleObj.en||titleObj['ja-ro']||titleObj.ja||Object.values(titleObj)[0]||'';
-  const fTitulo=document.getElementById('fTitulo');
-  if(mainTitle && !fTitulo.value.trim()){fTitulo.value=mainTitle;filled++;}
-
-  /* Títulos alternativos (hasta 4, sin repetir el principal) */
-  if(altList.length===0 && Array.isArray(at.altTitles)){
-    const seen=new Set([mainTitle]);
-    at.altTitles.forEach(obj=>{
-      Object.values(obj).forEach(v=>{
-        if(v && !seen.has(v) && altList.length<4){addAlt(v);seen.add(v);filled++;}
-      });
+function pegarFicha(){
+  const $=id=>document.getElementById(id),d=pfLee($('pasteInput').value),hecho=[],sin=[],igual=[];
+  if(!Object.keys(d).length){alMsg('pasteStatus','Pega primero la información.',true);return;}
+  const pon=(id,v,n)=>{if(!v)return;if($(id).value.trim()&&!$(id).disabled){igual.push(n);return;}$(id).value=v;hecho.push(n);};
+  const partes=v=>String(v||'').split(/[,;•·\n]+/).map(x=>x.replace(/^[\s–-]+/,'').replace(/\.$/,'').trim()).filter(Boolean);
+  const nueva=!editingId,elige=(id,v,n)=>{ // desplegables
+    if(!v)return;const o=[...$(id).options].find(x=>x.value&&(pfNorm(x.text)===pfNorm(v)||pfNorm(v).split(' ').includes(pfNorm(x.text))));
+    if(!o){sin.push(v);return;}if(!nueva&&$(id).value){igual.push(n);return;}$(id).value=o.value;hecho.push(n);};
+  pon('fTitulo',d.titulo,'título');
+  if(d.alt){partes(d.alt).forEach(addAlt);hecho.push('títulos alternativos');}
+  if(d.autor){if(autorList.length)igual.push('autora');else{partes(d.autor).forEach(addAutor);hecho.push('autora');}}
+  elige('fSeccion',d.seccion,'sección');
+  const est={'en curso':'Continúa','en emision':'Continúa','en publicacion':'Continúa','activo':'Continúa','ongoing':'Continúa','completo':'Finalizado','completa':'Finalizado','completado':'Finalizado','terminado':'Finalizado','terminada':'Finalizado','finalizada':'Finalizado','pausado':'Hiatus','en pausa':'Hiatus','cancelada':'Cancelado'};
+  elige('fEstado',d.estado&&(est[pfNorm(d.estado)]||d.estado),'estado');syncCaps();
+  const num=v=>(String(v||'').match(/\d+/)||[])[0];
+  if(d.caps&&!$('fCaps').disabled)pon('fCaps',num(d.caps),'capítulos');
+  pon('fAnioInicio',(String(d.anio||'').match(/\b(19|20)\d\d\b/)||[])[0],'año');
+  elige('fContentRating',d.rating,'clasificación');elige('fDemografico',d.demo,'demográfico');
+  if(/^https?:/.test(d.imagen||'')){pon('fImagen',d.imagen,'portada');updateCov($('fImagen').value.trim());}
+  pon('fDesc',d.desc,'sinopsis');
+  Object.keys(getChipConfig()).forEach(k=>{
+    if(!d[k])return;let n=0;
+    partes(d[k]).forEach(v=>{
+      const q=pfNorm(v),alias=Object.entries(AL_TAGS).find(([en,x])=>x[0]===k&&pfNorm(en)===q),c=getChipConfig()[k];
+      const o=alias?alias[1][1]:catOpts(c).find(x=>pfNorm(x)===q)||catOpts(c).find(x=>x.split(' / ').some(p=>pfNorm(p)===q))||catOpts(c).find(x=>pfNorm(x).replace(/s$/,'')===q.replace(/s$/,''));
+      if(o){c.add(o);n++;}else sin.push(v);
     });
-  }
-
-  /* Autor/a y artista (vienen expandidos por includes[]=author,artist) */
-  if(autorList.length===0){
-    (m.relationships||[]).filter(r=>r.type==='author'||r.type==='artist').forEach(r=>{
-      const name=r.attributes?r.attributes.name:null;
-      if(name){const before=autorList.length;addAutor(name);if(autorList.length>before)filled++;}
-    });
-  }
-
-  const fAnioInicio=document.getElementById('fAnioInicio');
-  if(at.year && !fAnioInicio.value){fAnioInicio.value=at.year;filled++;}
-
-  const estadoMapeado=MD_STATUS_TO_ESTADO[at.status];
-  if(estadoMapeado){
-    const fEstado=document.getElementById('fEstado');
-    fEstado.value=estadoMapeado;
-    fEstado.dispatchEvent(new Event('change'));
-    filled++;
-  }
-
-  /* Sección (Manga / Manhwa / Manhua…) según el idioma original.
-     No pisa la sección de una historia ya clasificada que estés editando. */
-  const fSeccion=document.getElementById('fSeccion');
-  const seccionMapeada=MD_LANG_TO_SECCION[at.originalLanguage]||'Sin Clasificación';
-  if(!editingId || fSeccion.value==='Sin Clasificación'){
-    fSeccion.value=seccionMapeada;
-    seccionMsg=' Sección: '+seccionMapeada+'.';
-    filled++;
-  }
-
-  /* Capítulos totales (solo aplica a Finalizado, que es cuando el campo se guarda) */
-  const fCaps=document.getElementById('fCaps');
-  if(document.getElementById('fEstado').value==='Finalizado' && !fCaps.value){
-    const status0=document.getElementById('mdStatus');
-    status0.style.color='var(--dim)';status0.textContent='Buscando capítulos totales…';
-    let totalCaps=parseChapterCountMD(at.lastChapter);
-    if(!totalCaps) totalCaps=await fetchChapterCountMD(m.id);
-    if(totalCaps>0){
-      fCaps.value=totalCaps;
-      capsMsg=' Capítulos: '+totalCaps+'.';
-      filled++;
-    }else{
-      capsMsg=' MangaDex no tiene el nº de capítulos: ponlo a mano.';
-    }
-  }
-
-  const fContentRating=document.getElementById('fContentRating');
-  const ratingMapeado=MD_RATING_TO_CONTENT[at.contentRating];
-  if(ratingMapeado && !fContentRating.value){fContentRating.value=ratingMapeado;filled++;}
-
-  const fDemografico=document.getElementById('fDemografico');
-  const demoMapeado=MD_DEMO_MAP[at.publicationDemographic];
-  if(demoMapeado && !fDemografico.value){fDemografico.value=demoMapeado;filled++;}
-
-  const fImagen=document.getElementById('fImagen');
-  if(!fImagen.value.trim()){
-    const cover=(m.relationships||[]).find(r=>r.type==='cover_art');
-    const fileName=cover&&cover.attributes?cover.attributes.fileName:null;
-    if(fileName){
-      const coverUrl=`https://uploads.mangadex.org/covers/${m.id}/${fileName}`;
-      fImagen.value=coverUrl;
-      updateCov(coverUrl);
-      filled++;
-    }
-  }
-
-  const descObj=at.description||{};
-  const desc=descObj.es||descObj.en||Object.values(descObj)[0]||'';
-  const fDesc=document.getElementById('fDesc');
-  if(desc && !fDesc.value.trim()){fDesc.value=desc;filled++;}
-
-  /* País y cultura, a partir del idioma original de la obra */
-  const paisMapeado=MD_LANG_TO_PAIS[at.originalLanguage];
-  if(paisMapeado && paisList.length===0){addPais(paisMapeado);filled++;}
-
-  /* Tags de MangaDex -> intentar casar contra géneros/subgéneros/tropos/personajes/identidad/advertencias */
-  const tagNames=(at.tags||[]).map(t=>t.attributes&&t.attributes.name?t.attributes.name.en||'':'').filter(Boolean);
-  const freeText=[tagNames.join(' '), desc].join(' ');
-  if(freeText.trim()){
-    let chipsMatched=0;
-    matchTagsFromTextMD(freeText,GENERO_OPTS).forEach(v=>{const b=tagsList.length;addTag(v);if(tagsList.length>b)chipsMatched++;});
-    matchTagsFromTextMD(freeText,SUBGENERO_OPTS).forEach(v=>{const b=subgenerosList.length;addSubgenero(v);if(subgenerosList.length>b)chipsMatched++;});
-    matchTagsFromTextMD(freeText,TROPE_OPTS).forEach(v=>{const b=tropesList.length;addTrope(v);if(tropesList.length>b)chipsMatched++;});
-    matchTagsFromTextMD(freeText,PERSONAJE_OPTS).forEach(v=>{const b=personajesList.length;addPersonaje(v);if(personajesList.length>b)chipsMatched++;});
-    matchTagsFromTextMD(freeText,IDENTIDAD_OPTS).forEach(v=>{const b=identidadList.length;addIdentidad(v);if(identidadList.length>b)chipsMatched++;});
-    matchTagsFromTextMD(freeText,ADVERTENCIA_OPTS).forEach(v=>{const b=advertenciasList.length;addAdvertencia(v);if(advertenciasList.length>b)chipsMatched++;});
-    filled+=chipsMatched;
-  }
-
-  document.getElementById('mdResults').style.display='none';
-  document.getElementById('mdQuery').value='';
-  const status=document.getElementById('mdStatus');
-  status.style.color='var(--neon3)';
-  status.textContent='Rellenados '+filled+' campo(s) desde MangaDex.'+seccionMsg+capsMsg+' Revisa el estado, el país y las categorías (a veces vienen en inglés).';
+    if(n)hecho.push({genero:'géneros',subgenero:'subgéneros',dinamica:'dinámica',trope:'tropos',personaje:'personajes',identidad:'identidad',edad:'edad',pais:'país',advertencia:'advertencias'}[k]);
+  });
+  alMsg('pasteStatus',(hecho.length?'Rellenado: '+hecho.join(', ')+'.':'No se ha rellenado nada.')+(igual.length?' Ya estaba escrito y no se ha tocado: '+igual.join(', ')+'.':'')+(sin.length?' No está en las listas: '+sin.join(', ')+'.':''),!hecho.length);
+  buscaDuplicado();refreshSums();
 }
 
 // ── TAG NORMALIZATION ─────────────────────────────────────
@@ -2639,8 +2668,8 @@ const TAG_NORMALIZE_MAP = {
   'horro':'Horror','vamipiras':'Vampiras','vampiras':'Vampiras',
   'psicologico':'Psicológico','psicológico':'Psicológico',
   'accion':'Acción','acción':'Acción','fantasia':'Fantasía','fantasía':'Fantasía',
-  'magia':'Fantasía','sci-fi':'SciFi','scifi':'SciFi',
-  'sobrenatural':'Supernatural','supernatural':'Supernatural',
+  'magia':'Fantasía','sci-fi':'Ciencia Ficción','scifi':'Ciencia Ficción',
+  'sobrenatural':'Sobrenatural','supernatural':'Sobrenatural',
   'reencarnacion':'Reencarnación','reencarnación':'Reencarnación',
   'viaje_tiempo':'Viaje en el Tiempo','viaje tiempo':'Viaje en el Tiempo','viaje en el tiempo':'Viaje en el Tiempo',
   'erotica':'Erótica','erótica':'Erótica','erotic':'Erótica',
@@ -2653,6 +2682,7 @@ function normalizeTag(t){
   return TAG_NORMALIZE_MAP[l]||(t.charAt(0).toUpperCase()+t.slice(1).trim().replace(/\.$/,''));
 }
 function normalizeAllTags(){
+  _optsCache={};
   allData.forEach(e=>{
     if(e.tags)e.tags=[...new Set(e.tags.map(normalizeTag))];
     if(!Array.isArray(e.tropos))e.tropos=[];
@@ -2674,7 +2704,7 @@ function toggleTheme(){
 function updateThemeBtn(){
   const btn=document.getElementById('themeBtn');
   if(!btn)return;
-  btn.textContent=document.body.classList.contains('light')?'🌙':'☀︎';
+  btn.innerHTML=ic(document.body.classList.contains('light')?'moon':'sun');
 }
 
 // ── SUPABASE ──────────────────────────────────────────────
@@ -2784,12 +2814,9 @@ function showApp(user) {
 
   // Show user chip in topbar
   if (user && user !== 'local') {
-    const chip  = document.getElementById('adminUserChip');
-    const avatar = document.getElementById('adminAvatar');
-    const emailEl = document.getElementById('adminEmail');
-    chip.style.display = 'flex';
-    avatar.textContent = (user.email || '?')[0].toUpperCase();
-    emailEl.textContent = user.email;
+    const chip = document.getElementById('adminUserChip');
+    chip.style.display = '';
+    chip.title = 'Cerrar la sesión de ' + (user.email || '');
   }
 
   initTheme();
@@ -2810,7 +2837,6 @@ async function loadShelfCount() {
 }
 
 async function initApp(){
-  populateDatalists();
   try{const r=await fetch(DATA_URL);allData=await r.json();}
   catch{allData=[];toast('No se pudo cargar manga_data.json','err');}
   try{const r=await fetch(LINKS_URL);const d=await r.json();officialLinks=Array.isArray(d)&&d.length?d:DEFAULT_LINKS.slice();}
@@ -2818,6 +2844,7 @@ async function initApp(){
   normalizeAllTags();
   await Promise.all([loadRatingsCount(), loadShelfCount()]);
   buildStats();updateIncompleteCount();updateDupCount();applyFilters();renderInkAdmin();renderLinksAdmin();bindEvents();
+  cpArranque();
 }
 
 // Boot: auth first, app second
@@ -2828,17 +2855,24 @@ function buildStats(){
     files=allData.filter(e=>e.in_files).length,adult=allData.filter(e=>e.adult).length,
     fin=allData.filter(e=>e.estado==='Finalizado').length,cont=allData.filter(e=>e.estado==='Continúa').length;
   document.getElementById('statsRow').innerHTML=[
-    {n:t,l:'Total',c:'var(--neon)'},{n:cont,l:'En curso',c:'var(--neon)'},
-    {n:fin,l:'Finalizadas',c:'var(--neon3)'},{n:bib,l:'Biblioteca',c:'var(--neon3)'},
-    {n:files,l:'FILES',c:'var(--neon)'},{n:adult,l:'+18',c:'var(--neon2)'},
-    {n:totalRatings,l:'Valoraciones',c:'#c9975a'},
-    {n:totalShelfEntries,l:'En estanterías',c:'#8cc8ff'}
-  ].map(s=>`<div class="stat-card" style="--sc-c:${s.c}"><div class="stat-n">${s.n}</div><div class="stat-l">${s.l}</div></div>`).join('');
+    [t,'Historias'],[cont,'En curso'],[fin,'Finalizadas'],[bib,'Biblioteca'],[files,'FILES'],[adult,'+18'],
+    [totalRatings,'Valoraciones'],[totalShelfEntries,'En estanterías']
+  ].map(([n,l])=>`<div class="stat-card"><div class="stat-n">${n}</div><div class="stat-l">${l}</div></div>`).join('');
+  buildSecChips();
 }
+
+/* Secciones: chips con su número de historias */
+const SECCIONES=['Manhwa','Manga','Manhua','Webtoon','Cómic','Novela Gráfica','Sin Clasificación'];
+let secFilter='all';
+function buildSecChips(){
+  const n={};allData.forEach(e=>{n[e.seccion]=(n[e.seccion]||0)+1;});
+  document.getElementById('secChips').innerHTML=['all',...SECCIONES].map(x=>`<button type="button" class="chip-opt${x===secFilter?' active':''}" aria-pressed="${x===secFilter}" onclick="setSecFilter(${jsArg(x)})">${x==='all'?'Todas':esc(x)} <small>${x==='all'?allData.length:(n[x]||0)}</small></button>`).join('');
+}
+function setSecFilter(x){secFilter=x;buildSecChips();applyFilters();}
 
 function applyFilters(){
   const q=document.getElementById('adminSearch').value.toLowerCase(),
-    sec=document.getElementById('fSec').value,est=document.getElementById('fEst').value,
+    sec=secFilter,est=document.getElementById('fEst').value,
     adv=document.getElementById('fAdv').value,ink=document.getElementById('fInk').value;
   filtered=allData.filter(e=>{
     if(sec!=='all'&&e.seccion!==sec)return false;
@@ -2858,42 +2892,59 @@ function renderTable(){
   if(brokenFilter)src=src.filter(e=>brokenIds.has(e.id));
   if(incompleteFilter)src=src.filter(isIncomplete);
   if(dupFilter){src=src.filter(e=>dupInfo[e.id]);src=src.slice().sort((a,b)=>(dupInfo[a.id].group-dupInfo[b.id].group)||a.titulo.localeCompare(b.titulo));}
+  page=Math.min(page,Math.ceil(src.length/perPage)||1);
   const start=(page-1)*perPage,rows=src.slice(start,start+perPage);
-  document.getElementById('adminTable').innerHTML=rows.map(e=>{
-    const ec=ECLS[e.estado]||'b-fin',ei=EICO[e.estado]||'';
-    const tags=(e.tags||[]).slice(0,4).map(t=>`<span class="ttag${t.toLowerCase()==='erotica'?' adult':''}">${esc(t)}</span>`).join('');
-    const brokenHandler="var tr=this.closest('tr');if(tr){tr.classList.add('row-img-broken');var b=tr.querySelector('.img-broken-badge');if(b)b.style.display='inline-block';}markBroken("+(jsArg(e.id))+");this.outerHTML='<div class=no-cov>📖</div>'";
-    const cov=e.imagen?`<img src="${esc(e.imagen)}" loading="lazy" onerror="${brokenHandler}">`:'<div class="no-cov">📖</div>';
-    const inkBadge=e.ink_club?`<span class="badge" style="background:rgba(255,71,163,.15);color:var(--neon2);border:1px solid rgba(255,71,163,.3)">📖 INK</span>`:'';
-    const CR_BADGE={safe:{icon:'🟢',label:'SAFE',bg:'rgba(71,255,140,.12)',col:'#47ff8c',bd:'rgba(71,255,140,.35)'},sugestiva:{icon:'🟡',label:'SUGESTIVA',bg:'rgba(255,200,71,.12)',col:'#ffc847',bd:'rgba(255,200,71,.4)'},erotica:{icon:'🔴',label:'ERÓTICA',bg:'rgba(255,71,113,.12)',col:'#ff4771',bd:'rgba(255,71,113,.4)'}};
-    const crInfo=CR_BADGE[e.content_rating];
-    const crBadge=crInfo?`<span class="badge" style="background:${crInfo.bg};color:${crInfo.col};border:1px solid ${crInfo.bd}">${crInfo.icon} ${crInfo.label}</span>`:'';
-    const DEMO_BADGE={shoujo:{icon:'🎀',label:'SHOUJO',bg:'rgba(255,140,200,.12)',col:'#ff8cc8',bd:'rgba(255,140,200,.4)'},shounen:{icon:'⚔️',label:'SHOUNEN',bg:'rgba(140,200,255,.12)',col:'#8cc8ff',bd:'rgba(140,200,255,.4)'},seinen:{icon:'🗡️',label:'SEINEN',bg:'rgba(180,140,255,.12)',col:'#b48cff',bd:'rgba(180,140,255,.4)'},josei:{icon:'🌹',label:'JOSEI',bg:'rgba(255,71,113,.12)',col:'#ff4771',bd:'rgba(255,71,113,.4)'}};
-    const demoInfo=DEMO_BADGE[e.demografico];
-    const demoBadge=demoInfo?`<span class="badge" style="background:${demoInfo.bg};color:${demoInfo.col};border:1px solid ${demoInfo.bd}">${demoInfo.icon} ${demoInfo.label}</span>`:'';
-    const brokenBadge=e.imagen?`<span class="img-broken img-broken-badge" style="display:none">⚠ IMG ROTA</span>`:'';
-    const cwBadge=(e.advertencias&&e.advertencias.length)?`<span class="badge" style="background:rgba(255,200,71,.12);color:#ffc847;border:1px solid rgba(255,200,71,.4)" title="${esc(e.advertencias.join(', '))}">⚠️ ${e.advertencias.length}</span>`:'';
-    const dup=dupInfo[e.id];
-    const dupBadge=dupFilter&&dup&&dup.best?`<span class="dup-badge" title="${esc(dup.best.otherTitulo)}">⧉ ${Math.round(dup.best.score*100)}% con «${esc(dup.best.otherTitulo.length>28?dup.best.otherTitulo.slice(0,28)+'…':dup.best.otherTitulo)}»${dup.best.authorMatch?' · mismo autor':''}</span>`:'';
-    return `<tr${dupFilter&&dup?' class="row-dup"':''}>
-      <td class="td-cov">${cov}</td>
-      <td class="td-tit"><div class="td-titulo">${esc(e.titulo)}</div>${e.adult?'<span class="adult-flag">+18</span>':''}${inkBadge}${crBadge}${demoBadge}${cwBadge}${brokenBadge}${dupBadge}${incompleteFilter&&(!e.titulos_alt||!e.titulos_alt.length)?'<span class="img-broken img-broken-badge" style="display:inline-block;background:rgba(71,160,255,.15);color:#47a0ff;border-color:rgba(71,160,255,.4)">✎ SIN ALT</span>':''}${incompleteFilter&&e.estado==='Finalizado'&&(!e.capitulos_totales||e.capitulos_totales<=0)?'<span class="img-broken img-broken-badge" style="display:inline-block;background:rgba(255,200,71,.12);color:#ffc847;border-color:rgba(255,200,71,.4)">✎ SIN CAPS</span>':''}${incompleteFilter&&(!e.autor||(Array.isArray(e.autor)?e.autor.length===0:false))?'<span class="img-broken img-broken-badge" style="display:inline-block;background:rgba(180,140,255,.12);color:#b48cff;border-color:rgba(180,140,255,.4)">✎ SIN AUTOR</span>':''}${incompleteFilter&&!e.anio_inicio?'<span class="img-broken img-broken-badge" style="display:inline-block;background:rgba(140,200,255,.12);color:#8cc8ff;border-color:rgba(140,200,255,.4)">✎ SIN AÑO</span>':''}${incompleteFilter&&!e.content_rating?'<span class="img-broken img-broken-badge" style="display:inline-block;background:rgba(255,140,200,.12);color:#ff8cc8;border-color:rgba(255,140,200,.4)">✎ SIN RATING</span>':''}${incompleteFilter&&e.seccion==='Manga'&&!e.demografico?'<span class="img-broken img-broken-badge" style="display:inline-block;background:rgba(180,140,255,.12);color:#b48cff;border-color:rgba(180,140,255,.4)">✎ SIN DEMOGRÁFICO</span>':''}</td>
-      <td class="td-sec">${esc(e.seccion)}</td>
-      <td class="td-tags"><div class="tag-row">${tags}</div></td>
-      <td><span class="badge ${ec}">${ei} ${esc(e.estado)}</span></td>
-      <td class="td-sub">${e.in_biblioteca?'<span class="badge b-bib">📚</span>':''}${e.in_files?'<span class="badge b-files">📁</span>':''}</td>
-      <td class="td-acts">
-        <button class="act act-edit" onclick="openEdit(${jsArg(e.id)})">✏️</button>
-        <button class="act act-del" onclick="openDel(${jsArg(e.id)})">🗑</button>
-      </td>
-    </tr>`;
-  }).join('');
-  document.getElementById('tbCount').textContent=`${filtered.length} historias`;
-  renderPag();
+  document.getElementById('adminList').innerHTML=rows.map(e=>{
+    const autora=Array.isArray(e.autor)?e.autor.join(', '):(e.autor||'');
+    const meta=[autora||'Sin autora',e.seccion,e.anio_inicio,e.capitulos_totales?e.capitulos_totales+' cap.':'',e.in_biblioteca?'Biblioteca':'',e.in_files?'FILES':''].filter(Boolean).map(x=>esc(String(x))).join(' · ');
+    const CR={safe:'Safe',sugestiva:'Sugestiva',erotica:'Erótica'}[e.content_rating];
+    const badges=[
+      `<span class="badge ${ECLS[e.estado]||''}">${esc(e.estado)}</span>`,
+      e.adult?'<span class="badge gl-badge--adult">+18</span>':'',
+      CR?`<span class="badge gl-badge--cr-${esc(e.content_rating)}">${CR}</span>`:'',
+      e.ink_club?'<span class="badge gl-badge--ink">INK</span>':''
+    ].join('');
+    const dup=dupFilter&&dupInfo[e.id]&&dupInfo[e.id].best;
+    const avisos=[
+      brokenIds.has(e.id)?'La portada no carga':'',
+      incompleteFilter?'Falta: '+faltan(e).join(', '):'',
+      dup?`Se parece un ${Math.round(dup.score*100)} % a «${dup.otherTitulo}»${dup.authorMatch?', de la misma autora':''}`:''
+    ].filter(Boolean);
+    return `<article class="adm-item">
+      ${covHTML(e)}
+      <div class="adm-info">
+        <div class="adm-name">${esc(e.titulo)}</div>
+        <div class="adm-meta">${meta}</div>
+        ${avisos.map(a=>`<div class="adm-warn">${ic('alert')}${esc(a)}</div>`).join('')}
+      </div>
+      <div class="adm-badges">${badges}</div>
+      <div class="adm-acts">
+        <button class="tb-btn" onclick="openEdit(${jsArg(e.id)})">Editar</button>
+        <button class="tb-btn adm-del" onclick="openDel(${jsArg(e.id)})">Borrar</button>
+      </div>
+    </article>`;
+  }).join('')||'<div class="link-empty">Ninguna historia coincide con estos filtros.</div>';
+  document.getElementById('tbCount').textContent=src.length===allData.length?`${src.length} historias`:`${src.length} de ${allData.length} historias`;
+  renderPag(src.length);
 }
 
-function renderPag(){
-  const total=filtered.length,pages=Math.ceil(total/perPage)||1;
+/* Portadas: inicial del título debajo y la imagen encima, así una portada caída nunca deja un hueco.
+   Si la dirección falla se prueba una vez a través de un proxy público de imágenes; MangaDex bloquea sus portadas fuera de su web. */
+function covBlocked(u){return /^https?:\/\/([a-z0-9-]+\.)*mangadex\.org\//i.test(u||'');}
+function covHTML(e){
+  const ini=(String(e.titulo||'').match(/[\p{L}\p{N}]/u)||[''])[0].toUpperCase();
+  const img=e.imagen&&!covBlocked(e.imagen)?`<img src="${esc(e.imagen)}" data-cov="${esc(e.id)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:'';
+  if(e.imagen&&!img)brokenIds.add(e.id);
+  return `<span class="adm-cov"><span aria-hidden="true">${esc(ini)}</span>${img}</span>`;
+}
+document.addEventListener('error',ev=>{
+  const i=ev.target;if(!(i instanceof HTMLImageElement)||!i.dataset.cov)return;
+  if(!i.dataset.px&&/^https?:/.test(i.src)){i.dataset.px='1';i.src='https://wsrv.nl/?w=200&output=webp&url='+encodeURIComponent(i.getAttribute('src'));return;}
+  markBroken(i.dataset.cov);i.remove();
+},true);
+
+function renderPag(total){
+  const pages=Math.ceil(total/perPage)||1;
   const s=(page-1)*perPage+1,e=Math.min(page*perPage,total);
   document.getElementById('pagInfo').textContent=total?`${s}–${e} de ${total}`:'0 resultados';
   const wrap=document.getElementById('pagBtns');wrap.innerHTML='';
@@ -2912,20 +2963,50 @@ function pagRange(cur,tot){
 }
 
 function toggleAcc(headEl){
-  headEl.parentElement.classList.toggle('open');
+  const on=headEl.parentElement.classList.toggle('open');
+  headEl.setAttribute('aria-expanded',on);
 }
-function refreshAccCounts(){
-  const map={cntGeneros:tagsList,cntSubgeneros:subgenerosList,cntDinamica:dinamicaList,cntTropos:tropesList,cntPersonajes:personajesList,cntIdentidad:identidadList,cntEdad:edadList,cntPais:paisList,cntAdvertencias:advertenciasList};
-  Object.entries(map).forEach(([id,list])=>{
-    const el=document.getElementById(id);
-    if(el)el.textContent=list.length?list.length:'';
-  });
+/* Resumen de una línea en la cabecera de cada sección, para ver lo que hay sin abrirla */
+function sumList(a,n=2){return a.length<=n?a.join(', '):a.slice(0,n).join(', ')+' +'+(a.length-n);}
+function refreshSums(){
+  const v=id=>document.getElementById(id).value.trim(),c=id=>document.getElementById(id).checked;
+  const put=(id,t)=>{const el=document.getElementById('sum'+id);el.textContent=t||'Sin especificar';el.classList.toggle('is-empty',!t);};
+  put('Generos',sumList(tagsList));put('Subgeneros',sumList(subgenerosList));put('Dinamica',sumList(dinamicaList));
+  put('Tropos',sumList(tropesList));put('Personajes',sumList(personajesList));put('Identidad',sumList(identidadList));
+  put('Edad',sumList(edadList));put('Pais',sumList(paisList));put('Advertencias',sumList(advertenciasList));
+  put('Basicos',[v('fTitulo'),sumList(autorList,1),v('fAnioInicio')].filter(Boolean).join(' · '));
+  put('Media',[v('fImagen')?'Portada':'',v('fDesc')?'Sinopsis':''].filter(Boolean).join(' · '));
+  put('Lectura',sumList(lecturaLinksList.map(l=>l.label)));
+  put('Club',[c('fBib')?'Biblioteca':'',c('fFiles')?'FILES':'',c('fInkClub')?'INK CLUB':''].filter(Boolean).join(' · '));
+  document.getElementById('sumTools').textContent='';
 }
-function setAccOpenState(){
-  document.querySelectorAll('.acc-group').forEach(g=>{
-    const cnt=document.getElementById('cnt'+g.id.replace('sec',''));
-    g.classList.toggle('open', !!(cnt&&cnt.textContent));
+/* Al abrir la ficha: básicos y géneros abiertos (y el buscador, si es nueva); el resto plegado con su resumen */
+function prepararFicha(nueva){
+  document.querySelectorAll('#editWrap .acc-group').forEach(g=>{
+    const on=g.id==='secBasicos'||g.id==='secGeneros'||(nueva&&g.id==='secTools');
+    g.classList.toggle('open',on);g.querySelector('.acc-head').setAttribute('aria-expanded',on);
   });
+  ['alQuery','pasteInput','newLecturaLabel','newLecturaUrl','tagInp','subgeneroInp','dinamicaInp','tropeInp','personajeInp','identidadInp','edadInp','paisInp','advertenciaInp'].forEach(id=>{document.getElementById(id).value='';});
+  ['alStatus','pasteStatus','alResults','covResults'].forEach(id=>{document.getElementById(id).innerHTML='';});
+  document.getElementById('dupWarn').hidden=true;
+  populateDatalists();refreshSums();
+  document.querySelectorAll('#editWrap .m-left,#editWrap .m-right,#editWrap .modal').forEach(x=>{x.scrollTop=0;});
+}
+/* Los capítulos solo se guardan en las historias finalizadas */
+function syncCaps(){
+  const c=document.getElementById('fCaps'),fin=document.getElementById('fEstado').value==='Finalizado';
+  c.disabled=!fin;c.placeholder=fin?'48':'Solo finalizadas';if(!fin)c.value='';
+}
+/* Aviso de posible duplicado mientras se escribe el título */
+let _dupT=null;
+function avisaDuplicado(){clearTimeout(_dupT);_dupT=setTimeout(buscaDuplicado,250);}
+function buscaDuplicado(){
+  const box=document.getElementById('dupWarn'),q=dupNormalize(document.getElementById('fTitulo').value);
+  const nums=s=>(s.match(/\d+/g)||[]).join(' ');
+  const hits=q.length<3?[]:allData.filter(e=>e.id!==editingId&&dupAllTitles(e).map(dupNormalize).some(t=>
+    t&&nums(t)===nums(q)&&(_dupTitleScore(t,q,0.85)>0||(q.length>=6&&t.startsWith(q+' '))||(t.length>=6&&q.startsWith(t+' ')))));
+  box.hidden=!hits.length;
+  box.innerHTML=hits.length?`${ic('alert')}<span>Puede que ya esté en el catálogo: ${hits.slice(0,4).map(e=>`<strong>${esc(e.titulo)}</strong> (${esc(e.seccion)})`).join(', ')}${hits.length>4?` y ${hits.length-4} más`:''}</span>`:'';
 }
 function openEdit(id){
   const e=allData.find(x=>x.id===id);editingId=id;tagsList=[...(e.tags||[])];
@@ -2945,7 +3026,7 @@ function openEdit(id){
   document.getElementById('fInkCats').value=(e.ink_categories||[]).join(', ');
   document.getElementById('inkCatField').style.display=e.ink_club?'block':'none';
   document.getElementById('fCaps').value=e.capitulos_totales||'';
-  document.getElementById('capsField').style.display=e.estado==='Finalizado'?'':'none';
+  syncCaps();
   document.getElementById('fAnioInicio').value=e.anio_inicio||'';
   document.getElementById('fContentRating').value=e.content_rating||'';
   document.getElementById('fDemografico').value=e.demografico||'';
@@ -2953,7 +3034,7 @@ function openEdit(id){
   const _alts=Array.isArray(e.titulos_alt)?e.titulos_alt:(e.titulos_alt?[e.titulos_alt]:[]);altList=[..._alts];document.getElementById('altInp').value='';renderAltPills();
   lecturaLinksList=(e.enlaces_lectura||[]).map(l=>({id:l.id||uid(),label:l.label||'',url:l.url||''}));renderLecturaLinks();
   updateAdultLbl();updateCov(e.imagen||'');renderPills();renderSubgeneroPills();renderTropePills();renderPersonajePills();renderAdvertenciaPills();
-  renderDinamicaPills();renderIdentidadPills();renderEdadPills();renderPaisPills();refreshAccCounts();setAccOpenState();openMod('editWrap');
+  renderDinamicaPills();renderIdentidadPills();renderEdadPills();renderPaisPills();prepararFicha(false);openMod('editWrap');cpFichaAbierta();
 }
 function openAdd(){
   editingId=null;tagsList=[];tropesList=[];personajesList=[];advertenciasList=[];subgenerosList=[];
@@ -2966,14 +3047,14 @@ function openAdd(){
   document.getElementById('fInkCats').value='';
   document.getElementById('inkCatField').style.display='none';
   document.getElementById('fCaps').value='';
-  document.getElementById('capsField').style.display='none';
+  document.getElementById('fSeccion').value='Manhwa';document.getElementById('fEstado').value='Continúa';syncCaps();
   document.getElementById('fAnioInicio').value='';
   document.getElementById('fContentRating').value='';
   document.getElementById('fDemografico').value='';
   autorList=[];document.getElementById('autorInp').value='';renderAutorPills();
   altList=[];document.getElementById('altInp').value='';renderAltPills();
-  updateAdultLbl();document.getElementById('covThumb').style.display='none';renderPills();renderSubgeneroPills();renderTropePills();renderPersonajePills();renderAdvertenciaPills();
-  renderDinamicaPills();renderIdentidadPills();renderEdadPills();renderPaisPills();refreshAccCounts();setAccOpenState();openMod('editWrap');
+  updateAdultLbl();updateCov('');renderPills();renderSubgeneroPills();renderTropePills();renderPersonajePills();renderAdvertenciaPills();
+  renderDinamicaPills();renderIdentidadPills();renderEdadPills();renderPaisPills();prepararFicha(true);openMod('editWrap');cpFichaAbierta();
 }
 function saveEntry(){
   // Flush any text typed in altInp that wasn't confirmed with Enter
@@ -3051,12 +3132,13 @@ function saveEntry(){
     const i=allData.findIndex(x=>x.id===editingId);
     if(i>=0){_changed=_stableStr(allData[i])!==_stableStr(entry);allData[i]=entry;}else _changed=false;
     // Si se cambió la imagen, quitar de la lista de rotas
-    if(entry.imagen)brokenIds.delete(editingId);
+    brokenIds.delete(editingId);
   }
   else allData.unshift(entry);
   if(_changed)markPending('catalogo');
-  const _savedPage=page; closeMod('editWrap'); buildStats(); updateIncompleteCount(); updateDupCount(); applyFilters(); renderInkAdmin(); page=_savedPage; renderTable();
-  toast(editingId?'Historia actualizada ✓':'Historia añadida ✓','ok');
+  _optsCache={};
+  const _savedPage=page; cpFichaGuardada(); closeMod('editWrap'); buildStats(); updateIncompleteCount(); updateDupCount(); applyFilters(); renderInkAdmin(); page=_savedPage; renderTable();
+  toast(editingId?'Historia actualizada':'Historia añadida','ok');
 }
 function openDel(id){
   deletingId=id;const e=allData.find(x=>x.id===id);
@@ -3066,153 +3148,53 @@ function confirmDelete(){
   const _n0=allData.length;allData=allData.filter(x=>x.id!==deletingId);if(allData.length!==_n0)markPending('catalogo');const _p2=page;closeMod('delWrap');buildStats();updateIncompleteCount();updateDupCount();applyFilters();renderInkAdmin();page=Math.min(_p2,Math.ceil(filtered.length/perPage)||1);renderTable();toast('Eliminada','ok');
 }
 
-function renderPills(){
-  const wrap=document.getElementById('tagsWrap'),inp=document.getElementById('tagInp');
-  wrap.querySelectorAll('.tpill').forEach(p=>p.remove());
-  tagsList.forEach(t=>{
-    const p=document.createElement('div');
-    p.className='tpill'+(ADULT_TAGS.has(t.toLowerCase())?' adult-p':'');
-    p.innerHTML=`${esc(t)}<button type="button" onclick="removeTag(${jsArg(t)})">×</button>`;
-    wrap.insertBefore(p,inp);
-  });
-  refreshAccCounts();renderChipGroup('genero');
-}
+function renderPills(){renderChipGroup('genero');refreshSums();}
 function addTag(v){
   const t=v.trim().replace(/^#/,'');if(!t||tagsList.includes(t))return;
   tagsList.push(t);
   if(ADULT_TAGS.has(t.toLowerCase())){document.getElementById('fAdult').checked=true;updateAdultLbl();}
   renderPills();
 }
-function removeTag(t){tagsList=tagsList.filter(x=>x!==t);renderPills();}
-function renderSubgeneroPills(){
-  const wrap=document.getElementById('subgenerosWrap'),inp=document.getElementById('subgeneroInp');
-  wrap.querySelectorAll('.tpill').forEach(p=>p.remove());
-  subgenerosList.forEach(t=>{
-    const p=document.createElement('div');
-    p.className='tpill';
-    p.innerHTML=`${esc(t)}<button type="button" onclick="removeSubgenero(${jsArg(t)})">×</button>`;
-    wrap.insertBefore(p,inp);
-  });
-  refreshAccCounts();renderChipGroup('subgenero');
-}
+function renderSubgeneroPills(){renderChipGroup('subgenero');refreshSums();}
 function addSubgenero(v){
   const t=v.trim().replace(/^#/,'');if(!t||subgenerosList.includes(t))return;
   subgenerosList.push(t);renderSubgeneroPills();
 }
-function removeSubgenero(t){subgenerosList=subgenerosList.filter(x=>x!==t);renderSubgeneroPills();}
-function renderDinamicaPills(){
-  const wrap=document.getElementById('dinamicaWrap'),inp=document.getElementById('dinamicaInp');
-  wrap.querySelectorAll('.tpill').forEach(p=>p.remove());
-  dinamicaList.forEach(t=>{
-    const p=document.createElement('div');
-    p.className='tpill';
-    p.innerHTML=`${esc(t)}<button type="button" onclick="removeDinamica(${jsArg(t)})">×</button>`;
-    wrap.insertBefore(p,inp);
-  });
-  refreshAccCounts();renderChipGroup('dinamica');
-}
+function renderDinamicaPills(){renderChipGroup('dinamica');refreshSums();}
 function addDinamica(v){
   const t=v.trim().replace(/^#/,'');if(!t||dinamicaList.includes(t))return;
   dinamicaList.push(t);renderDinamicaPills();
 }
-function removeDinamica(t){dinamicaList=dinamicaList.filter(x=>x!==t);renderDinamicaPills();}
-function renderIdentidadPills(){
-  const wrap=document.getElementById('identidadWrap'),inp=document.getElementById('identidadInp');
-  wrap.querySelectorAll('.tpill').forEach(p=>p.remove());
-  identidadList.forEach(t=>{
-    const p=document.createElement('div');
-    p.className='tpill';
-    p.innerHTML=`${esc(t)}<button type="button" onclick="removeIdentidad(${jsArg(t)})">×</button>`;
-    wrap.insertBefore(p,inp);
-  });
-  refreshAccCounts();renderChipGroup('identidad');
-}
+function renderIdentidadPills(){renderChipGroup('identidad');refreshSums();}
 function addIdentidad(v){
   const t=v.trim().replace(/^#/,'');if(!t||identidadList.includes(t))return;
   identidadList.push(t);renderIdentidadPills();
 }
-function removeIdentidad(t){identidadList=identidadList.filter(x=>x!==t);renderIdentidadPills();}
-function renderEdadPills(){
-  const wrap=document.getElementById('edadWrap'),inp=document.getElementById('edadInp');
-  wrap.querySelectorAll('.tpill').forEach(p=>p.remove());
-  edadList.forEach(t=>{
-    const p=document.createElement('div');
-    p.className='tpill';
-    p.innerHTML=`${esc(t)}<button type="button" onclick="removeEdad(${jsArg(t)})">×</button>`;
-    wrap.insertBefore(p,inp);
-  });
-  refreshAccCounts();renderChipGroup('edad');
-}
+function renderEdadPills(){renderChipGroup('edad');refreshSums();}
 function addEdad(v){
   const t=v.trim().replace(/^#/,'');if(!t||edadList.includes(t))return;
   edadList.push(t);renderEdadPills();
 }
-function removeEdad(t){edadList=edadList.filter(x=>x!==t);renderEdadPills();}
-function renderPaisPills(){
-  const wrap=document.getElementById('paisWrap'),inp=document.getElementById('paisInp');
-  wrap.querySelectorAll('.tpill').forEach(p=>p.remove());
-  paisList.forEach(t=>{
-    const p=document.createElement('div');
-    p.className='tpill';
-    p.innerHTML=`${esc(t)}<button type="button" onclick="removePais(${jsArg(t)})">×</button>`;
-    wrap.insertBefore(p,inp);
-  });
-  refreshAccCounts();renderChipGroup('pais');
-}
+function renderPaisPills(){renderChipGroup('pais');refreshSums();}
 function addPais(v){
   const t=v.trim().replace(/^#/,'');if(!t||paisList.includes(t))return;
   paisList.push(t);renderPaisPills();
 }
-function removePais(t){paisList=paisList.filter(x=>x!==t);renderPaisPills();}
-function renderTropePills(){
-  const wrap=document.getElementById('tropesWrap'),inp=document.getElementById('tropeInp');
-  wrap.querySelectorAll('.tpill').forEach(p=>p.remove());
-  tropesList.forEach(t=>{
-    const p=document.createElement('div');
-    p.className='tpill';
-    p.innerHTML=`${esc(t)}<button type="button" onclick="removeTrope(${jsArg(t)})">×</button>`;
-    wrap.insertBefore(p,inp);
-  });
-  refreshAccCounts();renderChipGroup('trope');
-}
+function renderTropePills(){renderChipGroup('trope');refreshSums();}
 function addTrope(v){
   const t=v.trim().replace(/^#/,'');if(!t||tropesList.includes(t))return;
   tropesList.push(t);renderTropePills();
 }
-function removeTrope(t){tropesList=tropesList.filter(x=>x!==t);renderTropePills();}
-function renderPersonajePills(){
-  const wrap=document.getElementById('personajesWrap'),inp=document.getElementById('personajeInp');
-  wrap.querySelectorAll('.tpill').forEach(p=>p.remove());
-  personajesList.forEach(t=>{
-    const p=document.createElement('div');
-    p.className='tpill';
-    p.innerHTML=`${esc(t)}<button type="button" onclick="removePersonaje(${jsArg(t)})">×</button>`;
-    wrap.insertBefore(p,inp);
-  });
-  refreshAccCounts();renderChipGroup('personaje');
-}
+function renderPersonajePills(){renderChipGroup('personaje');refreshSums();}
 function addPersonaje(v){
   const t=v.trim().replace(/^#/,'');if(!t||personajesList.includes(t))return;
   personajesList.push(t);renderPersonajePills();
 }
-function removePersonaje(t){personajesList=personajesList.filter(x=>x!==t);renderPersonajePills();}
-function renderAdvertenciaPills(){
-  const wrap=document.getElementById('advertenciasWrap'),inp=document.getElementById('advertenciaInp');
-  wrap.querySelectorAll('.tpill').forEach(p=>p.remove());
-  advertenciasList.forEach(t=>{
-    const p=document.createElement('div');
-    p.className='tpill';
-    p.style.cssText='border-color:rgba(255,200,71,0.35);color:#ffc847';
-    p.innerHTML=`${esc(t)}<button type="button" onclick="removeAdvertencia(${jsArg(t)})">×</button>`;
-    wrap.insertBefore(p,inp);
-  });
-  refreshAccCounts();renderChipGroup('advertencia');
-}
+function renderAdvertenciaPills(){renderChipGroup('advertencia');refreshSums();}
 function addAdvertencia(v){
   const t=v.trim().replace(/^#/,'');if(!t||advertenciasList.includes(t))return;
   advertenciasList.push(t);renderAdvertenciaPills();
 }
-function removeAdvertencia(t){advertenciasList=advertenciasList.filter(x=>x!==t);renderAdvertenciaPills();}
 function renderAltPills(){
   const wrap=document.getElementById('altWrap'),inp=document.getElementById('altInp');
   wrap.querySelectorAll('.tpill').forEach(p=>p.remove());
@@ -3222,6 +3204,7 @@ function renderAltPills(){
     p.innerHTML=`${esc(t)}<button type="button" onclick="removeAlt(${jsArg(t)})">×</button>`;
     wrap.insertBefore(p,inp);
   });
+  refreshSums();
 }
 function addAlt(v){const t=v.trim();if(!t||altList.includes(t))return;altList.push(t);renderAltPills();}
 function removeAlt(t){altList=altList.filter(x=>x!==t);renderAltPills();}
@@ -3234,6 +3217,7 @@ function renderAutorPills(){
     p.innerHTML=`${esc(t)}<button type="button" onclick="removeAutor(${jsArg(t)})">×</button>`;
     wrap.insertBefore(p,inp);
   });
+  refreshSums();
 }
 function addAutor(v){const t=v.trim();if(!t||autorList.includes(t))return;autorList.push(t);renderAutorPills();}
 function removeAutor(t){autorList=autorList.filter(x=>x!==t);renderAutorPills();}
@@ -3247,12 +3231,21 @@ function removeAutor(t){autorList=autorList.filter(x=>x!==t);renderAutorPills();
 
 
 
-window.removeTag=removeTag;window.removeAlt=removeAlt;window.openEdit=openEdit;window.openDel=openDel;
+window.removeAlt=removeAlt;window.openEdit=openEdit;window.openDel=openDel;
 
-function updateCov(url){const img=document.getElementById('covThumb');img.style.display=url?'block':'none';if(url)img.src=url;}
+function updateCov(url){
+  const img=document.getElementById('covThumb'),hint=document.getElementById('covHint');
+  img.style.display='none';img.removeAttribute('src');hint.className='fhint';hint.textContent='';
+  const mal=t=>{hint.className='fhint mal';hint.textContent=t;};
+  if(!url)return;
+  if(covBlocked(url)){mal('MangaDex ya no deja mostrar sus portadas en otras webs. Busca otra.');return;}
+  img.onload=()=>{img.style.display='block';};
+  img.onerror=()=>{if(document.getElementById('fImagen').value.trim()===url)mal('Esta portada no carga.');};
+  img.src=url;
+}
 function updateAdultLbl(){document.getElementById('adultLbl').classList.toggle('on',document.getElementById('fAdult').checked);}
 function openMod(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden';}
-function closeMod(id){document.getElementById(id).classList.remove('open');document.body.style.overflow='';}
+function closeMod(id){if(id==='editWrap')cpAlCerrarFicha();document.getElementById(id).classList.remove('open');document.body.style.overflow='';}
 function toast(msg,type='',ms=2600){
   const t=document.getElementById('toast');t.textContent=msg;t.className='toast '+(type||'');
   clearTimeout(t._tm);
@@ -3261,29 +3254,33 @@ function toast(msg,type='',ms=2600){
 function mk(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
 let brokenFilter=false;
 let brokenIds=new Set();
-function isIncomplete(e){
-  const sinAlt=!e.titulos_alt||e.titulos_alt.length===0;
-  const sinCaps=e.estado==='Finalizado'&&(!e.capitulos_totales||e.capitulos_totales<=0);
-  const sinAutor=!e.autor||(Array.isArray(e.autor)?e.autor.length===0:false);
-  const sinAnio=!e.anio_inicio;
-  const sinContentRating=!e.content_rating;
-  const sinDemografico=e.seccion==='Manga'&&!e.demografico;
-  return sinAlt||sinCaps||sinAutor||sinAnio||sinContentRating||sinDemografico;
+function faltan(e){
+  const f=[];
+  if(!(e.titulos_alt||[]).length)f.push('títulos alternativos');
+  if(e.estado==='Finalizado'&&!(e.capitulos_totales>0))f.push('capítulos');
+  if(!e.autor||(Array.isArray(e.autor)&&!e.autor.length))f.push('autora');
+  if(!e.anio_inicio)f.push('año');
+  if(!e.content_rating)f.push('clasificación');
+  if(e.seccion==='Manga'&&!e.demografico)f.push('demográfico');
+  return f;
 }
+function isIncomplete(e){return faltan(e).length>0;}
+function revOn(id,on){const b=document.getElementById(id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);}
 let incompleteFilter=false;
 function updateIncompleteCount(){
   const n=allData.filter(isIncomplete).length;
-  document.getElementById('incompleteCount').textContent=n?'('+n+')':'';
+  document.getElementById('incompleteCount').textContent=n||'';
 }
 function toggleIncompleteFilter(){
   incompleteFilter=!incompleteFilter;
-  document.getElementById('btnIncomplete').classList.toggle('on',incompleteFilter);
+  revOn('btnIncomplete',incompleteFilter);
   page=1;renderTable();
 }
-function markBroken(id){brokenIds.add(id);document.getElementById('brokenCount').textContent='('+brokenIds.size+')';}
+function markBroken(id){brokenIds.add(id);pintaRotas();}
+function pintaRotas(){document.getElementById('brokenCount').textContent=brokenIds.size||'';}
 function toggleBrokenFilter(){
   brokenFilter=!brokenFilter;
-  document.getElementById('btnBroken').classList.toggle('on',brokenFilter);
+  revOn('btnBroken',brokenFilter);
   page=1;renderTable();
 }
 
@@ -3385,17 +3382,149 @@ function computeDuplicates(){
 function updateDupCount(){
   computeDuplicates();
   const n=Object.keys(dupInfo).length;
-  document.getElementById('dupCount').textContent=n?'('+n+')':'';
+  document.getElementById('dupCount').textContent=n||'';
 }
 function toggleDupFilter(){
   dupFilter=!dupFilter;
-  document.getElementById('btnDup').classList.toggle('on',dupFilter);
+  revOn('btnDup',dupFilter);
   page=1;renderTable();
 }
 
 
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function jsArg(s){return esc(JSON.stringify(String(s??'')));}
+/* ── COPIA AUTOMÁTICA (como en el admin de La Estantería) ──
+   El catálogo vive en memoria hasta que se exporta. Cada cambio se copia en este navegador (IndexedDB) y la ficha abierta se guarda
+   mientras se escribe. Cada carga de la página o importación usa su propia copia, así que no pisa la de otra pestaña.
+   No sustituye a exportar: la copia solo existe en este navegador. */
+let cpId=cpNuevoId(),cpCambios=0,cpT=null,cpUltima=0,cpFallo=false,cpDbP=null;
+let cpFichaId=cpNuevoId(),cpBase=null,cpFichaT=null;
+function cpNuevoId(){return Date.now()+'_'+Math.random().toString(36).slice(2,7);}
+function cpDb(){
+  return cpDbP||(cpDbP=new Promise((ok,ko)=>{
+    const r=indexedDB.open('glp_admin_copias',1); // nombre propio: comparte dominio con La Estantería
+    r.onupgradeneeded=()=>['copias','fichas'].forEach(n=>r.result.createObjectStore(n));
+    r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error);
+  }));
+}
+async function cpTx(store,modo,fn){
+  const db=await cpDb();
+  return new Promise((ok,ko)=>{
+    const tx=db.transaction(store,modo),q=fn(tx.objectStore(store));
+    tx.oncomplete=()=>ok(q&&q.result);tx.onerror=tx.onabort=()=>ko(tx.error);
+  });
+}
+const cpBorra=(store,id)=>cpTx(store,'readwrite',o=>o.delete(id)).catch(()=>{});
+async function cpTodo(store){
+  const k=await cpTx(store,'readonly',o=>o.getAllKeys()),v=await cpTx(store,'readonly',o=>o.getAll());
+  return k.map((id,i)=>({...v[i],id})).sort((a,b)=>b.t-a.t);
+}
+function cpPrograma(){clearTimeout(cpT);cpT=setTimeout(cpEscribe,600);}
+async function cpEscribe(){
+  clearTimeout(cpT);cpT=null;
+  try{
+    await cpTx('copias','readwrite',o=>o.put({t:Date.now(),cambios:cpCambios,pend:{...pendingChanges},datos:allData,enlaces:officialLinks},cpId));
+    cpFallo=false;cpUltima=Date.now();
+  }catch(e){cpFallo=true;console.warn('[copia]',e);}
+  updatePendingBadge();
+  return !cpFallo;
+}
+function cpExportado(){clearTimeout(cpT);cpT=null;cpCambios=0;cpUltima=0;cpBorra('copias',cpId);}
+function cpNuevaSesion(){
+  if(hasPendingChanges()){cpEscribe();setTimeout(cpAvisos,500);}
+  cpId=cpNuevoId();cpCambios=0;cpUltima=0;
+}
+/* Ficha abierta */
+const CP_LISTAS={tags:[()=>tagsList,v=>tagsList=v],alt:[()=>altList,v=>altList=v],autor:[()=>autorList,v=>autorList=v],tropos:[()=>tropesList,v=>tropesList=v],personajes:[()=>personajesList,v=>personajesList=v],advertencias:[()=>advertenciasList,v=>advertenciasList=v],subgeneros:[()=>subgenerosList,v=>subgenerosList=v],dinamica:[()=>dinamicaList,v=>dinamicaList=v],identidad:[()=>identidadList,v=>identidadList=v],edad:[()=>edadList,v=>edadList=v],pais:[()=>paisList,v=>paisList=v],lectura:[()=>lecturaLinksList,v=>lecturaLinksList=v]};
+function cpCampos(){return [...document.querySelectorAll('#editWrap [id^="f"]:is(input,select,textarea)')];}
+function cpFichaEstado(){
+  const campos={},listas={};
+  cpCampos().forEach(e=>{campos[e.id]=e.type==='checkbox'?e.checked:e.value;});
+  Object.entries(CP_LISTAS).forEach(([k,[get]])=>{listas[k]=get();});
+  return {campos,listas};
+}
+function cpFichaAbierta(){clearTimeout(cpFichaT);cpBase=JSON.stringify(cpFichaEstado());}
+function cpFichaSucia(){return cpBase!==null&&JSON.stringify(cpFichaEstado())!==cpBase;}
+function cpFichaPrograma(){clearTimeout(cpFichaT);cpFichaT=setTimeout(cpFichaCopia,800);}
+async function cpFichaCopia(){
+  clearTimeout(cpFichaT);
+  if(!cpFichaSucia())return false;
+  const id=cpFichaId,d={t:Date.now(),editingId,titulo:document.getElementById('fTitulo').value.trim(),estado:cpFichaEstado()};
+  try{await cpTx('fichas','readwrite',o=>o.put(d,id));return true;}
+  catch(e){cpFallo=true;updatePendingBadge();console.warn('[copia ficha]',e);return false;}
+}
+// La copia de la ficha se borra solo cuando la historia ya está en la copia general
+function cpFichaGuardada(){
+  const id=cpFichaId;clearTimeout(cpFichaT);cpBase=null;cpFichaId=cpNuevoId();
+  (hasPendingChanges()?cpEscribe():Promise.resolve(true)).then(ok=>{if(ok)cpBorra('fichas',id).then(cpAvisos);});
+}
+function cpFichaDescartar(){ // Cancelar: aquí sí se tira lo escrito
+  if(cpFichaSucia()&&!confirm('Hay cambios sin guardar en esta ficha. ¿Descartarlos?'))return;
+  const id=cpFichaId;clearTimeout(cpFichaT);cpBase=null;cpFichaId=cpNuevoId();
+  closeMod('editWrap');cpBorra('fichas',id).then(cpAvisos);
+}
+function cpAlCerrarFicha(){ // ✕, Escape o clic fuera: lo escrito queda para retomarlo
+  if(cpBase===null)return;
+  if(cpFichaSucia())cpFichaCopia().then(ok=>{if(ok){cpAvisos();toast('Ficha sin guardar: la tienes arriba para seguir con ella');}});
+  clearTimeout(cpFichaT);cpBase=null;cpFichaId=cpNuevoId();
+}
+/* Avisos de recuperación */
+async function cpArranque(){try{await cpAvisos();}catch(e){cpFallo=true;updatePendingBadge();console.warn('[copia]',e);}}
+async function cpAvisos(){
+  const cop=(await cpTodo('copias')).filter(c=>c.id!==cpId),fic=(await cpTodo('fichas')).filter(f=>f.id!==cpFichaId);
+  cop.splice(3).forEach(c=>cpBorra('copias',c.id));fic.splice(5).forEach(f=>cpBorra('fichas',f.id)); // solo las más recientes
+  const cuando=t=>new Date(t).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  const fila=(txt,sub,si,f1,f2)=>`<div class="cp-aviso"><span>${txt}<small>${sub}</small></span><button class="tb-btn tb-pink" onclick="${f1}">${si}</button><button class="tb-btn" onclick="${f2}">Descartar</button></div>`;
+  document.getElementById('cpAvisos').innerHTML=
+    cop.map(c=>fila(`Hay trabajo sin exportar del ${cuando(c.t)}`,`${c.cambios} cambio${c.cambios===1?'':'s'} · ${c.datos.length} historias`,'Recuperar',`cpRecuperar('${c.id}')`,`cpDescartar('${c.id}')`)).join('')+
+    fic.map(f=>fila(`Ficha a medias: ${esc(f.titulo||'sin título')}`,`${f.editingId?'Editando una historia':'Historia nueva'} · ${cuando(f.t)}`,'Seguir con ella',`cpRetomar('${f.id}')`,`cpBorra('fichas','${f.id}').then(cpAvisos)`)).join('');
+}
+async function cpRecuperar(id){
+  if(hasPendingChanges()&&!confirm('Tienes cambios sin exportar ahora mismo. Se guardará una copia y verás la que recuperas. ¿Seguir?'))return;
+  const c=await cpTx('copias','readonly',o=>o.get(id));
+  if(!c||!Array.isArray(c.datos)){toast('No se ha podido leer esa copia','err');return;}
+  cpNuevaSesion();
+  allData=c.datos;if(Array.isArray(c.enlaces))officialLinks=c.enlaces;
+  Object.assign(pendingChanges,c.pend);cpCambios=c.cambios;
+  if(await cpEscribe())await cpBorra('copias',id); // la vieja se borra cuando la nueva ya está escrita
+  normalizeAllTags();buildStats();updateIncompleteCount();updateDupCount();applyFilters();renderInkAdmin();renderLinksAdmin();cpAvisos();
+  toast(allData.length+' historias recuperadas. Acuérdate de exportar el JSON','ok');
+}
+async function cpDescartar(id){
+  if(!confirm('¿Descartar esa copia? No se podrá recuperar.'))return;
+  await cpBorra('copias',id);cpAvisos();
+}
+async function cpRetomar(id){
+  const f=await cpTx('fichas','readonly',o=>o.get(id));if(!f){cpAvisos();return;}
+  const existe=f.editingId&&allData.some(e=>e.id===f.editingId);
+  if(f.editingId&&!existe&&!confirm('Esa historia no está en el catálogo cargado. ¿Abrir la ficha como historia nueva?'))return;
+  if(existe)openEdit(f.editingId);else openAdd();
+  Object.entries(CP_LISTAS).forEach(([k,[,set]])=>set(f.estado.listas[k]||[]));
+  cpCampos().forEach(c=>{if(!(c.id in f.estado.campos))return;if(c.type==='checkbox')c.checked=f.estado.campos[c.id];else c.value=f.estado.campos[c.id];});
+  const caps=f.estado.campos.fCaps;syncCaps();if(!document.getElementById('fCaps').disabled)document.getElementById('fCaps').value=caps;
+  document.getElementById('inkCatField').style.display=document.getElementById('fInkClub').checked?'':'none';
+  updateAdultLbl();updateCov(document.getElementById('fImagen').value.trim());renderAltPills();renderAutorPills();renderLecturaLinks();renderAllChipGroups();refreshSums();
+  cpFichaId=id;cpAvisos(); // sigue escribiendo sobre la misma copia
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){cpFichaCopia();if(cpT)cpEscribe();}});
+
+/* Comprueba todas las portadas del catálogo y deja en la lista solo las que no cargan */
+async function comprobarPortadas(){
+  const btn=document.getElementById('covCheckBtn'),txt=document.getElementById('covCheckTxt'),cola=allData.filter(e=>e.imagen),total=cola.length;
+  let hechas=0;btn.disabled=true;brokenIds.clear();
+  const prueba=u=>new Promise(ok=>{const i=new Image(),fin=r=>{clearTimeout(t);i.onload=i.onerror=null;ok(r);},t=setTimeout(()=>fin(false),15000);i.referrerPolicy='no-referrer';i.onload=()=>fin(true);i.onerror=()=>fin(false);i.src=u;});
+  await Promise.all(Array.from({length:12},async()=>{
+    while(cola.length){
+      const e=cola.shift();
+      if(covBlocked(e.imagen)||!(await prueba(e.imagen)&&true)&&!(await prueba('https://wsrv.nl/?w=100&url='+encodeURIComponent(e.imagen))))brokenIds.add(e.id);
+      txt.textContent=`Comprobadas ${++hechas} de ${total}…`;
+    }
+  }));
+  btn.disabled=false;pintaRotas();
+  txt.textContent=brokenIds.size?`${brokenIds.size} portadas no cargan. Las tienes en Historias, con el filtro «Portadas que fallan».`:'Todas las portadas cargan bien.';
+  if(brokenFilter)renderTable();
+}
+
 /* ── B10: aviso de cambios sin exportar ───────────────────── */
 const pendingChanges={catalogo:false,enlaces:false};
 function hasPendingChanges(){return pendingChanges.catalogo||pendingChanges.enlaces;}
@@ -3405,14 +3534,15 @@ function updatePendingBadge(){
   const parts=[];
   if(pendingChanges.catalogo)parts.push('catálogo');
   if(pendingChanges.enlaces)parts.push('enlaces oficiales');
-  el.textContent=parts.length?'● Sin exportar: '+parts.join(' y '):'';
-  el.classList.toggle('show',parts.length>0);
+  el.textContent=cpFallo?'Sin copia automática: exporta a menudo':parts.length?'Sin exportar: '+parts.join(' y ')+(cpUltima?' · copia '+new Date(cpUltima).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}):''):'';
+  el.classList.toggle('show',cpFallo||parts.length>0);
+  el.classList.toggle('mal',cpFallo);
 }
-function markPending(kind){pendingChanges[kind]=true;updatePendingBadge();}
-function clearPending(kind){pendingChanges[kind]=false;updatePendingBadge();}
+function markPending(kind){pendingChanges[kind]=true;cpCambios++;updatePendingBadge();cpPrograma();}
+function clearPending(kind){pendingChanges[kind]=false;if(hasPendingChanges())cpPrograma();else cpExportado();updatePendingBadge();}
 function _stableStr(v){return JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.keys(x).sort().reduce((o,key)=>(o[key]=x[key],o),{}):x);}
 window.addEventListener('beforeunload',function(e){
-  if(!hasPendingChanges())return;
+  if(!hasPendingChanges()&&!cpFichaSucia())return;
   e.preventDefault();
   e.returnValue='';
   return '';
@@ -3431,7 +3561,7 @@ function _confirmExportSaved(){
   if(!p)return;
   if(p.getCurrent()!==p.snapshot){toast('Hay cambios posteriores a la exportación: el aviso se mantiene','err');return;}
   clearPending(p.kind);
-  toast(p.filename+' marcado como guardado ✓','ok');
+  toast(p.filename+' marcado como guardado','ok');
 }
 function exportJSON(){
   const txt=JSON.stringify(allData,null,2);
@@ -3571,7 +3701,7 @@ function validateMangaJSON(data){
 
 function _mangaJSONValidationToast(result){
   if(result.errors.length){
-    toast(`❌ ${result.errors[0]}${result.errors.length>1?` · +${result.errors.length-1} error(es)`:''}`,'err');
+    toast(`${result.errors[0]}${result.errors.length>1?` · +${result.errors.length-1} error(es)`:''}`,'err');
     return false;
   }
   return true; // B11.2: los avisos ya no se muestran aquí; se integran en el mensaje final (_mangaJSONWarningsText)
@@ -3585,7 +3715,7 @@ function importJSON(file){
     try{
       d=JSON.parse(e.target.result);
     }catch{
-      toast('❌ El archivo no contiene un JSON válido.','err');
+      toast('El archivo no contiene un JSON válido.','err');
       return;
     }
 
@@ -3611,7 +3741,7 @@ function _askImportReplace(d,validation){
   }else rows.push('IDs que coinciden: no calculable (el catálogo actual tiene IDs repetidos o ausentes)');
   if(!d.length)rows.push('<strong>El archivo no contiene registros: el catálogo quedará vacío.</strong>');
   const w=_mangaJSONWarningsText(validation);
-  if(w)rows.push('⚠️ '+esc(w));
+  if(w)rows.push(esc(w));
   document.getElementById('impConfTxt').innerHTML='Vas a <strong>reemplazar</strong> el catálogo actual por el contenido del archivo.<br>'+rows.join('<br>')+'<br>Si cancelas, el catálogo actual no cambia.';
   openMod('importConfirmWrap');
   document.getElementById('impConfNo').focus();
@@ -3623,17 +3753,19 @@ function _confirmImportReplace(){
 function _applyImportJSON(d,validation){
     const previousData=allData;
     try{
+      cpNuevaSesion(); // lo que hubiera sin exportar queda guardado como copia recuperable
+      brokenIds.clear();pintaRotas();
       allData=d;
       normalizeAllTags();buildStats();updateIncompleteCount();updateDupCount();applyFilters();renderInkAdmin();
       markPending('catalogo');
       const w=_mangaJSONWarningsText(validation);
-      if(w)toast(`⚠️ ${d.length} entradas importadas con avisos: ${w}`,'ok',10000);
-      else toast(`${d.length} entradas importadas ✓`,'ok');
+      if(w)toast(`${d.length} entradas importadas con avisos: ${w}`,'ok',10000);
+      else toast(`${d.length} entradas importadas`,'ok');
     }catch(error){
       allData=previousData;
       normalizeAllTags();buildStats();updateIncompleteCount();updateDupCount();applyFilters();renderInkAdmin();
       console.error('Error al aplicar la importación:',error);
-      toast('❌ No se pudo aplicar la importación; los datos actuales se han conservado.','err');
+      toast('No se pudo aplicar la importación; los datos actuales se han conservado.','err');
     }
 }
 
@@ -3648,7 +3780,7 @@ function combineJSON(file){
     try{
       d=JSON.parse(e.target.result);
     }catch{
-      toast('❌ El archivo no contiene un JSON válido.','err');
+      toast('El archivo no contiene un JSON válido.','err');
       return;
     }
 
@@ -3680,16 +3812,16 @@ function combineJSON(file){
       if(added>0)markPending('catalogo');
 
       const warnText=validation.recordCount===0?'':_mangaJSONWarningsText(validation); // con 0 registros el aviso habla de «vaciar el catálogo», que no aplica al combinar
-      let msg=`${added} entradas combinadas ${warnText?'con avisos':'✓'} (catálogo total: ${allData.length})`;
+      let msg=`${added} entradas combinadas ${warnText?'con avisos':''} (catálogo total: ${allData.length})`;
       if(skippedId) msg+=` · ${skippedId} omitidas por id repetido`;
-      if(possibleDupes.length) msg+=` · ⚠ ${possibleDupes.length} título(s) parecen repetidos, revísalos: ${possibleDupes.slice(0,5).join(', ')}${possibleDupes.length>5?'…':''}`;
-      if(warnText) msg+=` · ⚠️ ${warnText}`;
+      if(possibleDupes.length) msg+=` · ${possibleDupes.length} título(s) parecen repetidos, revísalos: ${possibleDupes.slice(0,5).join(', ')}${possibleDupes.length>5?'…':''}`;
+      if(warnText) msg+=` · ${warnText}`;
       toast(msg, possibleDupes.length?'err':'ok', warnText?10000:undefined);
     }catch(error){
       allData=previousData;
       normalizeAllTags();buildStats();updateIncompleteCount();updateDupCount();applyFilters();renderInkAdmin();
       console.error('Error al aplicar la combinación:',error);
-      toast('❌ No se pudo aplicar la combinación; los datos actuales se han conservado.','err');
+      toast('No se pudo aplicar la combinación; los datos actuales se han conservado.','err');
     }
   };
   r.readAsText(file);
@@ -3709,8 +3841,8 @@ function renderLinksAdmin(){
       <span class="link-row-url">${esc(l.url)}</span>
     </div>
     <div class="link-row-acts">
-      <button class="link-edit" onclick="editLink(${jsArg(l.id)})" title="Editar">✎</button>
-      <button class="link-del" onclick="removeLink(${jsArg(l.id)})" title="Eliminar">✕</button>
+      <button class="link-edit" onclick="editLink(${jsArg(l.id)})" title="Editar" aria-label="Editar">${ic('edit')}</button>
+      <button class="link-del" onclick="removeLink(${jsArg(l.id)})" title="Eliminar" aria-label="Eliminar">${ic('x')}</button>
     </div>
   </div>`).join('');
 }
@@ -3724,7 +3856,7 @@ function addLink(){
   labelInp.value='';urlInp.value='';
   markPending('enlaces');
   renderLinksAdmin();
-  toast('Enlace añadido ✓','ok');
+  toast('Enlace añadido','ok');
 }
 function removeLink(id){
   const _nl=officialLinks.length;
@@ -3747,7 +3879,7 @@ function editLink(id){
   l.url=/^https?:\/\//i.test(url)?url:'https://'+url;
   if(l.label+'\u0000'+l.url!==_oldL)markPending('enlaces');
   renderLinksAdmin();
-  toast('Enlace actualizado ✓','ok');
+  toast('Enlace actualizado','ok');
 }
 function exportLinksJSON(){
   const txt=JSON.stringify(officialLinks,null,2);
@@ -3760,7 +3892,7 @@ function exportLinksJSON(){
 }
 function importLinksJSON(file){
   const r=new FileReader();
-  r.onload=e=>{try{const d=JSON.parse(e.target.result);if(!Array.isArray(d))throw 0;officialLinks=d.map(l=>({id:l.id||uid(),label:l.label||'',url:l.url||''}));markPending('enlaces');renderLinksAdmin();toast(`${d.length} enlaces importados ✓`,'ok');}catch{toast('JSON inválido','err');}};
+  r.onload=e=>{try{const d=JSON.parse(e.target.result);if(!Array.isArray(d))throw 0;officialLinks=d.map(l=>({id:l.id||uid(),label:l.label||'',url:l.url||''}));markPending('enlaces');renderLinksAdmin();toast(`${d.length} enlaces importados`,'ok');}catch{toast('JSON inválido','err');}};
   r.readAsText(file);
 }
 
@@ -3769,7 +3901,7 @@ function renderLecturaLinks(){
   const list=document.getElementById('lecturaLinksList');
   if(!list)return;
   if(!lecturaLinksList.length){
-    list.innerHTML='<div class="link-empty">Sin enlaces de lectura todavía.</div>';
+    list.innerHTML='';refreshSums();
     return;
   }
   list.innerHTML=lecturaLinksList.map(l=>`<div class="link-row" data-id="${esc(l.id)}">
@@ -3778,10 +3910,11 @@ function renderLecturaLinks(){
       <span class="link-row-url">${esc(l.url)}</span>
     </div>
     <div class="link-row-acts">
-      <button type="button" class="link-edit" onclick="editLecturaLink(${jsArg(l.id)})" title="Editar">✎</button>
-      <button type="button" class="link-del" onclick="removeLecturaLink(${jsArg(l.id)})" title="Eliminar">✕</button>
+      <button type="button" class="link-edit" onclick="editLecturaLink(${jsArg(l.id)})" title="Editar" aria-label="Editar">${ic('edit')}</button>
+      <button type="button" class="link-del" onclick="removeLecturaLink(${jsArg(l.id)})" title="Eliminar" aria-label="Eliminar">${ic('x')}</button>
     </div>
   </div>`).join('');
+  refreshSums();
 }
 function addLecturaLink(){
   const labelInp=document.getElementById('newLecturaLabel'),urlInp=document.getElementById('newLecturaUrl');
@@ -3826,14 +3959,13 @@ function renderInkAdmin(){
   list.innerHTML=[...allCats].sort().map(cat=>{
     const items=inkData.filter(e=>(e.ink_categories||['Sin categoría']).includes(cat));
     const itemsHtml=items.map(e=>{
-      const cov=e.imagen?`<img src="${esc(e.imagen)}" onerror="this.style.display='none'">`:'<div style="width:30px;height:45px;background:var(--surface3);display:flex;align-items:center;justify-content:center;font-size:.9rem;opacity:.3">📖</div>';
       return `<div class="ink-item">
-        ${cov}
+        ${covHTML(e)}
         <div class="ink-item-info">
           <div class="ink-item-title" title="${esc(e.titulo)}">${esc(e.titulo)}</div>
           <div class="ink-item-sec">${esc(e.seccion)}</div>
         </div>
-        <button class="ink-item-remove" onclick="removeFromInk(${jsArg(e.id)})" title="Quitar del INK CLUB">✕</button>
+        <button class="ink-item-remove" onclick="removeFromInk(${jsArg(e.id)})" title="Quitar del INK CLUB" aria-label="Quitar del INK CLUB">${ic('x')}</button>
       </div>`;
     }).join('');
     return `<div class="ink-cat-group">
@@ -3857,9 +3989,9 @@ function bindEvents(){
   document.getElementById('addBtn').addEventListener('click',openAdd);
   document.getElementById('saveBtn').addEventListener('click',saveEntry);
   document.getElementById('confirmDel').addEventListener('click',confirmDelete);
-  [document.getElementById('exportBtn'),document.getElementById('exportBtn2')].forEach(b=>b?.addEventListener('click',exportJSON));
-  [document.getElementById('importFile'),document.getElementById('importFile2')].forEach(inp=>inp?.addEventListener('change',e=>{if(e.target.files[0])importJSON(e.target.files[0]);e.target.value='';}));
-  [document.getElementById('combineFile'),document.getElementById('combineFile2')].forEach(inp=>inp?.addEventListener('change',e=>{if(e.target.files[0])combineJSON(e.target.files[0]);e.target.value='';}));
+  document.getElementById('exportBtn').addEventListener('click',exportJSON);
+  document.getElementById('importFile').addEventListener('change',e=>{if(e.target.files[0])importJSON(e.target.files[0]);e.target.value='';});
+  document.getElementById('combineFile').addEventListener('change',e=>{if(e.target.files[0])combineJSON(e.target.files[0]);e.target.value='';});
   document.getElementById('addLinkBtn')?.addEventListener('click',addLink);
   document.getElementById('exportLinksBtn')?.addEventListener('click',exportLinksJSON);
   document.getElementById('addLecturaBtn')?.addEventListener('click',addLecturaLink);
@@ -3868,50 +4000,34 @@ function bindEvents(){
   document.getElementById('importLinksFile')?.addEventListener('change',e=>{if(e.target.files[0])importLinksJSON(e.target.files[0]);});
   document.getElementById('newLinkUrl')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addLink();}});
   document.getElementById('newLinkLabel')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();document.getElementById('newLinkUrl').focus();}});
-  ['adminSearch','fSec','fEst','fAdv','fInk'].forEach(id=>document.getElementById(id)?.addEventListener('input',applyFilters));
+  ['adminSearch','fEst','fAdv','fInk'].forEach(id=>document.getElementById(id)?.addEventListener('input',applyFilters));
   document.getElementById('perPage').addEventListener('change',e=>{perPage=+e.target.value;page=1;renderTable();});
   document.getElementById('tagInp').addEventListener('keydown',e=>{
     if(e.key==='Enter'||e.key===','){e.preventDefault();addTag(e.target.value);e.target.value='';}
-    else if(e.key==='Backspace'&&!e.target.value&&tagsList.length){tagsList.pop();renderPills();}
   });
   document.getElementById('subgeneroInp').addEventListener('keydown',e=>{
     if(e.key==='Enter'||e.key===','){e.preventDefault();addSubgenero(e.target.value);e.target.value='';}
-    else if(e.key==='Backspace'&&!e.target.value&&subgenerosList.length){subgenerosList.pop();renderSubgeneroPills();}
   });
   document.getElementById('dinamicaInp').addEventListener('keydown',e=>{
     if(e.key==='Enter'||e.key===','){e.preventDefault();addDinamica(e.target.value);e.target.value='';}
-    else if(e.key==='Backspace'&&!e.target.value&&dinamicaList.length){dinamicaList.pop();renderDinamicaPills();}
   });
   document.getElementById('identidadInp').addEventListener('keydown',e=>{
     if(e.key==='Enter'||e.key===','){e.preventDefault();addIdentidad(e.target.value);e.target.value='';}
-    else if(e.key==='Backspace'&&!e.target.value&&identidadList.length){identidadList.pop();renderIdentidadPills();}
   });
   document.getElementById('edadInp').addEventListener('keydown',e=>{
     if(e.key==='Enter'||e.key===','){e.preventDefault();addEdad(e.target.value);e.target.value='';}
-    else if(e.key==='Backspace'&&!e.target.value&&edadList.length){edadList.pop();renderEdadPills();}
   });
   document.getElementById('paisInp').addEventListener('keydown',e=>{
     if(e.key==='Enter'||e.key===','){e.preventDefault();addPais(e.target.value);e.target.value='';}
-    else if(e.key==='Backspace'&&!e.target.value&&paisList.length){paisList.pop();renderPaisPills();}
   });
-  document.querySelectorAll('.nav-pill').forEach(b=>b.addEventListener('click',()=>{
-    const target=document.getElementById(b.dataset.jump);
-    if(!target)return;
-    const group=target.classList.contains('acc-group')?target:null;
-    if(group)group.classList.add('open');
-    target.scrollIntoView({behavior:'smooth',block:'start'});
-  }));
   document.getElementById('tropeInp').addEventListener('keydown',e=>{
     if(e.key==='Enter'||e.key===','){e.preventDefault();addTrope(e.target.value);e.target.value='';}
-    else if(e.key==='Backspace'&&!e.target.value&&tropesList.length){tropesList.pop();renderTropePills();}
   });
   document.getElementById('personajeInp').addEventListener('keydown',e=>{
     if(e.key==='Enter'||e.key===','){e.preventDefault();addPersonaje(e.target.value);e.target.value='';}
-    else if(e.key==='Backspace'&&!e.target.value&&personajesList.length){personajesList.pop();renderPersonajePills();}
   });
   document.getElementById('advertenciaInp').addEventListener('keydown',e=>{
     if(e.key==='Enter'||e.key===','){e.preventDefault();addAdvertencia(e.target.value);e.target.value='';}
-    else if(e.key==='Backspace'&&!e.target.value&&advertenciasList.length){advertenciasList.pop();renderAdvertenciaPills();}
   });
   document.getElementById('altInp').addEventListener('keydown',e=>{
     if(e.key==='Enter'||e.key===','){e.preventDefault();addAlt(e.target.value);e.target.value='';}
@@ -3921,12 +4037,15 @@ function bindEvents(){
     if(e.key==='Enter'||e.key===','){e.preventDefault();addAutor(e.target.value);e.target.value='';}
     else if(e.key==='Backspace'&&!e.target.value&&autorList.length){autorList.pop();renderAutorPills();}
   });
-  document.getElementById('fImagen').addEventListener('input',e=>updateCov(e.target.value.trim()));
+  document.getElementById('fImagen').addEventListener('input',e=>{updateCov(e.target.value.trim());refreshSums();});
   document.getElementById('fAdult').addEventListener('change',updateAdultLbl);
+  document.getElementById('fTitulo').addEventListener('input',avisaDuplicado);
+  ['input','change','click'].forEach(ev=>document.getElementById('editWrap').addEventListener(ev,()=>{refreshSums();cpFichaPrograma();}));
+  document.querySelectorAll('.adm-tab').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.adm-tab').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on);document.getElementById('tab-'+x.dataset.tab).classList.toggle('on',on);});
+  }));
   document.getElementById('fEstado').addEventListener('change',e=>{
-    const isFin=e.target.value==='Finalizado';
-    document.getElementById('capsField').style.display=isFin?'':'none';
-    if(!isFin)document.getElementById('fCaps').value='';
+    syncCaps();
   });
   document.getElementById('fInkClub').addEventListener('change',e=>{
     document.getElementById('inkCatField').style.display=e.target.checked?'block':'none';

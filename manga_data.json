@@ -1,5 +1,301 @@
 [
   {
+    "id": "gl_1798459216133_1bi",
+    "titulo": "She Is a Dragon",
+    "seccion": "Manhua",
+    "estado": "Continúa",
+    "imagen": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx220096-McNf2oXFoE39.png",
+    "desc": "La cazadora de monstruos urbanos y su perra… perdón, quería decir, su dragón.\n\nUna aventura de fantasía urbana china un poco descabellada. Un proyecto a medias que el autor «desarrolló» minuciosamente a lo largo de dos semanas (?)\n\nLas partes en las que los lectores piensan que el autor se está holgazaneando… en las que, de hecho, el autor se está holgazaneando por completo…",
+    "tags": [
+      "Drama",
+      "Fantasía",
+      "Romance"
+    ],
+    "in_biblioteca": false,
+    "in_files": false,
+    "adult": false,
+    "subido": "",
+    "tropos": [],
+    "personajes": [],
+    "titulos_alt": [
+      "她是龍",
+      "She Is a Dragon",
+      "Ta Shi Long"
+    ],
+    "pais_cultura": [
+      "China"
+    ],
+    "autor": [
+      "Geng He"
+    ],
+    "anio_inicio": 2025,
+    "content_rating": "safe"
+  },
+  {
+    "id": "gl_1798457861989_594",
+    "titulo": "My Sickly Sister Always Misses Me",
+    "seccion": "Manhua",
+    "estado": "Continúa",
+    "imagen": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx183091-sWi0LwML1XV4.jpg",
+    "desc": "Xu Yulian es la hija mayor de una familia adinerada, inteligente y guapa. Su vida debería haber sido un camino de rosas, hasta que se topó con un obstáculo llamado «Xu Wenjiao». Su hermana apareció de la nada y se convirtió en la persona a la que más odia. Cuando era niña, la frágil Xu Wenjiao acaparaba todo el tiempo y la atención de su madre. Al hacerse mayor, Xu Yulian se enamoró de la chica del vecino que acababa de volver de estudiar en el extranjero. Pero antes de que pudiera armarse de valor, vio cómo la chica le confesaba su amor a Xu Wenjiao. En esta casa, va a ser ella o Xu Wenjiao, una u otra. Xu Yulian se enfadó tanto que llegó a hacer las maletas para marcharse de casa, pero su hermana, que siempre parecía tan débil y frágil, de repente la agarró por la muñeca y la empujó contra la esquina. Xu Wenjiao la miró con envidia y le susurró al oído: «Hermana, ¿por qué te gusta ella y no yo?». Xu Yulian se sonrojó: «Xu Wenjiao, ¿estás loca? ¿Has leído demasiadas novelas románticas de mala calidad como para comportarte así?».",
+    "tags": [
+      "Drama",
+      "Romance"
+    ],
+    "in_biblioteca": false,
+    "in_files": false,
+    "adult": false,
+    "subido": "",
+    "tropos": [],
+    "personajes": [],
+    "titulos_alt": [
+      "病弱妹妹总是肖想我",
+      "My Sickly Sister Always Misses Me",
+      "Bing Ruo Meimei Zong Shi Xiao Xiang Wo"
+    ],
+    "pais_cultura": [
+      "China"
+    ],
+    "autor": [
+      "Yuan Yuan Zhi zz",
+      "Gu Ren Wen Jiu",
+      "Zheng Ban Tao Zhi"
+    ],
+    "anio_inicio": 2024,
+    "content_rating": "sugestiva"
+  },
+  {
+    "id": "gl_1798457783932_xlp",
+    "titulo": "Tempt and Tease",
+    "seccion": "Manhua",
+    "estado": "Continúa",
+    "imagen": "https://cdn.mangaupdates.com/image/i546237.jpg",
+    "desc": "Llevo mucho tiempo enamorado de tu mujer. Una mujer que se casó con un miembro de una familia adinerada ha estado ocultando su identidad como Omega, hasta que una actriz fría y distante descubre por casualidad su secreto.",
+    "tags": [
+      "Drama",
+      "Romance"
+    ],
+    "in_biblioteca": false,
+    "in_files": false,
+    "adult": false,
+    "subido": "",
+    "tropos": [],
+    "personajes": [],
+    "titulos_alt": [
+      "诱撩"
+    ],
+    "subgeneros": [
+      "Omegaverse"
+    ],
+    "pais_cultura": [
+      "China"
+    ],
+    "enlaces_lectura": [
+      {
+        "id": "my77bs4awmnk7",
+        "label": "bilibili",
+        "url": "https://manga.bilibili.com/detail/mc42308"
+      }
+    ],
+    "anio_inicio": 2026,
+    "content_rating": "safe"
+  },
+  {
+    "id": "gl_1798457540620_j1m",
+    "titulo": "On Air: Behind the Scenes",
+    "seccion": "Manhwa",
+    "estado": "Continúa",
+    "imagen": "https://cdn.mangabaka.dev/imgproxy/plain/x350@2/aHR0cHM6Ly9pbWFnZXMubWFuZ2FiYWthLmRldi9jLzIvYS8wL2MvOS9kLzkvNTNkZC80MTQ4L2JiYTMvYTM4MjE4NTJiNGQ1",
+    "desc": "En busca de emociones fuertes en su aburrida vida, Kwon Choi tiene una aventura de una noche, solo para descubrir que su pareja es Cha Jiheon, el popular streamer al que ahora representa. Tras la inocente imagen pública de Jiheon se esconde una personalidad volátil que hace que su relación laboral sea todo menos corriente.",
+    "tags": [
+      "Erótica",
+      "Drama",
+      "Romance"
+    ],
+    "in_biblioteca": false,
+    "in_files": false,
+    "adult": true,
+    "subido": "",
+    "tropos": [
+      "Workplace Romance"
+    ],
+    "personajes": [],
+    "titulos_alt": [
+      "온 에어 비하인드"
+    ],
+    "pais_cultura": [
+      "Corea del Sur"
+    ],
+    "autor": [
+      "Lee Poom"
+    ],
+    "anio_inicio": 2026,
+    "content_rating": "erotica"
+  },
+  {
+    "id": "gl_1798455118563_84h",
+    "titulo": "Futari Escape",
+    "seccion": "Manga",
+    "estado": "Finalizado",
+    "imagen": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx120067-umoeeuttLaRM.jpg",
+    "desc": "Un romance entre chicas.\n\nUna joven mangaka está muy agobiada porque su fecha de entrega se acerca y necesita desesperadamente una forma de despejarse. Junto a su confiable compañera (desempleada).\n\n¡Buscarán la manera de evadirse de la realidad tanto dentro como fuera de casa!",
+    "tags": [
+      "Comedia",
+      "Slice of Life"
+    ],
+    "in_biblioteca": false,
+    "in_files": false,
+    "adult": false,
+    "subido": "",
+    "tropos": [],
+    "personajes": [],
+    "titulos_alt": [
+      "ふたりエスケープ",
+      "Two Person Escape",
+      "二人エスケープ",
+      "Everyday Escape"
+    ],
+    "pais_cultura": [
+      "Japón"
+    ],
+    "capitulos_totales": 36,
+    "autor": [
+      "Shouichi Taguchi"
+    ],
+    "anio_inicio": 2019,
+    "content_rating": "safe"
+  },
+  {
+    "id": "gl_1798454973715_uwl",
+    "titulo": "Chasing After Aoi Koshiba",
+    "seccion": "Manga",
+    "estado": "Finalizado",
+    "imagen": "https://cdn.mangabaka.dev/imgproxy/plain/x350@2/aHR0cHM6Ly9pbWFnZXMubWFuZ2FiYWthLmRldi80L2MvYS9mL2EvZS9hLzMvNzdiYy80YWI4LzhjZDcvOTNmMWM1Zjk5MTUz",
+    "desc": "Love is love.\n\nLlega el primer volumen de una historia sin parangón en la que brilla no solo el amor y la amistad, sino también la juventud.\n\nDurante el verano de su segundo año de instituto, Sahoko Narita, una chica avispada que solo se fija en las apariencias y a la que solo le interesa brillar y ser popular, conoce a Aoi Koshiba, una exjugadora de baloncesto espontánea y natural. Antes, Sahoko era una estudiante normal y corriente que pasaba desapercibida, por lo que admira la facilidad que tiene Aoi de no preocuparse nunca por nada. En este volumen, Sahoko se acercará a Aoi para intentar entablar una amistad, pero por una torpeza suya acabarán besándose en el peor momento… Y este será el inicio de todo",
+    "tags": [
+      "Drama",
+      "Romance"
+    ],
+    "in_biblioteca": false,
+    "in_files": false,
+    "adult": false,
+    "subido": "",
+    "tropos": [],
+    "personajes": [],
+    "titulos_alt": [
+      "今日、小柴葵に会えたら。",
+      "Kyō, Koshiba Aoi ni Aetara.",
+      "If I Can Encounter Koshiba Aoi Today.",
+      "Kyou, Koshiba Aoi ni Aetara"
+    ],
+    "subgeneros": [
+      "Vida Escolar"
+    ],
+    "pais_cultura": [
+      "Japón"
+    ],
+    "capitulos_totales": 34,
+    "autor": [
+      "Hazuki Takeoka",
+      "Fly"
+    ],
+    "anio_inicio": 2018,
+    "content_rating": "safe",
+    "demografico": "shounen"
+  },
+  {
+    "id": "gl_1798454835101_ga7",
+    "titulo": "The Feelings We All Must Endure",
+    "seccion": "Manga",
+    "estado": "Finalizado",
+    "imagen": "https://cdn.mangabaka.dev/imgproxy/plain/x350@2/aHR0cHM6Ly9pbWFnZXMubWFuZ2FiYWthLmRldi81LzcvNS9kLzkvMy85L2QvYTU4Ny80MGQ0LzhjOTQvMjI0Yjk1ZWI0ODkw",
+    "desc": "Un estudiante universitario que intenta comprender el amor.",
+    "tags": [
+      "Drama",
+      "Romance",
+      "Slice of Life",
+      "Erótica"
+    ],
+    "in_biblioteca": false,
+    "in_files": false,
+    "adult": true,
+    "subido": "",
+    "tropos": [
+      "Love Triangle",
+      "Unrequited Love"
+    ],
+    "personajes": [],
+    "titulos_alt": [
+      "私の世界を構成する塵のような何か。",
+      "Watashi no Sekai o Kousei suru Chiri no You na Nani ka",
+      "내 세계를 구성하는 먼지 같은 무언가",
+      "All We Need Is Love",
+      "Something Like the Dust That Is My World"
+    ],
+    "subgeneros": [
+      "Vida Escolar",
+      "Universidad"
+    ],
+    "identidad_genero": [
+      "Bisexual",
+      "Asexual"
+    ],
+    "pais_cultura": [
+      "Japón"
+    ],
+    "capitulos_totales": 15,
+    "autor": [
+      "Shuninta Amano"
+    ],
+    "anio_inicio": 2011,
+    "content_rating": "erotica"
+  },
+  {
+    "id": "gl_1798453879959_ydd",
+    "titulo": "Erio & the Electric Doll",
+    "seccion": "Manga",
+    "estado": "Finalizado",
+    "imagen": "https://cdn.mangabaka.dev/imgproxy/plain/x350@2/aHR0cHM6Ly9pbWFnZXMubWFuZ2FiYWthLmRldi9lLzEvOS84LzAvMC9lL2UvOTgxOS80M2U3LzlmZmYvMjg1YzkwNzY5MmEx",
+    "desc": "La guerra entre la humanidad y la inteligencia artificial, que comenzó hace cien años, llegó a su fin cuando la humanidad decidió renunciar a la electricidad.\n\nEn un mundo que ha perdido la energía eléctrica, el último autómata eléctrico, Ange, y la niña humana a la que crió, Erio, se embarcan en una aventura steampunk en un futuro no muy lejano al nuestro. \n\n(Fuente: MANGA MILLION)",
+    "tags": [
+      "Aventura",
+      "Drama",
+      "Slice of Life"
+    ],
+    "in_biblioteca": false,
+    "in_files": false,
+    "adult": false,
+    "subido": "",
+    "tropos": [
+      "Age Gap",
+      "Found Family"
+    ],
+    "personajes": [],
+    "titulos_alt": [
+      "エリオと電気人形",
+      "Elio to Denki Ningyō",
+      "에리오와 전기 인형",
+      "Erio y la Muñeca Eléctrica"
+    ],
+    "advertencias": [
+      "Guerra / Conflicto Armado"
+    ],
+    "subgeneros": [
+      "Crossdressing"
+    ],
+    "pais_cultura": [
+      "Japón"
+    ],
+    "capitulos_totales": 45,
+    "autor": [
+      "Mujirushi Shimazaki",
+      "Kuroi Mori"
+    ],
+    "anio_inicio": 2022,
+    "content_rating": "safe",
+    "demografico": "seinen"
+  },
+  {
     "id": "gl_1798406708935_vp3",
     "titulo": "Spell of Love",
     "seccion": "Manhwa",
@@ -180,7 +476,7 @@
     "id": "gl_1792572100504_4l0",
     "titulo": "Don't Touch My Ears",
     "seccion": "Manhua",
-    "estado": "Continúa",
+    "estado": "Finalizado",
     "imagen": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx209239-GkXyKRQbSRjE.png",
     "desc": "Ruan Ning cursa segundo de bachillerato en el Instituto Hongcheng. Es la delegada de clase, la mejor alumna de su curso y la chica más popular del instituto. Pero tiene un secreto: es una persona-bestia, y nadie puede ver sus orejas ni su cola, al menos hasta que llega una nueva y guapa alumna transferida.",
     "tags": [
@@ -214,7 +510,8 @@
       "小小颗花生"
     ],
     "anio_inicio": 2026,
-    "content_rating": "safe"
+    "content_rating": "safe",
+    "capitulos_totales": 38
   },
   {
     "id": "gl_1792571388685_ihb",
@@ -330,7 +627,7 @@
     "id": "gl_1792570918882_gz7",
     "titulo": "Shine on You",
     "seccion": "Manhwa",
-    "estado": "Continúa",
+    "estado": "Finalizado",
     "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbBQokPf5JGXjLfSZ5wdHhqwKuWA6EXVNcmwZOs0ELlmvB01aB78uYt_zR&s=10",
     "desc": "Hace cuatro años, Joe reveló que era una escritora que utilizaba el seudónimo de Jeffery Collins.\nEn medio de numerosas críticas, un hombre afable llamado Liam se acercó a ella.\nSin embargo, resultó ser un crítico literario de mala fama.\nA esto se sumó la desaprobación de su padre como escritora, lo que hizo que Joe se volviera hostil e incapaz de confiar en nadie.\nEso fue así hasta que Anna Baker, una brillante joven estudiante de arte, empezó a cambiarla.",
     "tags": [
@@ -355,7 +652,8 @@
     ],
     "anio_inicio": 2021,
     "content_rating": "safe",
-    "demografico": "shoujo"
+    "demografico": "shoujo",
+    "capitulos_totales": 50
   },
   {
     "id": "gl_1792570729329_exv",
@@ -427,7 +725,7 @@
     "id": "gl_1792570358646_qok",
     "titulo": "BLINDFOLD",
     "seccion": "Webtoon",
-    "estado": "Continúa",
+    "estado": "Finalizado",
     "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDjnbjwIX0ovkOTNiJFoMMs-3OyDnZyONpOgkwVLukbYJ3Bz1hqU-y4v8&s=10",
     "desc": "Esta historia está situada en el año 2054. La detective Celia Mine está trabajando en un extraño caso de asesinato, un proceso en el cual hace una nueva amiga...",
     "tags": [
@@ -464,7 +762,8 @@
       "Mashersan"
     ],
     "anio_inicio": 2018,
-    "content_rating": "sugestiva"
+    "content_rating": "sugestiva",
+    "capitulos_totales": 1
   },
   {
     "id": "gl_1791927260264_ovu",
@@ -1617,7 +1916,7 @@
     "id": "gl_1788552647869_nxs",
     "titulo": "Watashi ga Koibito ni Nareru Wakenai jan, Murimuri! (※Muri ja Nakatta!?)",
     "seccion": "Manga",
-    "estado": "Continúa",
+    "estado": "Finalizado",
     "imagen": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx119650-L2gWJ6TJYvGd.png",
     "desc": "Con el deseo de ser una chica normal, yo, Renako Amaori, por fin estoy haciendo mi debut en el instituto después de haberme esforzado tanto para ello. Sin embargo, debido a mi dificultad para comunicarme, desprendo un aire sombrío. Y tras pasar día tras día con el grupo de chicas normales, acabé tan agotada que dije: «Ya no puedo más», ¡y llegué a mi límite!\n\nDurante ese tiempo, conocí por casualidad a la mejor alumna de nuestro instituto. Con un rostro y una figura perfectos, sin rival ni con la espada ni con la pluma, la mejor estudiante de nuestro instituto: Mai Odzuka.",
     "tags": [
@@ -1650,7 +1949,8 @@
     ],
     "anio_inicio": 2020,
     "content_rating": "sugestiva",
-    "demografico": "seinen"
+    "demografico": "seinen",
+    "capitulos_totales": 85
   },
   {
     "id": "gl_1788552421180_j4u",
@@ -2462,7 +2762,7 @@
     "id": "gl_1783714918468_rr8",
     "titulo": "My Dear Lass",
     "seccion": "Manhua",
-    "estado": "Continúa",
+    "estado": "Finalizado",
     "imagen": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx154526-scK81hCma6Hc.jpg",
     "desc": "\"Parece que me gustaría alguien como tú\". \n\n\"Eres como un poni\".\n\n El amor y la carrera de la \"zorra\" tonta y saltarina y su fiel \"poni\".",
     "tags": [
@@ -2503,7 +2803,8 @@
     ],
     "subgeneros": [
       "Slice of Life"
-    ]
+    ],
+    "capitulos_totales": 118
   },
   {
     "id": "gl_1783366560163_fpt",
@@ -2551,7 +2852,7 @@
     "id": "gl_1783366422485_60k",
     "titulo": "Blooming Out",
     "seccion": "Manhwa",
-    "estado": "Continúa",
+    "estado": "Finalizado",
     "imagen": "https://preview.redd.it/blooming-out-anthology-day-11-of-recommending-yuri-manhwa-v0-l6papq50eage1.jpg?width=621&format=pjpg&auto=webp&s=c98dc55decd5acfaf81c5b634c7f9cf4ff910267",
     "desc": "Una colección de relatos cortos de GL. Mujeres de distintos ámbitos de la vida se dan cuenta de lo que les falta en sus vidas a través de encuentros fortuitos o del descubrimiento inesperado de vínculos con almas gemelas en encrucijadas vitales o en momentos de introspección.",
     "tags": [
@@ -2586,7 +2887,8 @@
       "Red Peach"
     ],
     "anio_inicio": 2020,
-    "content_rating": "safe"
+    "content_rating": "safe",
+    "capitulos_totales": 89
   },
   {
     "id": "gl_1783366178906_uhn",
@@ -3367,7 +3669,7 @@
     "id": "gl_1782471114670_nyu",
     "titulo": "To Whom the Deer Falls",
     "seccion": "Manhua",
-    "estado": "Continúa",
+    "estado": "Finalizado",
     "imagen": "https://yuri-online.com/wp-content/uploads/2026/04/xx-2-768x1128.jpeg",
     "desc": "Lu Nanzhi transmigró a una novela romántica donde se convirtió en el personaje secundario villano, encargado de asegurar la felicidad de la protagonista, Chen Xi. Siendo una genio lesbiana, comprendió que conquistar a la protagonista también era una forma de “hacerla feliz”, así que la cortejó activamente. Sin embargo, poco a poco sintió que el trato que recibía de los personajes a su alrededor era diferente al que recibía en el libro.",
     "tags": [
@@ -3410,7 +3712,8 @@
         "url": "https://manga.bilibili.com/m/detail/mc33317",
         "id": "gl_19f64b04ff2lax5v"
       }
-    ]
+    ],
+    "capitulos_totales": 88
   },
   {
     "id": "gl_1782470935708_o5z",
@@ -3698,7 +4001,7 @@
     "id": "gl_1778185350878_xwi",
     "titulo": "Is it Normal to Raise a Yandere Heroine as a Villainess ?!",
     "seccion": "Manhua",
-    "estado": "Continúa",
+    "estado": "Finalizado",
     "imagen": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx169091-Ls4gXf5FX00Z.png",
     "desc": "Jiang Yang, una directora de arte de videojuegos que había transmigrado a un mundo de cultivo, es arrastrada accidentalmente a un nuevo mundo de magia basado en un juego otome justo antes de poder volver a casa. Allí se convierte en la protectora de la heroína, Xing Lu, a quien decide ayudar enseñándole artes marciales y alejándola de pretendientes tóxicos para evitar que sufra el destino cruel del guion original. Sin embargo, a medida que su relación se vuelve más íntima, Jiang Yang descubre que el vínculo místico que las une es mucho más complejo y profundo de lo que pensaba.",
     "tags": [
@@ -3741,7 +4044,8 @@
       "Reencarnación",
       "Magia",
       "Vida Escolar"
-    ]
+    ],
+    "capitulos_totales": 102
   },
   {
     "id": "gl_1778185321184_ik1",
@@ -3892,7 +4196,7 @@
     "id": "gl_1778185223047_s8x",
     "titulo": "Drown in the Angel’s Swamp",
     "seccion": "Manhwa",
-    "estado": "Continúa",
+    "estado": "Finalizado",
     "imagen": "https://cdn.mangaupdates.com/image/i543537.jpg",
     "desc": "Rebecca se infiltra como espía para desmantelar a la mafia, acercándose intencionalmente a Daniela, la única hija del jefe mafioso.\n\nSin embargo, a medida que Daniela crece, el afecto que Rebecca siente por ella también se vuelve más profundo, hasta el punto de empezar a perder de vista su propósito. Por ello, decide alejarse.\n\nLo que no imagina es el deseo oculto que arde en lo más profundo del corazón de Daniela.\n\nY tras ejecutar la operación, la vida de Rebecca comienza a enredarse sin remedio...",
     "tags": [
@@ -3930,13 +4234,14 @@
       "Hong Baek"
     ],
     "anio_inicio": 2025,
-    "content_rating": "erotica"
+    "content_rating": "erotica",
+    "capitulos_totales": 28
   },
   {
     "id": "gl_1778185186358_im4",
     "titulo": "Snow White's Doorbell",
     "seccion": "Manhwa",
-    "estado": "Continúa",
+    "estado": "Finalizado",
     "imagen": "https://cdn.thestorygraph.com/2t123ngnni56k4q6a9zqcuhiz8nu",
     "desc": "Nuevo GL que trata sobre Blancanieves y la Bruja, ¿Será que tendremos una nueva historia Toxica? ¿O quizás una historia de dulzura? lee para descubrirlo~",
     "tags": [
@@ -3957,7 +4262,8 @@
       "Rongtopia"
     ],
     "anio_inicio": 2024,
-    "content_rating": "safe"
+    "content_rating": "safe",
+    "capitulos_totales": 22
   },
   {
     "id": "gl_1778185161223_qle",
@@ -4209,7 +4515,7 @@
     "id": "gl_1778059751150_pt1",
     "titulo": "Yuri ni Hasamaru Otoko wa Shineba Ii?!",
     "seccion": "Manga",
-    "estado": "Continúa",
+    "estado": "Finalizado",
     "imagen": "https://yuri-online.com/wp-content/uploads/2026/05/0001.jpg",
     "desc": "Katagiri era primera trompeta en la banda de su instituto. Pero entonces llegó una nueva alumna, Aikawa, procedente de una potente escuela musical, y ocupó su puesto. Al principio, Katagiri estaba celosa del talento natural de Aikawa. Pero a medida que practicaban, Katagiri empezó a apreciar la alegría y el amor por la música de Aikawa, y empezó a disfrutar tocando con ella, aunque ya no era la trompeta principal. Justo cuando Katagiri pensaba que tenían algo especial juntas, vio a Aikawa pasando el tiempo con un chico…",
     "tags": [
@@ -4266,7 +4572,8 @@
     "subgeneros": [
       "Vida Escolar",
       "Música"
-    ]
+    ],
+    "capitulos_totales": 153
   },
   {
     "id": "gl_1778059496628_74d",
@@ -4348,7 +4655,7 @@
     "id": "gl_1777838544910_11h",
     "titulo": "She Seems to Be Teasing Me",
     "seccion": "Manhua",
-    "estado": "Continúa",
+    "estado": "Finalizado",
     "imagen": "https://yuri-online.com/__img/manga_69d0f5dbd6cd7/cd6c305e1138b87a69004755ee61455f/imgi_3_1.jpeg",
     "desc": "\"Yu Chaoyan, quien alcanzó gran popularidad con su actuación en Black and Red, es tan conocida por los rumores que la rodean como por su fama. Sin embargo, en realidad, es solo una chica con una lengua afilada. Recientemente, Yu Chaoyan se enfureció por las maniobras publicitarias de un actor y, en un arrebato de ira, lo desafió con vehemencia ante las cámaras en directo.\n\n“Si en este mundo solo existiera este hombre, preferiría salir con una mujer”.\n\nEsta audaz declaración se viralizó de inmediato en las encuestas y causó un gran revuelo. Como consecuencia, Yu Chaoyan fue atacado en el estacionamiento por sus fanáticos, quienes lo esperaban al acecho. En el momento crítico, Yu Chaoyan fue salvado heroicamente por Yin Zhou, quien entró por error tras tomar el camino equivocado…\"",
     "tags": [
@@ -4390,13 +4697,14 @@
     "subgeneros": [
       "Slice of Life",
       "Sobrenatural"
-    ]
+    ],
+    "capitulos_totales": 128
   },
   {
     "id": "gl_1777838490733_jyj",
     "titulo": "Kiss Me In The Dark Of Night",
     "seccion": "Manhua",
-    "estado": "Continúa",
+    "estado": "Finalizado",
     "imagen": "https://yuri-online.com/wp-content/uploads/2026/03/image2.png",
     "desc": "Clark, un vampiro de 800 años, fue desenterrado por Jiang Lai, un joven taoísta, quien logró sellar un contrato con ella. Su objetivo era claro: eliminarla. Para conseguirlo, Jiang Lai se mudó con Clark y probó todo tipo de métodos, pero sin darse cuenta… se convirtió en su presa. Lo que comenzó como un enfrentamiento obligado, se transformó en un vínculo que desafió sus pasados y sus destinos. Entre el odio y la atracción, como la luz y la oscuridad de la luna, surgió una pregunta inevitable: “—Clark, ven a mi lado—”",
     "tags": [
@@ -4438,7 +4746,8 @@
     ],
     "subgeneros": [
       "Sobrenatural"
-    ]
+    ],
+    "capitulos_totales": 76
   },
   {
     "id": "gl_1777838433883_h1r",
@@ -5300,7 +5609,7 @@
     "id": "kiss_the_coming_apocalypse_16",
     "titulo": "Kiss the Coming Apocalypse",
     "seccion": "Manhwa",
-    "estado": "Continúa",
+    "estado": "Finalizado",
     "imagen": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx207153-tFf6J3ijBU3e.jpg",
     "desc": "Debido a un fenómeno desconocido, no nacen varones, lo que sume a la humanidad en una crisis existencial. Mientras el tráfico de varones se vuelve desenfrenado y los gobiernos crean refugios para preservar a los que quedan, la sociedad lucha por adaptarse. En este mundo caótico, Jessica, una popular actriz con una imagen glamurosa, es apadrinada por Valentine, el jefe de un cártel de tráfico de personas. Su vida aparentemente perfecta da un giro dramático cuando un joven llamado Jin, que dice ser su hermano perdido hace mucho tiempo, aparece de repente, desvelando secretos y sacudiendo los cimientos de su mundo cuidadosamente construido...",
     "tags": [
@@ -5336,13 +5645,14 @@
     ],
     "subgeneros": [
       "Crimen"
-    ]
+    ],
+    "capitulos_totales": 57
   },
   {
     "id": "lady_black_is_depressed_17",
     "titulo": "Lady Black Is Depressed",
     "seccion": "Manhwa",
-    "estado": "Continúa",
+    "estado": "Finalizado",
     "imagen": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx181537-4dZckbAE58E2.jpg",
     "desc": "Margo Lonsdale, la esposa de un empresario exitoso, apuñala a su esposo hasta matarlo un día. Toda la evidencia fue escondida y hasta incriminó a un sirviente masculino. Nadie pensaría que Margo es la asesina; para ellos, ella es la mujer más callada y dócil del mundo. Sin embargo, Margo se encuentra atrapada en su mansión junto con los dolientes debido a una tormenta de nieve que comenzó después del funeral. Para empeorar las cosas, la sombría criada de su cuñada, 'Peggy', descubre evidencia de su asesinato...",
     "tags": [
@@ -5378,13 +5688,14 @@
         "url": "https://www.lezhin.com/ko/comic/gloomy_lady_black",
         "id": "gl_19f64b2ecb9kdj3l"
       }
-    ]
+    ],
+    "capitulos_totales": 54
   },
   {
     "id": "lemon_pie_night_18",
     "titulo": "Lemon Pie Night",
     "seccion": "Manhwa",
-    "estado": "Continúa",
+    "estado": "Finalizado",
     "imagen": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx186576-3cn0g8qMFGLe.jpg",
     "desc": "La joven dama Ariel intenta escapar de su hermano mayor, el señor Aryk.\nAmenazada por los asesinos que él ha enviado tras ella, Ariel es rescatada por un misterioso caballero llamado Verita, y ambos emprenden la huida juntos.\n\nPara liberarse de la sombra de Aryk, que pone en peligro su propia existencia, Ariel decide aprender a protegerse con la ayuda de Verita.\n\nEn el proceso, aunque siente inseguridad, comienza a apoyarse en Verita…\ny poco a poco toma la decisión de ser sincera con sus propios sentimientos…",
     "tags": [
@@ -5420,7 +5731,8 @@
     ],
     "subgeneros": [
       "Crossdressing"
-    ]
+    ],
+    "capitulos_totales": 23
   },
   {
     "id": "limerence_19",
@@ -5701,7 +6013,7 @@
     "id": "miss_angel_and_miss_devil_26",
     "titulo": "Miss Angel and Miss Devil",
     "seccion": "Manhwa",
-    "estado": "Continúa",
+    "estado": "Finalizado",
     "imagen": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx99058-2EF5r0ZVZa6w.png",
     "desc": "La historia de los ángeles que no se comportan como ángeles y los demonios que son más buenos que ellos. !Un nuevo romance comienza!",
     "tags": [
@@ -5724,7 +6036,8 @@
     "personajes": [],
     "pais_cultura": [
       "Corea del Sur"
-    ]
+    ],
+    "capitulos_totales": 436
   },
   {
     "id": "murmur_27",
@@ -5760,7 +6073,7 @@
     "id": "i_ll_enjoy_my_route_even_if_i_can_t_chan_28",
     "titulo": "I’ll Enjoy My Route Even If I Can’t Change It",
     "seccion": "Manhwa",
-    "estado": "Continúa",
+    "estado": "Finalizado",
     "imagen": "https://yuri-online.com/wp-content/uploads/2026/03/ill-enjoy-my-route-even-if-i-cant-change-it-day-166-of-v0-dwvw1i8tt0bf1.png",
     "desc": "«Me desperté como la protagonista de un simulador de citas en el que el final es que la villana te mata. Pero la villana no es como la que recuerdo…».",
     "tags": [
@@ -5783,7 +6096,8 @@
     "anio_inicio": 2022,
     "content_rating": "safe",
     "tropos": [],
-    "personajes": []
+    "personajes": [],
+    "capitulos_totales": 20
   },
   {
     "id": "nude_pleasure_29",
@@ -5819,7 +6133,7 @@
     "id": "only_to_you_30",
     "titulo": "Only to you",
     "seccion": "Manhwa",
-    "estado": "Continúa",
+    "estado": "Finalizado",
     "imagen": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSGBok9PFRivHB6mquo07amZiJ19RZndwOG2N9FsREvgMuYgvXE",
     "desc": "Rosie creció en un entorno privilegiado, viviendo como una princesa sin ninguna necesidad. Aunque su comportamiento es a menudo caprichoso e inmaduro, tiene un corazón amable y gentil. En un esfuerzo por llevar una vida normal, continúa teniendo citas mientras finge ser la novia perfecta. Sin embargo, finalmente rompe con su novio, que es terrible en la cama. Por casualidad, entra en un bar solo para mujeres y conoce a Jin, de quien se enamora a primera vista. Este encuentro le abre los ojos al sexo lésbico...",
     "tags": [
@@ -5861,7 +6175,8 @@
     ],
     "advertencias": [
       "Contenido Adulto (R18)"
-    ]
+    ],
+    "capitulos_totales": 30
   },
   {
     "id": "other_than_my_friend_s_sister__something_31",
@@ -6185,7 +6500,7 @@
     "id": "sister_prison_39",
     "titulo": "Sister Prison",
     "seccion": "Manhwa",
-    "estado": "Continúa",
+    "estado": "Finalizado",
     "imagen": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx161842-Fd72cZUcDIIp.png",
     "desc": "¡Una prisión muy especial solo para mujeres! Ahn Taeseong, uno de los principales conglomerados del mundo, crea una prisión de mujeres muy especial para proteger a su preciosa hija Jiae. Allí, Jiae forma su propio harlem y continúa con su vida libertina. Sin embargo, allí también conoce a Eunha, quien ha sido acusada de intento de asesinato. Intrigada por la otra mujer, Jiae finge ayudar a Eunha en su plan de fuga, pero cae en un mundo de lujuria con ella...",
     "tags": [
@@ -6225,7 +6540,8 @@
     "content_rating": "erotica",
     "pais_cultura": [
       "Corea del Sur"
-    ]
+    ],
+    "capitulos_totales": 50
   },
   {
     "id": "stop_fighting__go_to_bed_40",
@@ -6268,7 +6584,7 @@
     "id": "swallow_tail_41",
     "titulo": "Swallow Tail",
     "seccion": "Manhwa",
-    "estado": "Hiatus",
+    "estado": "Finalizado",
     "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRltTFESsr9VuHbI5Fowq7YzSKEPt7vPFuNjK2mO17zAA6-8Au-cLHz2DQ&s=10",
     "desc": "Swallow (Kang Chaeyeon) es la vocalista principal del grupo femenino \"Berry Wine\". Su vida dará un giro cuando en una sesión de fotos se encuentre con la famosa actriz Sohn Seungha, y ésta resulte ser la misma persona que en 4to grado de primaria tenía una fijación especial por ella.",
     "tags": [
@@ -6297,7 +6613,8 @@
     ],
     "anio_inicio": 2019,
     "content_rating": "sugestiva",
-    "demografico": "josei"
+    "demografico": "josei",
+    "capitulos_totales": 55
   },
   {
     "id": "talk_dirty_to_me_42",
@@ -6658,7 +6975,7 @@
     "id": "trash_flower_50",
     "titulo": "Trash Flower",
     "seccion": "Manhwa",
-    "estado": "Continúa",
+    "estado": "Finalizado",
     "imagen": "https://lilymanga.net/wp-content/uploads/2024/08/Trash-Flower-GL-Manwa-193x278.webp",
     "desc": "Debido a las deudas familiares, Song Joo-hee no puede vivir su propia vida. Un día, accidentalmente conoce a Kang Se-ra, la hija fugitiva de una familia adinerada, y pasan una noche juntas. Joo-hee queda fascinada por el encanto de Se-ra y acepta su propuesta de vivir juntas...",
     "tags": [
@@ -6693,7 +7010,8 @@
     ],
     "subgeneros": [
       "Slice of Life"
-    ]
+    ],
+    "capitulos_totales": 50
   },
   {
     "id": "us_right_now_51",
@@ -10617,7 +10935,7 @@
     "id": "citrus___143",
     "titulo": "Citrus +",
     "seccion": "Manga",
-    "estado": "Continúa",
+    "estado": "Finalizado",
     "imagen": "https://static.comix.to/0c15/i/c/f3/68ded1d723d21.jpg",
     "desc": "Yuzu y Mei, estudiantes de secundaria (y hermanastras), han hecho pública su relación. Las dos están contentas de haber salido a la luz, pero sus amigos y familiares no dejan de darles consejos. ¿Podrán Yuzu y Mei resolver las cosas por su cuenta?",
     "tags": [
@@ -10656,7 +10974,8 @@
     "subgeneros": [
       "Vida Escolar",
       "Slice of Life"
-    ]
+    ],
+    "capitulos_totales": 50
   },
   {
     "id": "even_a_dog_might_stumble_upon_a_princess_144",
@@ -10853,7 +11172,7 @@
     "id": "hoshi_no_taion__meguru_yume_148",
     "titulo": "Hoshi no Taion, Meguru Yume",
     "seccion": "Manga",
-    "estado": "Continúa",
+    "estado": "Finalizado",
     "imagen": "https://static.comix.to/42e9/i/1/99/68dfb93c55720.jpg",
     "desc": "El día de su 40 cumpleaños, la abuela de Yumeko murió. Se quedó sola. No tenía familia, ni novio, y trabajaba como temporera. Así celebró Yumeko su cumpleaños. Justo cuando se preguntaba qué hacer a continuación, su amante en el juego, Sierra, le pidió que se fuera a vivir con ella. Aunque dudaba, Yumeko aceptó, y cuando se dirigió a casa de Sierra, ¡se encontró allí a la popularísima actriz Shiori Hoshikawa!  Sorprendida por este repentino giro de los acontecimientos, Shiori confesó entre lágrimas a Yumeko: \"Quiero estar contigo\".",
     "tags": [
@@ -10887,13 +11206,14 @@
     ],
     "subgeneros": [
       "Slice of Life"
-    ]
+    ],
+    "capitulos_totales": 6
   },
   {
     "id": "how_do_i_get_together_with_my_childhood__149",
     "titulo": "How Do I Get Together With My Childhood Friend?",
     "seccion": "Manga",
-    "estado": "Continúa",
+    "estado": "Finalizado",
     "imagen": "https://images.squarespace-cdn.com/content/v1/60167355d5e6a55235d6abe6/eff9f5f9-c1d3-424c-8eb0-c4634abdc618/FnnoFZWaAAEnzZg.jpeg",
     "desc": "Las estudiantes de secundaria Minami Ikoma y Yuzu Makita son amigas de la infancia desde la escuela primaria. Como sus padres son amigos, siempre han estado juntas. Sin embargo, al ver como a su amiga se le declaran, los sentimientos de su propio corazón empiezan a brotar. Comienza una comedia romántica de dos amigas de la infancia.",
     "tags": [
@@ -10919,7 +11239,8 @@
     ],
     "subgeneros": [
       "Vida Escolar"
-    ]
+    ],
+    "capitulos_totales": 28
   },
   {
     "id": "i_love_you___get_it_across__150",
@@ -11023,7 +11344,7 @@
     "id": "lilies_153",
     "titulo": "LILIES",
     "seccion": "Manga",
-    "estado": "Continúa",
+    "estado": "Finalizado",
     "imagen": "https://static.comix.to/ec5b/i/1/20/6998640942595.jpg",
     "desc": "Senior y junior, mejores amigas, amigas de la infancia… algunas chicas son más cercanas que solo amigas. La mayoría de ellas no están seguras de cómo nombrar el sentimiento especial. \"¿Esto es amor?\" Algunas se convierten en parejas y otras no. Esta es una serie de episodios de muchos tipos de chicas, con cuatro capítulos para cada episodio. ¡Por favor, encuentra tu episodio favorito! El primer episodio trata sobre una chica, Ryoka, que trabaja a tiempo parcial en un café vistiéndose como un chico, y una de sus juniors, Rima, se enamora de ella cuando está trabajando. Ryoko pensaba que Rima era una alborotadora en la escuela, pero luego se da cuenta de que está buscando a Rima todo el tiempo. \"¿Por qué estoy pensando en ella todo el tiempo…?\"",
     "tags": [
@@ -11067,7 +11388,8 @@
     ],
     "subgeneros": [
       "Vida Escolar"
-    ]
+    ],
+    "capitulos_totales": 64
   },
   {
     "id": "lilium_terrarium_154",
@@ -11239,7 +11561,7 @@
     "id": "makoto_senpai_no_mae_de_wa_kakko_tsukera_158",
     "titulo": "Makoto-senpai no Mae de wa Kakko Tsukerarenai!",
     "seccion": "Manga",
-    "estado": "Continúa",
+    "estado": "Finalizado",
     "imagen": "https://static.comix.to/8757/i/5/f0/68e1209ab7ea3.jpg",
     "desc": "Jun, un personaje de chica guapa, es popular en la escuela para chicas. Para mantenerse fiel a su personaje, intenta vivir su vida de una manera elegante y caballerosa, pero siempre que está en problemas, la \"chica guapa de verdad\", Makoto-senpai, siempre aparece... ¿? ¡Una breve comedia de amor entre dos chicas guapas!",
     "tags": [
@@ -11275,7 +11597,8 @@
     "subgeneros": [
       "Vida Escolar",
       "Slice of Life"
-    ]
+    ],
+    "capitulos_totales": 17
   },
   {
     "id": "me_enamor__de_la_villana_159",
@@ -11347,7 +11670,7 @@
     "id": "my_blue_garnet_160",
     "titulo": "My Blue Garnet",
     "seccion": "Manga",
-    "estado": "Continúa",
+    "estado": "Finalizado",
     "imagen": "https://static.comix.to/efea/i/b/f8/68e4dd5523e66.jpg",
     "desc": "Inami Kon, de 24 años, lleva cuatro meses buscando trabajo, pero le cuesta ser \"normal\". Un día conoce a Ai, una mujer cuya personalidad es totalmente opuesta a la suya. ¿Será este encuentro una coincidencia o el destino?",
     "tags": [
@@ -11378,7 +11701,8 @@
         "id": "gl_19f64baef70dpamf"
       }
     ],
-    "content_rating": "sugestiva"
+    "content_rating": "sugestiva",
+    "capitulos_totales": 17
   },
   {
     "id": "my_goddess_spurs_me_on_161",
@@ -11853,7 +12177,7 @@
     "id": "the_maid_i_admire_looks_good_with_a_ciga_172",
     "titulo": "The Maid I Admire Looks Good with a Cigarette",
     "seccion": "Manga",
-    "estado": "Continúa",
+    "estado": "Finalizado",
     "imagen": "https://www.animenewsnetwork.com/images/encyc/A34565-1965464353.1738752090.jpg",
     "desc": "La persona que admiro es una criada que se ve bien con un cigarrillo. Una historia que gira en torno a Hijiri, una criada veterana, y Suu, una criada novata que la admira. ¡Este nuevo mundo al que se enfrenta Suu está lleno de emoción...! ¡Un romance de cigarrillos tejido por sirvientas con personalidades únicas!",
     "tags": [
@@ -11902,7 +12226,8 @@
     ],
     "subgeneros": [
       "Slice of Life"
-    ]
+    ],
+    "capitulos_totales": 31
   },
   {
     "id": "the_moon_on_a_rainy_night__amayo_no_tsuk_173",
@@ -14764,7 +15089,7 @@
     "id": "baka_ni_kokuhaku_239",
     "titulo": "Baka ni kokuhaku",
     "seccion": "Manga",
-    "estado": "Continúa",
+    "estado": "Finalizado",
     "imagen": "https://yuri-online.com/wp-content/uploads/2026/03/image.png",
     "desc": "Ootsuki Ayumu, la presidenta del club aficionado de Astronomía, vive soñando con el cosmos, alejada del amor y la compañía… hasta que un día, al dejar caer su póster, aparece Hayami, una senpai hermosa, energética y amante del deporte, que le dice algo que jamás había escuchado: “eres genial”. Desde ese momento, Ayumu no puede pensar en otra cosa. Entre carreras inesperadas, rechazos confusos y sueños de conocer extraterrestres, su corazón empieza a orbitar alrededor de alguien totalmente distinta. ¿Podrá una chica de las estrellas enamorar a una que solo quiere correr a toda fuerza? Una historia de confesiones, pasión y explosión… ¡Donde el amor escapa a toda proporción!",
     "tags": [
@@ -14809,7 +15134,8 @@
     ],
     "subgeneros": [
       "Vida Escolar"
-    ]
+    ],
+    "capitulos_totales": 15
   },
   {
     "id": "muryoku_seijo_to_munou_oujo__maryoku_zer_240",
@@ -16028,7 +16354,7 @@
     "id": "listening_to_the_stars_268",
     "titulo": "Listening to the Stars",
     "seccion": "Manhua",
-    "estado": "Continúa",
+    "estado": "Finalizado",
     "imagen": "https://cdn.mangabaka.dev/imgproxy/plain/x350@1/aHR0cHM6Ly9zNC5hbmlsaXN0LmNvL2ZpbGUvYW5pbGlzdGNkbi9tZWRpYS9tYW5nYS9jb3Zlci9sYXJnZS9ieDE2NTkzNC1ZaXFTeUJOd05lTnguanBn.avif",
     "desc": "Después de que Chi Yu se sintiera frustrada por su doblaje anterior, ya no se atrevió a mencionar su doblaje favorito frente a extraños, y solo se atrevió a escuchar en secreto su drama de radio favorito de Lily solo. Sin embargo, un día, cuando estaba tomando una clase pública en la universidad, descubrió accidentalmente que la voz de Yu Chen de la escuela de al lado era muy similar a la voz del drama de radio Lily H que estaba escuchando...",
     "tags": [
@@ -16063,7 +16389,8 @@
         "url": "https://manga.bilibili.com/detail/mc33248",
         "id": "gl_19f64c0e9dehlw1e"
       }
-    ]
+    ],
+    "capitulos_totales": 138
   },
   {
     "id": "living_with_the_vampire_lady_269",
@@ -16176,7 +16503,7 @@
     "id": "love_gives_me_superpowers__el_amor_me_da_271",
     "titulo": "Love Gives Me Superpowers",
     "seccion": "Manhua",
-    "estado": "Continúa",
+    "estado": "Finalizado",
     "imagen": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx185204-LqbLoPKVpfg1.jpg",
     "desc": "La estudiante de arte Zhong Shenxiu encontró un problema durante una clase de dibujos. Ella no podía «ver realmente» a Xu Ke, una estudiante de primer nivel y el tema del sketch. Si realmente no puede ver el sujeto, entonces...",
     "tags": [
@@ -16215,7 +16542,8 @@
       "Vida Escolar",
       "Slice of Life",
       "Sobrenatural"
-    ]
+    ],
+    "capitulos_totales": 127
   },
   {
     "id": "miss_gu_and_miss_qu_272",
@@ -17168,7 +17496,7 @@
     "id": "unaware_his_majesty_is_a_girl_292",
     "titulo": "Unaware His Majesty Is a Girl",
     "seccion": "Manhua",
-    "estado": "Continúa",
+    "estado": "Finalizado",
     "imagen": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx173362-MM0gAF5yIFYg.jpg",
     "desc": "El nuevo emperador, Qi Nian, accedió al trono hace muchos años. Siguió rechazando las peticiones de sus funcionarios para que eligiera consorte, desechándolas con el argumento de que \"los asuntos de Estado son importantes, y yo estoy ocupado con mi trabajo\". Pero Qi Nian finalmente cedió cuando los rumores de que \"el emperador es impotente\" se extendieron cada vez más. Yu Dingdang era una chica especialmente torpe, pero nacida en el seno de una familia prestigiosa. Esto llevó a muchos a decir: \"Madame Yu cambió su cerebro por su apariencia\". ¿Quién podía esperar que Yu fuera elegida por el emperador para ser su emperatriz consorte?",
     "tags": [
@@ -17204,7 +17532,8 @@
         "url": "https://manga.bilibili.com/detail/mc32414",
         "id": "gl_19f64c243db7axac"
       }
-    ]
+    ],
+    "capitulos_totales": 100
   },
   {
     "id": "what_should_i_do_if_i_ve_signed_a_marria_293",

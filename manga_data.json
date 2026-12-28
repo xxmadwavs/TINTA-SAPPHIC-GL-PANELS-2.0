@@ -1,5 +1,524 @@
 [
   {
+    "id": "gl_1798496271972_x8w",
+    "titulo": "Love Shines Brightly On Moonlit Nights",
+    "seccion": "Manga",
+    "estado": "Continúa",
+    "imagen": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx215685-92LhcP14NkeQ.jpg",
+    "desc": "Con el cabello rubio de su abuela y los ojos azules, Takasumi Sena inevitablemente atrae la atención en la escuela. Vive una vida seria y cautelosa, tratando de no destacar de manera negativa.\n\nUna noche, se escapa de su dormitorio para explorar y se encuentra con Tsukishiro Aya, un estudiante de último año que también se ha escapado de su habitación.\n\nPara evitar ser atrapado por los maestros que patrullan, Aya guía a Sena a su habitación y los dos disfrutan de una hora secreta del té.\n\nPor primera vez desde que comenzó la escuela, Sena siente que puede relajarse. Le agradece a Aya y trata de irse, pero Aya la detiene, diciendo: \"No puedo dormir sola, así que durmamos juntos...\"\n\n(Fuente: cómic yuri hime, traducido)",
+    "tags": [],
+    "in_biblioteca": false,
+    "in_files": false,
+    "adult": false,
+    "subido": "",
+    "tropos": [],
+    "personajes": [],
+    "titulos_alt": [
+      "Datte Koi wa Tsukiyo ni Tomorukara",
+      "だって恋は月夜に灯るから"
+    ],
+    "subgeneros": [
+      "Vida Escolar"
+    ],
+    "autor": [
+      "meji"
+    ],
+    "anio_inicio": 2026,
+    "content_rating": "safe"
+  },
+  {
+    "id": "gl_1798496126209_okh",
+    "titulo": "Emergence",
+    "seccion": "Manga",
+    "estado": "Finalizado",
+    "imagen": "https://comix.li/images/covers/14/b6/14b6c70b5e22acb3e7518efbb5f1b4441d2583fe.jpg",
+    "desc": "",
+    "tags": [
+      "Romance"
+    ],
+    "in_biblioteca": false,
+    "in_files": false,
+    "adult": true,
+    "subido": "",
+    "tropos": [],
+    "personajes": [],
+    "titulos_alt": [
+      "羽化"
+    ],
+    "capitulos_totales": 1,
+    "autor": [
+      "Momi",
+      "nishiogi"
+    ],
+    "anio_inicio": 2026,
+    "content_rating": "erotica",
+    "demografico": "seinen"
+  },
+  {
+    "id": "gl_1798495988373_mhy",
+    "titulo": "Sober Starting Tomorrow!",
+    "seccion": "Manga",
+    "estado": "Finalizado",
+    "imagen": "https://cdn.mangabaka.dev/imgproxy/plain/x350@2/aHR0cHM6Ly9pbWFnZXMubWFuZ2FiYWthLmRldi8yL2YvYS9mLzMvZi8yLzgvNGFmZi80MTI3Lzk4NTMvOTAxZTExYjY2YWFm",
+    "desc": "Doujin de «Girls Band Cry» con Nina y Momo",
+    "tags": [
+      "Erótica",
+      "Romance"
+    ],
+    "in_biblioteca": false,
+    "in_files": false,
+    "adult": true,
+    "subido": "",
+    "tropos": [],
+    "personajes": [],
+    "titulos_alt": [
+      "明日から禁酒する",
+      "Ashita Kara Kinshu Suru"
+    ],
+    "capitulos_totales": 1,
+    "autor": [
+      "Momi"
+    ],
+    "anio_inicio": 2026,
+    "content_rating": "erotica",
+    "demografico": "seinen"
+  },
+  {
+    "id": "gl_1798495837158_ujh",
+    "titulo": "My Wish Is to Fall in Love Until You Die Side Stories",
+    "seccion": "Manga",
+    "estado": "Finalizado",
+    "imagen": "https://cdn.mangabaka.dev/imgproxy/plain/x350@2/aHR0cHM6Ly9pbWFnZXMubWFuZ2FiYWthLmRldi8xL2UvYi9hL2IvYS9lL2YvOGM0YS80M2U5Lzg1NTEvMjBmMDA2N2YyNTRi",
+    "desc": "Una recopilación de historias paralelas de *Kimi ga Shinu Made Koi wo Shitai*.",
+    "tags": [
+      "Acción",
+      "Drama",
+      "Fantasía",
+      "Romance",
+      "Tragedia"
+    ],
+    "in_biblioteca": false,
+    "in_files": false,
+    "adult": false,
+    "subido": "",
+    "tropos": [],
+    "personajes": [],
+    "titulos_alt": [
+      "Kimi ga Shinu made Koi wo Shitai Side Stories",
+      "きみが死ぬまで恋をしたい side stories"
+    ],
+    "pais_cultura": [
+      "Japón"
+    ],
+    "autor": [
+      "Aono Nachi"
+    ],
+    "anio_inicio": 2025,
+    "content_rating": "safe"
+  },
+  {
+    "id": "gl_1798495591421_w87",
+    "titulo": "Desire in the Dark",
+    "seccion": "Sin Clasificación",
+    "estado": "Finalizado",
+    "imagen": "https://comix.li/images/covers/bf/3e/bf3e97c5f6ecbd7ea7e489bc3950be080166b3bc.jpg",
+    "desc": "Kimhan es el capitán de porristas para Yellow Team e Winter para Purple Team.\nAmbos y sus equipos se quedan despiertos hasta tarde en la noche en el gimnasio de la escuela para practicar para el próximo festival deportivo.\n\nSin embargo, otro equipo de porristas hace una broma al equipo de Kimhan al esconder parte de su equipo necesario.\nWinter solo quiere ayudar a Kimhan, pero termina siendo una broma junto a ella.\nAmbos están encerrados dentro de un almacén...\n\nDos labios se besan con deseo,\nDos respiraciones resuenan en la oscuridad,\nSe anhelan el uno al otro...",
+    "tags": [
+      "Romance",
+      "Erótica"
+    ],
+    "in_biblioteca": false,
+    "in_files": false,
+    "adult": true,
+    "subido": "",
+    "tropos": [],
+    "personajes": [],
+    "subgeneros": [
+      "Vida Escolar"
+    ],
+    "pais_cultura": [
+      "Tailandia"
+    ],
+    "autor": [
+      "Eileenmilky"
+    ],
+    "anio_inicio": 2022,
+    "content_rating": "erotica"
+  },
+  {
+    "id": "gl_1798494557990_j1k",
+    "titulo": "Can't You Just Be the One Getting Fucked?",
+    "seccion": "Manhwa",
+    "estado": "Finalizado",
+    "imagen": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx220971-xybMZzCDqASf.png",
+    "desc": "Lee Seung-Ju, 28 años, oficinista. Disfruta de una vida dulce y feliz con su novia más joven y monísima♡ Pero...\n\n«Te has distendido el ligamento del dedo corazón».\n\n¿Qué?\n\n«Además, tienes síndrome del túnel carpiano».\n\n¿Y ahora qué voy a hacer con mi vida de enamoraditas con Kyuri?!\n\n«No pasa nada, yo puedo ocupar tu lugar, ¿no?».\n\nNo. Kyuri, ¿de qué demonios estás hablando??\n\n¿Se mantendrá intacto el orgullo de una pareja formada íntegramente por lesbianas?",
+    "tags": [
+      "Comedia",
+      "Romance"
+    ],
+    "in_biblioteca": false,
+    "in_files": false,
+    "adult": true,
+    "subido": "",
+    "tropos": [],
+    "personajes": [],
+    "titulos_alt": [
+      "언니가 박히면 되잖아요?",
+      "[웅!니가 좋아 단편선] 언니가 박히면 되잖아요?",
+      "[Ung! Niga Joa Danpyeonseon] Eonniga Bakimyeon Doejanayo?",
+      "Can't You Just Be the One Getting Fucked?"
+    ],
+    "pais_cultura": [
+      "Corea del Sur"
+    ],
+    "capitulos_totales": 4,
+    "autor": [
+      "Jun-Hyeok Kim"
+    ],
+    "anio_inicio": 2026,
+    "content_rating": "erotica"
+  },
+  {
+    "id": "gl_1798494437682_c95",
+    "titulo": "The Star Next Door",
+    "seccion": "Manhwa",
+    "estado": "Continúa",
+    "imagen": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx203499-PJyMoDucq9o2.jpg",
+    "desc": "Soo-Jung odia el romance; prefiere pasar las noches en su habitación, enzarzada en sus pasiones de fan. Cuando un vecino ruidoso pone a prueba su paciencia, sube las escaleras dispuesta a enfrentarse a él, pero la última persona que esperaba encontrarse es precisamente la escandalosa celebridad a la que se supone que debe odiar. Amor y odio, dos caras de la misma moneda. ¿Cuál prevalecerá?",
+    "tags": [
+      "Romance"
+    ],
+    "in_biblioteca": false,
+    "in_files": false,
+    "adult": false,
+    "subido": "",
+    "tropos": [],
+    "personajes": [
+      "Idol"
+    ],
+    "titulos_alt": [
+      "나를 홀린 이웃집 스타",
+      "Nareul Hollin Iutjip Star",
+      "The Star Next Door Who Bewitched Me",
+      "讓我著迷的鄰家偶像"
+    ],
+    "identidad_genero": [
+      "Bisexual"
+    ],
+    "pais_cultura": [
+      "Corea del Sur"
+    ],
+    "autor": [
+      "Kkamji"
+    ],
+    "anio_inicio": 2025,
+    "content_rating": "safe"
+  },
+  {
+    "id": "gl_1798494218300_ebd",
+    "titulo": "Miss Vampire's Bullying Game",
+    "seccion": "Manhua",
+    "estado": "Finalizado",
+    "imagen": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx170481-gLKZQUeIq1Bi.jpg",
+    "desc": "La antigua vampiresa Elena se transformó en una «loli» gótica para vigilar a su presa de sangre, la maldita cazadora de recompensas Chelsea. Elena fingió ser la prometida de Chelsea, pero acabó firmando un contrato vinculante con ella. Elena pensó que tendría que obligarla a obedecer: «Inclínate ante mí y conviértete en mi esclava de sangre, Chelsea…». Pero su actitud acabó siendo más bien del tipo: «Mi angelito, te lo ruego, por favor, maltrata a tu Chelsea». Ahora Elena está totalmente confundida. ¿Qué hacer con su falsa prometida masoquista?",
+    "tags": [
+      "Drama",
+      "Fantasía",
+      "Romance"
+    ],
+    "in_biblioteca": false,
+    "in_files": false,
+    "adult": false,
+    "subido": "",
+    "tropos": [],
+    "personajes": [],
+    "titulos_alt": [
+      "吸血鬼小姐的欺负游戏",
+      "Miss Vampire's Bullying Game"
+    ],
+    "subgeneros": [
+      "Sobrenatural"
+    ],
+    "pais_cultura": [
+      "China"
+    ],
+    "capitulos_totales": 99,
+    "autor": [
+      "Huang Huang Jiang",
+      "Xiao Yi Zi",
+      "Mu Li Li",
+      "El juego de intimidación de Miss Vampire"
+    ],
+    "anio_inicio": 2023
+  },
+  {
+    "id": "gl_1798492738576_b5z",
+    "titulo": "Everyday Lily",
+    "seccion": "Manhwa",
+    "estado": "Finalizado",
+    "imagen": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/nx99360-Kq1AGeWeuOyr.jpg",
+    "desc": "Una lesbiana realista accidentalmente sale con una lesbiana encerrada, cuya única experiencia lésbica fue a través de obras de arte en 2-D. Descubra cómo comienzan sus vidas universitarias involucrando una dosis diaria de lirio.\n\nNota: Incluye dos capítulos adicionales.",
+    "tags": [
+      "Comedia",
+      "Drama"
+    ],
+    "in_biblioteca": false,
+    "in_files": false,
+    "adult": false,
+    "subido": "",
+    "tropos": [],
+    "personajes": [],
+    "titulos_alt": [
+      "백합은 일상"
+    ],
+    "pais_cultura": [
+      "Corea del Sur"
+    ],
+    "capitulos_totales": 53,
+    "autor": [
+      "Gom Mali"
+    ],
+    "anio_inicio": 2016,
+    "content_rating": "safe"
+  },
+  {
+    "id": "gl_1798492738575_bqg",
+    "titulo": "This World Is Mine",
+    "seccion": "Manhwa",
+    "estado": "Finalizado",
+    "imagen": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx157848-qtBdU3G43Q6S.jpg",
+    "desc": "-- De ahora en adelante, serás mi fiel esclava, nunca podrás escapar de este lugar por el resto de tu vida. Seo Woo-yeon, una escritora que escribió novelas de fantasía GL. Ante la sugerencia de tener una reunión sobre la foto de la portada de su libro. Despues de pensarlo por un tiempo decidio salir de su casa.. -- Cortare tu cuello, arrodillate suavemente y acabaré contigo de una sola vez. ¡Charlize, el personaje secundario de la novela que escribí, me amenazó y me trajo a otro mundo! Aunque es un demonio con una apariencia hermosa, comence a sentirme atraída por ella tanto física como mentalmente... -- Ni siquiera sé si Charlize siente lo mismo. -- Para mi tu tambien.... ¿Qué le pasó a Seo Woo-yeon, una escritora desafortunada que fue arrastrada a una novela que ella escribió? ¡Una historia de amor con el personaje secundario Charlize!",
+    "tags": [
+      "Fantasía",
+      "Romance"
+    ],
+    "in_biblioteca": false,
+    "in_files": false,
+    "adult": false,
+    "subido": "",
+    "tropos": [],
+    "personajes": [],
+    "titulos_alt": [
+      "이 세계는 나의 것",
+      "I Segyeneun Naui Geot",
+      "Este Mundo Es Mio"
+    ],
+    "pais_cultura": [
+      "Corea del Sur"
+    ],
+    "capitulos_totales": 60,
+    "autor": [
+      "Ryugong",
+      "Ajikkot"
+    ],
+    "anio_inicio": 2022,
+    "content_rating": "safe"
+  },
+  {
+    "id": "gl_1798492615211_8lr",
+    "titulo": "Her Face Is Like Jade",
+    "seccion": "Manhua",
+    "estado": "Continúa",
+    "imagen": "https://cdn.mangabaka.dev/imgproxy/plain/x350@2/aHR0cHM6Ly9pbWFnZXMubWFuZ2FiYWthLmRldi82LzUvYi8wLzYvMi82LzMvZTNmNC80OGJhLzlmY2UvYjcxMTAyMDYzMjM1",
+    "desc": "¿El despiadado y frío «Emperador» es en realidad una mujer? Nacida con la capacidad de leer la mente, ve más allá de todas las intrigas de la corte imperial. Sin embargo, de alguna manera, una chica discreta y pasada por alto la pilla completamente desprevenida. A simple vista, Jiang Wanwan es dulce y educada, pero por dentro no deja de gritar: «¡La emperatriz mayor es tan guapa!» y «¡¿Sus pechos son tan suaves?!».",
+    "tags": [
+      "Drama",
+      "Fantasía",
+      "Histórica",
+      "Romance"
+    ],
+    "in_biblioteca": false,
+    "in_files": false,
+    "adult": false,
+    "subido": "",
+    "tropos": [],
+    "personajes": [],
+    "titulos_alt": [
+      "她颜如玉",
+      "Nàng Đẹp Như Ngọc",
+      "Она прекрасна, как нефрит"
+    ],
+    "pais_cultura": [
+      "China"
+    ],
+    "autor": [
+      "魔仙社"
+    ],
+    "anio_inicio": 2026,
+    "content_rating": "safe",
+    "demografico": "josei"
+  },
+  {
+    "id": "gl_1798492345331_4ev",
+    "titulo": "Lemonade",
+    "seccion": "Manga",
+    "estado": "Finalizado",
+    "imagen": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/55228.jpg",
+    "desc": "Youko tiene un complejo por haber sido comparada con su hermana mayor toda su vida, por lo que su etapa en el instituto empieza con mal pie cuando el club de tenis intenta reclutar a «la hermana menor de Aiko-senpai» y a su mejor amiga, Maki. Se queda sorprendida al descubrir que Maki está interesada tanto en el club como en su líder, Keita, a quien Youko detestó desde el primer momento, y unos sentimientos desconocidos de celos pronto amenazan con provocar una ruptura entre ellas.",
+    "tags": [
+      "Romance",
+      "Slice of Life"
+    ],
+    "in_biblioteca": false,
+    "in_files": false,
+    "adult": false,
+    "subido": "",
+    "tropos": [],
+    "personajes": [],
+    "titulos_alt": [
+      "レモネード",
+      "Lemon ade"
+    ],
+    "subgeneros": [
+      "Vida Escolar"
+    ],
+    "pais_cultura": [
+      "Japón"
+    ],
+    "capitulos_totales": 23,
+    "autor": [
+      "Teruko Shioya"
+    ],
+    "anio_inicio": 2006,
+    "content_rating": "safe"
+  },
+  {
+    "id": "gl_1798492198505_nsa",
+    "titulo": "If Only I Could Be You",
+    "seccion": "Manga",
+    "estado": "Continúa",
+    "imagen": "https://m.media-amazon.com/images/I/712q1fQ8c5L._SL1500_.jpg",
+    "desc": "Ojalá pudiera ser como ella...\n\nLa razón de ser de Chieri Takasaki, una estudiante de instituto como cualquier otra, era ser fan incondicional de la ídolo Ichika Amano, cuya popularidad estaba por las nubes. Pero entonces...",
+    "tags": [
+      "Drama",
+      "Sobrenatural"
+    ],
+    "in_biblioteca": false,
+    "in_files": false,
+    "adult": false,
+    "subido": "",
+    "tropos": [],
+    "personajes": [],
+    "titulos_alt": [
+      "Kimi ni Naretara"
+    ],
+    "subgeneros": [
+      "Vida Escolar",
+      "Música"
+    ],
+    "pais_cultura": [
+      "Japón"
+    ],
+    "autor": [
+      "Rococo"
+    ],
+    "anio_inicio": 2026,
+    "content_rating": "safe"
+  },
+  {
+    "id": "gl_1798491584423_b2h",
+    "titulo": "Gluttonous Widow",
+    "seccion": "Manhwa",
+    "estado": "Finalizado",
+    "imagen": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx191950-MvzeqsFnUrSQ.jpg",
+    "desc": "A Cheong-Hwa la casan con un anciano adinerado que la mata de hambre para «mantener su figura esbelta». Cuando él muere, por fin es libre para saciar su voraz apetito y comer hasta saciarse. Y ahora que se ha quedado sola con su guapa sirvienta, Oh-Weol, la comida no es lo único por lo que Cheong-Hwa siente un apetito voraz...",
+    "tags": [
+      "Drama",
+      "Romance",
+      "Histórica"
+    ],
+    "in_biblioteca": false,
+    "in_files": false,
+    "adult": true,
+    "subido": "",
+    "tropos": [],
+    "personajes": [],
+    "titulos_alt": [
+      "식탐과부",
+      "Siktamgwabu",
+      "[주종관계 GL 단편선] 식탐과부",
+      "[Master and Servant GL Anthology] Gluttonous Widow",
+      "Ladies at Her Service: Hungry Widow"
+    ],
+    "advertencias": [
+      "Maltrato Físico",
+      "Trastornos Alimentarios"
+    ],
+    "pais_cultura": [
+      "Corea del Sur"
+    ],
+    "capitulos_totales": 6,
+    "autor": [
+      "Mi-Nam Park"
+    ],
+    "anio_inicio": 2025,
+    "content_rating": "erotica"
+  },
+  {
+    "id": "gl_1798491462734_4go",
+    "titulo": "Give You the Dawn",
+    "seccion": "Manhua",
+    "estado": "Finalizado",
+    "imagen": "https://cdn.mangabaka.dev/imgproxy/plain/x350@2/aHR0cHM6Ly9pbWFnZXMubWFuZ2FiYWthLmRldi8wLzQvNS9iLzIvNS80LzkvOWQxNC80ZTVjL2JjNjgvZjE5NmZkMTBhMzY0",
+    "desc": "En un encuentro fortuito durante un viaje de graduación: Maggie salva a Cheng Ye, y en ese instante, dos almas unidas por el destino se encuentran. Ella, inocente y confiada, cree que es un encuentro casual… pero hay mucho más de lo que jamás podría imaginar…",
+    "tags": [
+      "Drama"
+    ],
+    "in_biblioteca": false,
+    "in_files": false,
+    "adult": false,
+    "subido": "",
+    "tropos": [],
+    "personajes": [],
+    "titulos_alt": [
+      "予你黎明",
+      "Amanecer para ti"
+    ],
+    "pais_cultura": [
+      "China"
+    ],
+    "capitulos_totales": 4,
+    "autor": [
+      "BAK"
+    ],
+    "anio_inicio": 2023
+  },
+  {
+    "id": "gl_1798490729979_oce",
+    "titulo": "Adabana no Yakusoku",
+    "seccion": "Manga",
+    "estado": "Finalizado",
+    "imagen": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx199347-t0C38OvThDlY.jpg",
+    "desc": "En este sofocante mundo, eres la única que importa",
+    "tags": [
+      "Drama",
+      "Psicológico",
+      "Romance"
+    ],
+    "in_biblioteca": false,
+    "in_files": false,
+    "adult": false,
+    "subido": "",
+    "tropos": [],
+    "personajes": [],
+    "titulos_alt": [
+      "徒花の約束",
+      "Of Flowers and Unmet Promises"
+    ],
+    "subgeneros": [
+      "Vida Escolar"
+    ],
+    "pais_cultura": [
+      "Japón"
+    ],
+    "capitulos_totales": 1,
+    "autor": [
+      "Takuma Yoshizawa"
+    ],
+    "anio_inicio": 2025,
+    "content_rating": "safe"
+  },
+  {
     "id": "gl_1798459216133_1bi",
     "titulo": "She Is a Dragon",
     "seccion": "Manhua",
@@ -667,10 +1186,10 @@
       "Romance",
       "Drama"
     ],
-    "in_biblioteca": false,
+    "in_biblioteca": true,
     "in_files": false,
     "adult": false,
-    "subido": "",
+    "subido": "Subido biblioteca",
     "tropos": [],
     "personajes": [],
     "titulos_alt": [
@@ -812,10 +1331,10 @@
       "Fantasía",
       "Aventura"
     ],
-    "in_biblioteca": false,
+    "in_biblioteca": true,
     "in_files": false,
     "adult": false,
-    "subido": "",
+    "subido": "Subido biblioteca",
     "tropos": [],
     "personajes": [],
     "titulos_alt": [
@@ -847,10 +1366,10 @@
     "tags": [
       "Ciencia Ficción"
     ],
-    "in_biblioteca": false,
+    "in_biblioteca": true,
     "in_files": false,
     "adult": true,
-    "subido": "",
+    "subido": "Subido biblioteca",
     "tropos": [],
     "personajes": [],
     "enlaces_lectura": [
@@ -876,10 +1395,10 @@
     "tags": [
       "Romance"
     ],
-    "in_biblioteca": false,
+    "in_biblioteca": true,
     "in_files": false,
     "adult": false,
-    "subido": "",
+    "subido": "Subido biblioteca",
     "tropos": [],
     "personajes": [],
     "titulos_alt": [
@@ -1032,10 +1551,10 @@
     "tags": [
       "Romance"
     ],
-    "in_biblioteca": false,
+    "in_biblioteca": true,
     "in_files": false,
     "adult": false,
-    "subido": "",
+    "subido": "Subido biblioteca",
     "tropos": [],
     "personajes": [],
     "titulos_alt": [
@@ -1064,10 +1583,10 @@
       "Romance",
       "Fantasía"
     ],
-    "in_biblioteca": false,
+    "in_biblioteca": true,
     "in_files": false,
     "adult": false,
-    "subido": "",
+    "subido": "Subido biblioteca",
     "tropos": [],
     "personajes": [
       "Ángel",
@@ -1100,10 +1619,10 @@
     "tags": [
       "Romance"
     ],
-    "in_biblioteca": false,
+    "in_biblioteca": true,
     "in_files": false,
     "adult": false,
-    "subido": "",
+    "subido": "Subido biblioteca",
     "tropos": [],
     "personajes": [],
     "pais_cultura": [
@@ -1133,10 +1652,10 @@
       "Romance",
       "Acción"
     ],
-    "in_biblioteca": false,
+    "in_biblioteca": true,
     "in_files": false,
     "adult": false,
-    "subido": "",
+    "subido": "Subido biblioteca",
     "tropos": [
       "Age Gap"
     ],
@@ -1170,10 +1689,10 @@
       "Romance",
       "Histórica"
     ],
-    "in_biblioteca": false,
+    "in_biblioteca": true,
     "in_files": false,
     "adult": false,
-    "subido": "",
+    "subido": "Subido biblioteca",
     "tropos": [],
     "personajes": [],
     "titulos_alt": [
@@ -1203,10 +1722,10 @@
     "tags": [
       "Romance"
     ],
-    "in_biblioteca": false,
+    "in_biblioteca": true,
     "in_files": false,
     "adult": true,
-    "subido": "",
+    "subido": "Subido biblioteca",
     "tropos": [],
     "personajes": [],
     "pais_cultura": [
@@ -1230,10 +1749,10 @@
       "Drama",
       "Romance"
     ],
-    "in_biblioteca": false,
+    "in_biblioteca": true,
     "in_files": false,
     "adult": false,
-    "subido": "",
+    "subido": "Subido biblioteca",
     "tropos": [
       "Unrequited Love",
       "Love Triangle",
@@ -1263,10 +1782,10 @@
     "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSudiVERRKqxs_GGvZ6-wKdaV8xkl4nxa0sGg&s",
     "desc": "Una historia sobre una chica de instituto que se enamoró de su amiga de la infancia.",
     "tags": [],
-    "in_biblioteca": false,
+    "in_biblioteca": true,
     "in_files": false,
     "adult": false,
-    "subido": "",
+    "subido": "Subido biblioteca",
     "tropos": [],
     "personajes": [],
     "titulos_alt": [
@@ -1292,10 +1811,10 @@
     "tags": [
       "Romance"
     ],
-    "in_biblioteca": false,
+    "in_biblioteca": true,
     "in_files": false,
     "adult": false,
-    "subido": "",
+    "subido": "Subido biblioteca",
     "tropos": [],
     "personajes": [],
     "titulos_alt": [
@@ -1391,10 +1910,10 @@
     "tags": [
       "Romance"
     ],
-    "in_biblioteca": false,
+    "in_biblioteca": true,
     "in_files": false,
     "adult": true,
-    "subido": "",
+    "subido": "Subido biblioteca",
     "tropos": [],
     "personajes": [],
     "titulos_alt": [
@@ -4109,10 +4628,10 @@
       "Histórica",
       "Fantasía"
     ],
-    "in_biblioteca": false,
+    "in_biblioteca": true,
     "in_files": false,
     "adult": false,
-    "subido": "",
+    "subido": "Subido biblioteca",
     "tropos": [],
     "personajes": [
       "Espíritu / Fantasma"
@@ -4123,23 +4642,23 @@
     "subgeneros": [
       "Sobrenatural"
     ],
+    "pais_cultura": [
+      "Japón"
+    ],
+    "enlaces_lectura": [
+      {
+        "id": "gl_19f64b0fa3btl74e",
+        "label": "Raw oficial",
+        "url": "https://www.comicnettai.com/book/30"
+      }
+    ],
     "capitulos_totales": 6,
     "autor": [
       "Kashima Kotaru"
     ],
     "anio_inicio": 2023,
     "content_rating": "safe",
-    "demografico": "seinen",
-    "pais_cultura": [
-      "Japón"
-    ],
-    "enlaces_lectura": [
-      {
-        "label": "Raw oficial",
-        "url": "https://www.comicnettai.com/book/30",
-        "id": "gl_19f64b0fa3btl74e"
-      }
-    ]
+    "demografico": "seinen"
   },
   {
     "id": "gl_1778185248638_58u",
@@ -4762,10 +5281,10 @@
       "Histórica",
       "Romance"
     ],
-    "in_biblioteca": false,
+    "in_biblioteca": true,
     "in_files": false,
     "adult": false,
-    "subido": "",
+    "subido": "Subido biblioteca",
     "tropos": [],
     "personajes": [],
     "titulos_alt": [
@@ -15096,46 +15615,46 @@
       "Comedia",
       "Romance"
     ],
-    "in_biblioteca": false,
+    "in_biblioteca": true,
     "in_files": false,
     "adult": false,
-    "subido": "",
+    "subido": "Subido biblioteca",
     "tropos": [],
     "personajes": [],
     "titulos_alt": [
       "Confessions for a Moron",
       "Confessing to a Fool"
     ],
-    "autor": [
-      "Yasaka Shuu"
+    "subgeneros": [
+      "Vida Escolar"
     ],
-    "anio_inicio": 2025,
-    "content_rating": "safe",
-    "demografico": "seinen",
     "pais_cultura": [
       "Japón"
     ],
     "enlaces_lectura": [
       {
+        "id": "gl_19f64bf5780808ze",
         "label": "Raw oficial",
-        "url": "https://comic-walker.com/detail/KC_006660_S",
-        "id": "gl_19f64bf5780808ze"
+        "url": "https://comic-walker.com/detail/KC_006660_S"
       },
       {
+        "id": "gl_19f64bf57802bmp0",
         "label": "BookWalker",
-        "url": "https://bookwalker.jp/series/560339/list",
-        "id": "gl_19f64bf57802bmp0"
+        "url": "https://bookwalker.jp/series/560339/list"
       },
       {
+        "id": "gl_19f64bf578038yn2",
         "label": "eBookJapan",
-        "url": "https://ebookjapan.yahoo.co.jp/books/933164",
-        "id": "gl_19f64bf578038yn2"
+        "url": "https://ebookjapan.yahoo.co.jp/books/933164"
       }
     ],
-    "subgeneros": [
-      "Vida Escolar"
+    "capitulos_totales": 15,
+    "autor": [
+      "Yasaka Shuu"
     ],
-    "capitulos_totales": 15
+    "anio_inicio": 2025,
+    "content_rating": "safe",
+    "demografico": "seinen"
   },
   {
     "id": "muryoku_seijo_to_munou_oujo__maryoku_zer_240",
@@ -15148,10 +15667,10 @@
       "Fantasía",
       "Romance"
     ],
-    "in_biblioteca": false,
+    "in_biblioteca": true,
     "in_files": false,
     "adult": false,
-    "subido": "",
+    "subido": "Subido biblioteca",
     "tropos": [],
     "personajes": [
       "Realeza",
@@ -15160,34 +15679,34 @@
     "titulos_alt": [
       "The Helpless Saint and the Powerless Princess: The Tale of How a Saint with No Magic Was Summoned to Save Another World A Santa Sem Magia e a Princesa Sem Poder"
     ],
-    "autor": [
-      "Tamasaki Tama"
+    "subgeneros": [
+      "Magia"
     ],
-    "anio_inicio": 2024,
-    "content_rating": "sugestiva",
     "pais_cultura": [
       "Japón"
     ],
     "enlaces_lectura": [
       {
+        "id": "gl_19f64bf6743chdbt",
         "label": "Raw oficial",
-        "url": "https://ichijin-plus.com/comics/154766309409254",
-        "id": "gl_19f64bf6743chdbt"
+        "url": "https://ichijin-plus.com/comics/154766309409254"
       },
       {
+        "id": "gl_19f64bf67432uawa",
         "label": "BookWalker",
-        "url": "https://bookwalker.jp/series/494120/list",
-        "id": "gl_19f64bf67432uawa"
+        "url": "https://bookwalker.jp/series/494120/list"
       },
       {
+        "id": "gl_19f64bf6743mfjow",
         "label": "eBookJapan",
-        "url": "https://ebookjapan.yahoo.co.jp/books/857405/",
-        "id": "gl_19f64bf6743mfjow"
+        "url": "https://ebookjapan.yahoo.co.jp/books/857405/"
       }
     ],
-    "subgeneros": [
-      "Magia"
-    ]
+    "autor": [
+      "Tamasaki Tama"
+    ],
+    "anio_inicio": 2024,
+    "content_rating": "sugestiva"
   },
   {
     "id": "my_stepmother_made_me_fall_for_her_241",
@@ -15558,10 +16077,10 @@
       "Oficina",
       "Romance"
     ],
-    "in_biblioteca": false,
+    "in_biblioteca": true,
     "in_files": false,
     "adult": false,
-    "subido": "",
+    "subido": "Subido biblioteca",
     "tropos": [],
     "personajes": [
       "Oficinista"
@@ -15570,21 +16089,21 @@
       "Temblando huyo de ti",
       "\"Shiveringly\" Flee From You"
     ],
-    "autor": [
-      "Ru Meng Studio (如梦画社)"
-    ],
-    "anio_inicio": 2025,
-    "content_rating": "safe",
     "pais_cultura": [
       "China"
     ],
     "enlaces_lectura": [
       {
+        "id": "gl_19f64bfe8b0n19kw",
         "label": "Raw oficial",
-        "url": "https://manga.bilibili.com/detail/mc38749",
-        "id": "gl_19f64bfe8b0n19kw"
+        "url": "https://manga.bilibili.com/detail/mc38749"
       }
-    ]
+    ],
+    "autor": [
+      "Ru Meng Studio (如梦画社)"
+    ],
+    "anio_inicio": 2025,
+    "content_rating": "safe"
   },
   {
     "id": "approximate_250",

@@ -2053,6 +2053,11 @@ body.light :is(.sel,.fsel){background-image:url("data:image/svg+xml,%3Csvg xmlns
 .des-item strong{display:block;font-size:var(--fs-small);font-weight:var(--fw-semibold);overflow-wrap:anywhere}.des-item small{display:block;margin-top:3px;color:var(--gl-text-muted);font-size:var(--fs-meta)}.des-item .cpa-duda{color:var(--warning)}
 .des-pie{display:flex;justify-content:space-between;padding:0 12px 6px;font-size:var(--fs-meta)}.des-pie a{color:var(--info);padding:6px 0}.des-pie button{padding:6px 0;border:0;background:none;color:var(--gl-text-muted);font:inherit;cursor:pointer}.des-pie button:hover{color:var(--gl-text)}
 .des-mas{justify-self:center;margin:6px 0 14px}
+.tg-item{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;padding:12px 16px;background:var(--cmp-surface);border:1px solid var(--cmp-border);border-radius:var(--cmp-r-card)}.tg-item .cpa-t{min-width:0}.tg-item .tb-btn{flex:none}
+#tgCount{padding:1px 7px;border-radius:100px;background:var(--ctl-accent);color:#fff}#tgCount[hidden]{display:none}
+.tg-btns{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}.tg-btns[hidden]{display:none}.est-a{color:var(--gl-text);font-weight:var(--fw-semibold)}.cpa-c .est-a{color:var(--gl-text)}
+.est-no{padding:10px 16px;border:1px solid var(--cmp-border);border-radius:var(--cmp-r-card);font-size:var(--fs-small)}.est-no summary{cursor:pointer;color:var(--gl-text-muted)}.al-otras{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}\n.est-no ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2px 20px;margin:10px 0 0;padding:0;list-style:none}.est-no li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;border-bottom:1px solid var(--cmp-border)}.est-no a{flex:none;padding:8px 0;color:var(--info);font-size:var(--fs-meta)}
+.est-no button{min-width:0;padding:8px 0;border:0;background:none;color:var(--gl-text);font:inherit;text-align:left;overflow-wrap:anywhere;cursor:pointer}.est-no button:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -2132,6 +2137,7 @@ body.light :is(.sel,.fsel){background-image:url("data:image/svg+xml,%3Csvg xmlns
     <button class="adm-tab on" role="tab" aria-selected="true" data-tab="historias">Historias</button>
     <button class="adm-tab" role="tab" aria-selected="false" data-tab="ink">INK CLUB <span class="adm-tab-n" id="inkAdminCount">0</span></button>
     <button class="adm-tab" role="tab" aria-selected="false" data-tab="fuentes">Fuentes <span class="adm-tab-n" id="linkAdminCount">0</span></button>
+    <button class="adm-tab" role="tab" aria-selected="false" data-tab="cambios">Cambios <span class="adm-tab-n" id="tgCount" hidden>0</span></button>
     <button class="adm-tab" role="tab" aria-selected="false" data-tab="datos">Datos</button>
   </div>
 
@@ -2195,6 +2201,18 @@ body.light :is(.sel,.fsel){background-image:url("data:image/svg+xml,%3Csvg xmlns
       </div>
   </section>
 
+  <section class="adm-panel" id="tab-cambios" role="tabpanel">
+    <div class="dat-row">
+      <div><h2>¿Cuáles han terminado?</h2><p id="estTxt">Compara con AniList y MangaBaka las historias que no tienes como finalizadas y te enseña las que han cambiado.</p></div>
+      <button class="tb-btn" id="estBtn" onclick="estBusca()">Comprobar ahora</button>
+    </div>
+    <div class="cpa-lista" id="estLista" onchange="estCuenta()"></div>
+    <div class="dat-row">
+      <div><h2>Pendientes de cambiar en Telegram</h2><p id="tgTxt"></p></div>
+      <div class="tg-btns" id="tgBtns" hidden><button class="tb-btn" onclick="tgCopia()">Copiar lista</button><button class="tb-btn" onclick="tgTodo()">Todo hecho</button></div>
+    </div>
+    <div class="cpa-lista" id="tgLista"></div>
+  </section>
   <section class="adm-panel" id="tab-datos" role="tabpanel">
     <div class="dat-row">
       <div><h2>Añadir historias nuevas</h2><p id="desTxt">Busca en AniList historias yuri que no tienes y marca las que quieras añadir.</p>
@@ -2212,7 +2230,7 @@ body.light :is(.sel,.fsel){background-image:url("data:image/svg+xml,%3Csvg xmlns
       <label class="tb-btn"><svg class="ic" aria-hidden="true"><use href="#i-merge"/></svg> Combinar JSON<input type="file" accept=".json" id="combineFile" hidden></label>
     </div>
     <div class="dat-row">
-      <div><h2>Completar desde AniList</h2><p id="cpaTxt">Busca clasificación, país, tropos y otros datos que faltan. Tú decides qué se aplica.</p></div>
+      <div><h2>Completar datos que faltan</h2><p id="cpaTxt">Busca en AniList y MangaBaka clasificación, país, tropos y otros datos que faltan. Tú decides qué se aplica.</p></div>
       <button class="tb-btn" id="cpaBtn" onclick="cpaBusca()">Buscar lo que falta</button>
     </div>
     <div class="cpa-lista" id="cpaLista" onchange="cpaCuenta()"></div>
@@ -2235,8 +2253,9 @@ body.light :is(.sel,.fsel){background-image:url("data:image/svg+xml,%3Csvg xmlns
         <div class="acc-group" id="secTools">
           <button type="button" class="acc-head" onclick="toggleAcc(this)" aria-expanded="false"><svg class="ic acc-chevron" aria-hidden="true"><use href="#i-chev"/></svg><span class="acc-title">Buscar y autocompletar</span><span class="acc-sum" id="sumTools"></span></button>
           <div class="acc-body">
-            <label class="flbl" for="alQuery">Buscar en AniList</label>
+            <label class="flbl" for="alQuery">Buscar en AniList y MangaBaka</label>
             <div class="row-inp"><input type="text" id="alQuery" class="finput" placeholder="Título en inglés, romanizado u original" onkeydown="if(event.key==='Enter'){event.preventDefault();searchAniList();}"><button type="button" class="tb-btn" onclick="searchAniList()">Buscar</button></div>
+            <div class="al-otras"><button type="button" class="tb-btn" onclick="searchAniList(true)">Solo en MangaBaka</button><button type="button" class="tb-btn" onclick="abreMangaDex()">Abrir en MangaDex</button></div>
             <div class="fhint" id="alStatus" role="status"></div>
             <div id="alResults" class="al-results"></div>
             <label class="flbl" for="pasteInput">Pegar una ficha</label>
@@ -2300,7 +2319,7 @@ body.light :is(.sel,.fsel){background-image:url("data:image/svg+xml,%3Csvg xmlns
                 <label class="flbl" for="fImagen">Dirección de la portada</label>
                 <input type="text" id="fImagen" class="finput" placeholder="https://…" autocomplete="off" spellcheck="false">
                 <div class="fhint" id="covHint" role="status"></div>
-                <button type="button" class="tb-btn" onclick="buscarPortada()">Buscar portada en AniList</button>
+                <button type="button" class="tb-btn" onclick="buscarPortada()">Buscar portada</button>
               </div>
             </div>
             <div id="covResults" class="cov-results"></div>
@@ -2574,14 +2593,43 @@ async function alFetch(q){
   return (await r.json()).data.Page.media;
 }
 const alTitulo=m=>m.title.english||m.title.romaji||m.title.native||'';
+/* MangaBaka: segunda fuente, para lo que AniList no tiene. Se convierte a la misma forma que los resultados de AniList. */
+const MB_ESTADO={releasing:'RELEASING',completed:'FINISHED',hiatus:'HIATUS',cancelled:'CANCELLED'},MB_PAIS={manga:'JP',manhwa:'KR',manhua:'CN'};
+const MB_GENERO={school_life:'School',sci_fi:'Sci-Fi',smut:'Hentai',hentai:'Hentai',erotica:'Hentai',adult:'Hentai'};
+function mbMedia(d){
+  const c=d.cover||{},u=x=>x?x.x2||x.x1||'':'',otros=Object.values(d.secondary_titles||{}).flat().map(x=>x&&x.title);
+  return {fuente:'MangaBaka',siteUrl:d.canonical_url||'https://mangabaka.org/'+d.id,title:{english:d.title,romaji:d.romanized_title,native:d.native_title},
+    synonyms:[...new Set(otros)].filter(t=>t&&t!==d.title&&t!==d.romanized_title&&t!==d.native_title),startDate:{year:d.year||null},status:MB_ESTADO[d.status]||'',
+    chapters:d.status==='completed'?parseInt(d.total_chapters,10)||null:null,countryOfOrigin:MB_PAIS[d.type]||'',isAdult:/erotica|porn/.test(d.content_rating||''),
+    genres:(d.genres||[]).map(g=>MB_GENERO[g]||g.split('_').map(p=>p==='of'?p:p[0].toUpperCase()+p.slice(1)).join(' ')),
+    tags:(d.tags_v2||[]).filter(t=>!t.is_genre).map(t=>({name:t.name,rank:t.weight==='unweighted'?50:80,isMediaSpoiler:!!t.is_spoiler})),
+    description:(d.description||'').replace(/\[([^\]]*)\]\(https?:[^)]*\)/g,'').trim(),coverImage:{extraLarge:u(c.x350)||u(c.x250),medium:c.x150&&c.x150.x1||u(c.x250)},
+    staff:{edges:[...new Set([...(d.authors||[]),...(d.artists||[])])].map(n=>({role:'Story & Art',node:{name:{full:n}}}))}};
+}
+async function mbFetch(q){
+  const r=await fetch('https://api.mangabaka.org/v1/series/search?limit=6&q='+encodeURIComponent(q));
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  return ((await r.json()).data||[]).filter(d=>d.type!=='novel').map(mbMedia);
+}
+/* MangaDex no deja consultarla desde otra web: solo se abre su búsqueda, con las +18 incluidas */
+const mdURL=t=>'https://mangadex.org/titles?q='+encodeURIComponent(t)+'&content=safe,suggestive,erotica,pornographic';
+function abreMangaDex(){
+  const q=document.getElementById('alQuery').value.trim()||document.getElementById('fTitulo').value.trim();
+  if(!q){alMsg('alStatus','Escribe un título para buscar.',true);return;}
+  window.open(mdURL(q),'_blank','noopener');
+}
 function alMsg(id,t,mal){const e=document.getElementById(id);e.textContent=t;e.className='fhint'+(mal?' mal':'');}
-async function searchAniList(){
+async function searchAniList(soloMB){
   const q=document.getElementById('alQuery').value.trim()||document.getElementById('fTitulo').value.trim(),box=document.getElementById('alResults');
   if(!q){alMsg('alStatus','Escribe un título para buscar.',true);return;}
   box.innerHTML='';alMsg('alStatus','Buscando…');
-  try{alLast=await alFetch(q);}catch(e){alMsg('alStatus','AniList no responde ahora mismo. Espera un minuto y vuelve a probar.',true);return;}
-  if(!alLast.length){alMsg('alStatus','Sin resultados. Prueba con el título original o romanizado.',true);return;}
-  alMsg('alStatus','Elige una. Solo se rellena lo que esté vacío.');
+  let de=soloMB?'MangaBaka':'AniList';alLast=[];
+  try{
+    if(!soloMB)alLast=await alFetch(q).catch(()=>[]);
+    if(!alLast.length){alLast=await mbFetch(q);de='MangaBaka';} // AniList no la tiene o no responde
+  }catch(e){alMsg('alStatus',(soloMB?'MangaBaka no responde':'AniList y MangaBaka no responden')+' ahora mismo. Espera un minuto y vuelve a probar.',true);return;}
+  if(!alLast.length){alMsg('alStatus',(soloMB?'MangaBaka no la tiene.':'No está en AniList ni en MangaBaka.')+' Prueba con el título original o romanizado, o mira en MangaDex.',true);return;}
+  alMsg('alStatus',`Resultados de ${de}. Elige una: solo se rellena lo que esté vacío.`);
   box.innerHTML=alLast.map((m,i)=>`<button type="button" class="al-item" onclick="applyAniList(${i})"><img src="${esc(m.coverImage.medium)}" alt="" referrerpolicy="no-referrer"><span><strong>${esc(alTitulo(m))}</strong><small>${[AL_SECCION[m.countryOfOrigin],m.startDate.year,AL_ESTADO[m.status]].filter(Boolean).map(esc).join(' · ')}</small></span></button>`).join('');
 }
 function applyAniList(i){
@@ -2621,10 +2669,10 @@ async function buscarPortada(){
   if(!nombres.length){alMsg('covHint','Escribe antes el título.',true);return;}
   box.innerHTML='';alMsg('covHint','Buscando…');
   try{
-    let ms=[];for(const q of nombres){ms=await alFetch(q);if(ms.length)break;}
-    alMsg('covHint',ms.length?'Pulsa la que sea.':'AniList no tiene esta historia. Pega la dirección de otra portada.',!ms.length);
+    let ms=[];for(const q of nombres){ms=await alFetch(q).catch(()=>[]);if(!ms.length)ms=(await mbFetch(q)).filter(m=>m.coverImage.extraLarge);if(ms.length)break;}
+    alMsg('covHint',ms.length?'Pulsa la que sea.':'No está en AniList ni en MangaBaka. Pega la dirección de otra portada.',!ms.length);
     box.innerHTML=ms.map(m=>`<button type="button" title="${esc(alTitulo(m))}" onclick="ponPortada(${jsArg(m.coverImage.extraLarge)})"><img src="${esc(m.coverImage.medium)}" alt="${esc(alTitulo(m))}" referrerpolicy="no-referrer"></button>`).join('');
-  }catch(e){alMsg('covHint','AniList no responde ahora mismo. Espera un minuto y vuelve a probar.',true);}
+  }catch(e){alMsg('covHint','No responden ahora mismo. Espera un minuto y vuelve a probar.',true);}
 }
 function ponPortada(u){document.getElementById('fImagen').value=u;document.getElementById('covResults').innerHTML='';updateCov(u);refreshSums();}
 
@@ -2873,7 +2921,7 @@ async function initApp(){
   catch{officialLinks=DEFAULT_LINKS.slice();}
   normalizeAllTags();
   await Promise.all([loadRatingsCount(), loadShelfCount()]);
-  buildStats();updateIncompleteCount();updateDupCount();applyFilters();renderInkAdmin();renderLinksAdmin();bindEvents();
+  buildStats();updateIncompleteCount();updateDupCount();applyFilters();renderInkAdmin();renderLinksAdmin();bindEvents();tgPinta();
   cpArranque();
 }
 
@@ -3163,7 +3211,7 @@ function saveEntry(){
   let _changed=true;
   if(editingId){
     const i=allData.findIndex(x=>x.id===editingId);
-    if(i>=0){if(allData[i].imagen_origen&&allData[i].imagen===entry.imagen)entry.imagen_origen=allData[i].imagen_origen;_changed=_stableStr(allData[i])!==_stableStr(entry);allData[i]=entry;}else _changed=false;
+    if(i>=0){if(allData[i].imagen_origen&&allData[i].imagen===entry.imagen)entry.imagen_origen=allData[i].imagen_origen;_changed=_stableStr(allData[i])!==_stableStr(entry);const _antes=allData[i].estado;allData[i]=entry;tgApunta(entry,_antes);}else _changed=false;
     // Si se cambió la imagen, quitar de la lista de rotas
     brokenIds.delete(editingId);
   }
@@ -3565,7 +3613,7 @@ async function desBusca(){
       let d=null;const variables={p:desPag,r:rango};if(c)variables.c=c;if(sinAdult)variables.a=false;
       for(let k=0;k<4&&!d;k++){
         try{const r=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({query,variables})});if(r.ok)d=(await r.json()).data;}catch(e){}
-        if(!d){txt.textContent='AniList pide esperar un poco…';await desEspera(15000);}
+        if(!d){txt.textContent='AniList pide esperar un poco…';await desEspera(20000);}
       }
       if(!d){fallo=true;break;}
       sigue=sigue||d.Page.pageInfo.hasNextPage;
@@ -3573,7 +3621,7 @@ async function desBusca(){
         if(vistas.has(m.id)||fuera.has(m.id)||(cortas&&m.format==='ONE_SHOT')||m.tags.some(t=>/^(Loli|Shota)$/i.test(t.name))||desTitulos(m).some(t=>ya.has(cpaN(t))))return;
         vistas.add(m.id);desM.push(m);nuevas++;
       });
-      await desEspera(700);
+      await desEspera(2100);
     }
     if(fallo)desPag--;else desMas=sigue;
   }
@@ -3631,7 +3679,7 @@ async function desAnade(){
 
 /* ── COMPLETAR DESDE ANILIST ──
    Busca en AniList las historias a las que les falta algún dato y enseña una propuesta. No cambia nada hasta pulsar «Aplicar lo marcado»,
-   y solo rellena campos vacíos. Ocho historias por consulta y una consulta cada 2 segundos, que es lo que admite AniList. */
+   y solo rellena campos vacíos. AniList admite 30 búsquedas por minuto y cada historia cuenta como una: van de 4 en 4, cada 8,5 segundos. */
 let cpaProp=[],cpaPara=false;
 const CPA={content_rating:'Clasificación',pais_cultura:'País',tropos:'Tropos',autor:'Autora',anio_inicio:'Año',capitulos_totales:'Capítulos',demografico:'Demográfico',titulos_alt:'Títulos alternativos'};
 const cpaVacio=(e,k)=>{const v=e[k];return Array.isArray(v)?!v.length:!v;};
@@ -3649,32 +3697,58 @@ function cpaPropuesta(e,m){
   pon('titulos_alt',[...new Set([m.title.native,m.title.romaji,m.title.english])].filter(t=>t&&cpaN(t)!==cpaN(e.titulo)));
   return p;
 }
+/* Qué ficha de AniList es cada historia: se recuerda en este navegador para no volver a buscarla por el título. */
+const alIds=()=>{try{return JSON.parse(localStorage.getItem('glp_admin_anilist')||'{}');}catch(e){return {};}};
+function alRecuerda(id,al){if(!al)return;const m=alIds();if(m[id]===al)return;m[id]=al;try{localStorage.setItem('glp_admin_anilist',JSON.stringify(m));}catch(e){}}
+/* Busca cada historia en AniList y llama a cada(e,m,segura); m es null si no está. La usan «Completar» y «Han cambiado de estado». */
+const cpaL=t=>String(t||'').replace(/\s*[(~][^()~]*[)~]\s*/g,' ').replace(/※/g,'').replace(/\s+/g,' ').trim(); // sin paréntesis ni subtítulos entre ~
+function cpaOtroTitulo(e){const l=cpaL(e.titulo),alt=e.titulos_alt||[];return l&&l!==e.titulo?l:alt.find(t=>/^[\x20-\x7e’‘]+$/.test(t))||alt[0]||'';}
+/* La misma búsqueda en MangaBaka. Aquí solo es segura si coincide la autora: hay muchas obras con el mismo título. */
+async function mbBusca(e){
+  let ms=null;
+  for(let k=0;k<2&&!ms;k++){try{ms=await mbFetch(cpaL(e.titulo)||e.titulo);}catch(err){await new Promise(r=>setTimeout(r,4000));}}
+  const nombres=new Set([e.titulo,cpaL(e.titulo),...(e.titulos_alt||[])].map(cpaN).filter(Boolean)),au=(e.autor||[]).map(cpaN);
+  const suya=m=>m.staff.edges.some(x=>{const n=cpaN(x.node.name.full);return n&&au.some(a=>a===n||(a.length>2&&n.length>2&&(a.includes(n)||n.includes(a))));});
+  const c=(ms||[]).filter(m=>[m.title.english,m.title.romaji,m.title.native,...m.synonyms].some(t=>t&&nombres.has(cpaN(t))));
+  const m=c.find(suya)||c.find(m=>!(e.anio_inicio&&m.startDate.year&&Math.abs(e.anio_inicio-m.startDate.year)>1)); // otro año y otra autora: es otra obra
+  return m?{m,segura:suya(m)}:null;
+}
+async function cpaRecorre(lista,F,parar,cada,avisa){
+  const cola=lista.map(e=>({e,q:e.titulo})),total=cola.length;let hechas=0;
+  while(cola.length&&!parar()){
+    const g=cola.splice(0,4),query='query('+g.map((_,i)=>`$q${i}:String`).join(',')+'){'+g.map((_,i)=>`a${i}:Page(perPage:5){media(search:$q${i},type:MANGA,format_not:NOVEL)${F}}`).join('')+'}';
+    let data=null;
+    for(let k=0;k<4&&!data&&!parar();k++){
+      try{const r=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({query,variables:Object.fromEntries(g.map((x,i)=>['q'+i,x.q]))})});if(r.ok)data=(await r.json()).data;}catch(err){}
+      if(!data){avisa(null,`${hechas} de ${total}`);await new Promise(r=>setTimeout(r,20000));}
+    }
+    if(!data)return {hechas,fallo:!parar()};
+    const t0=Date.now(),sinAL=[];
+    g.forEach(({e,q},i)=>{
+      const nombres=new Set([e.titulo,cpaL(e.titulo),...(e.titulos_alt||[])].map(cpaN).filter(Boolean)),cands=(data['a'+i]&&data['a'+i].media||[]).filter(x=>[x.title.romaji,x.title.english,x.title.native,...x.synonyms].some(t=>t&&nombres.has(cpaN(t))));
+      // segura: además del título coincide el año o la autora; si no, sale sin marcar para que la mires
+      const au=(e.autor||[]).map(cpaN),seg=m=>!!((e.anio_inicio&&m.startDate.year&&Math.abs(e.anio_inicio-m.startDate.year)<=1)||m.staff.edges.some(x=>[x.node.name.full,x.node.name.native].some(n=>n&&au.some(a=>a===cpaN(n)||(a.length>2&&cpaN(n).length>2&&(a.includes(cpaN(n))||cpaN(n).includes(a)))))));
+      const m=cands.find(seg)||cands[0]||null,otro=!m&&q===e.titulo&&cpaOtroTitulo(e);
+      if(otro&&otro!==q){cola.push({e,q:otro});return;} // segunda oportunidad al final, con otro de sus títulos
+      hechas++;
+      if(!m){sinAL.push(e);return;}
+      const s=!!m&&seg(m);if(s)alRecuerda(e.id,m.id);
+      cada(e,m,s);
+    });
+    for(const e of sinAL){const x=await mbBusca(e);cada(e,x&&x.m,!!x&&x.segura);await new Promise(r=>setTimeout(r,1200));} // aprovecha la espera de AniList
+    avisa(hechas,total);
+    if(cola.length)await new Promise(r=>setTimeout(r,Math.max(0,8500-(Date.now()-t0))));
+  }
+  return {hechas,fallo:false};
+}
 async function cpaBusca(){
   const btn=document.getElementById('cpaBtn'),txt=document.getElementById('cpaTxt');
   if(btn.dataset.on){cpaPara=true;return;}
   btn.dataset.on='1';btn.textContent='Parar';cpaPara=false;cpaProp=[];cpaPinta();
-  const cola=allData.filter(e=>cpaFalta(e).length),total=cola.length;let hechas=0,fallo=false;
-  const F='{siteUrl title{romaji english native}synonyms startDate{year}chapters status countryOfOrigin isAdult genres tags{name rank isMediaSpoiler}staff(perPage:6){edges{role node{name{full native}}}}}';
-  while(cola.length&&!cpaPara){
-    const g=cola.splice(0,8),query='query('+g.map((_,i)=>`$q${i}:String`).join(',')+'){'+g.map((_,i)=>`a${i}:Page(perPage:5){media(search:$q${i},type:MANGA,format_not:NOVEL)${F}}`).join('')+'}';
-    let data=null;
-    for(let k=0;k<4&&!data&&!cpaPara;k++){
-      try{const r=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({query,variables:Object.fromEntries(g.map((e,i)=>['q'+i,e.titulo]))})});if(r.ok)data=(await r.json()).data;}catch(err){}
-      if(!data){txt.textContent=`AniList pide esperar un poco… (${hechas} de ${total})`;await new Promise(r=>setTimeout(r,20000));}
-    }
-    if(!data){fallo=!cpaPara;break;}
-    g.forEach((e,i)=>{
-      const nombres=new Set([e.titulo,...(e.titulos_alt||[])].map(cpaN)),pal=t=>cpaN(t);
-      const m=(data['a'+i]&&data['a'+i].media||[]).find(x=>[x.title.romaji,x.title.english,x.title.native,...x.synonyms].some(t=>t&&nombres.has(cpaN(t))));
-      if(!m)return;
-      const cambios=cpaPropuesta(e,m);if(!Object.keys(cambios).length)return;
-      // segura: además del título coincide el año o la autora; si no, sale sin marcar para que la mires
-      const au=(e.autor||[]).map(pal),segura=(e.anio_inicio&&m.startDate.year&&Math.abs(e.anio_inicio-m.startDate.year)<=1)||m.staff.edges.some(x=>[x.node.name.full,x.node.name.native].some(n=>n&&au.some(a=>a.length>2&&(a.includes(pal(n))||pal(n).includes(a)))));
-      cpaProp.push({id:e.id,titulo:e.titulo,m:{t:alTitulo(m),y:m.startDate.year,u:m.siteUrl},cambios,segura:!!segura});
-    });
-    hechas+=g.length;txt.textContent=`Buscadas ${hechas} de ${total}. Propuestas: ${cpaProp.length}.`;
-    if(cola.length)await new Promise(r=>setTimeout(r,2100));
-  }
+  const cola=allData.filter(e=>cpaFalta(e).length);
+  const {hechas,fallo}=await cpaRecorre(cola,'{id siteUrl title{romaji english native}synonyms startDate{year}chapters status countryOfOrigin isAdult genres tags{name rank isMediaSpoiler}staff(perPage:6){edges{role node{name{full native}}}}}',
+    ()=>cpaPara,(e,m,segura)=>{const cambios=m&&cpaPropuesta(e,m);if(cambios&&Object.keys(cambios).length)cpaProp.push({id:e.id,titulo:e.titulo,m:{t:alTitulo(m),y:m.startDate.year,u:m.siteUrl,f:m.fuente||'AniList'},cambios,segura});},
+    (n,t)=>{txt.textContent=n===null?`AniList pide esperar un poco… (${t})`:`Buscadas ${n} de ${t}. Propuestas: ${cpaProp.length}.`;});
   delete btn.dataset.on;btn.textContent='Buscar lo que falta';
   txt.textContent=(fallo?'AniList ha dejado de responder. ':cpaPara?'Búsqueda parada. ':'')+(cpaProp.length?`${cpaProp.length} historias con propuesta, de ${hechas} buscadas. Revísalas y aplica solo lo que quieras.`:'No hay propuestas nuevas.');
   cpaPinta();
@@ -3685,7 +3759,7 @@ function cpaPinta(){
   if(!cpaProp.length){box.innerHTML='';return;}
   const orden=[...cpaProp].sort((a,b)=>a.segura-b.segura);
   box.innerHTML=`<div class="cpa-bar"><span id="cpaN"></span><button class="tb-btn" onclick="cpaMarca(true)">Marcar todo</button><button class="tb-btn" onclick="cpaMarca(false)">Desmarcar todo</button><button class="tb-btn tb-pink" onclick="cpaAplica()">Aplicar lo marcado</button></div>`+
-    orden.map(p=>`<article class="cpa-item"><div class="cpa-t"><strong>${esc(p.titulo)}</strong><small>AniList: <a href="${esc(p.m.u)}" target="_blank" rel="noopener">${esc(p.m.t)}</a>${p.m.y?' · '+p.m.y:''}</small>${p.segura?'':`<small class="cpa-duda">${ic('alert')} Solo coincide el título: puede ser otra obra</small>`}</div><div class="cpa-c">${Object.entries(p.cambios).map(([k,v])=>`<label class="chk"><input type="checkbox" data-id="${esc(p.id)}" data-k="${k}"${p.segura?' checked':''}><span><b>${CPA[k]}:</b> ${esc(String(cpaVer(k,v)))}</span></label>`).join('')}</div></article>`).join('');
+    orden.map(p=>`<article class="cpa-item"><div class="cpa-t"><strong>${esc(p.titulo)}</strong><small>${p.m.f}: <a href="${esc(p.m.u)}" target="_blank" rel="noopener">${esc(p.m.t)}</a>${p.m.y?' · '+p.m.y:''}</small>${p.segura?'':`<small class="cpa-duda">${ic('alert')} Solo coincide el título: puede ser otra obra</small>`}</div><div class="cpa-c">${Object.entries(p.cambios).map(([k,v])=>`<label class="chk"><input type="checkbox" data-id="${esc(p.id)}" data-k="${k}"${p.segura?' checked':''}><span><b>${CPA[k]}:</b> ${esc(String(cpaVer(k,v)))}</span></label>`).join('')}</div></article>`).join('');
   cpaCuenta();
 }
 function cpaMarca(on){document.querySelectorAll('#cpaLista input').forEach(i=>{i.checked=on;});cpaCuenta();}
@@ -3703,6 +3777,90 @@ function cpaAplica(){
   _optsCache={};markPending('catalogo');buildStats();updateIncompleteCount();updateDupCount();renderTable();cpaPinta();
   document.getElementById('cpaTxt').textContent=`Completadas ${n} historias. Acuérdate de exportar el JSON.`;
   toast(n+(n===1?' historia completada':' historias completadas'),'ok');
+}
+
+/* ── CAMBIOS DE ESTADO ──
+   1) Compara con AniList las historias que no están finalizadas y propone las que han cambiado.
+   2) Cada cambio de estado que guardas (desde aquí o editando la ficha) se apunta en la lista de Telegram hasta que lo marcas como hecho.
+   La lista vive en este navegador: no va en el JSON, que es público. */
+let estProp=[],estNo=[],estPara=false;
+async function estBusca(){
+  const btn=document.getElementById('estBtn'),txt=document.getElementById('estTxt');
+  if(btn.dataset.on){estPara=true;return;}
+  btn.dataset.on='1';btn.textContent='Parar';estPara=false;estProp=[];estNo=[];estPinta();
+  const F='{id siteUrl title{romaji english native}synonyms startDate{year}chapters status staff(perPage:6){edges{node{name{full native}}}}}',ids=alIds();
+  const todas=allData.filter(e=>e.estado!=='Finalizado'),total=todas.length;
+  const mira=(e,m,segura)=>{
+    const a=m&&AL_ESTADO[m.status];
+    if(!a){estNo.push(e.id);return;} // no está, o la fuente no dice su estado
+    if(a!==e.estado)estProp.push({id:e.id,titulo:e.titulo,de:e.estado,a,caps:m.chapters,u:m.siteUrl,f:m.fuente||'AniList',t:alTitulo(m),y:m.startDate.year,segura});
+  };
+  // Las que ya se reconocieron otra vez van de 50 en 50 y tardan un momento; el resto se busca por el título
+  const resto=todas.filter(e=>!ids[e.id]),sabidas=todas.filter(e=>ids[e.id]);
+  while(sabidas.length&&!estPara){
+    const g=sabidas.splice(0,50);txt.textContent='Comprobando las que ya conoce…';
+    let d=null;
+    try{const r=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({query:`query($i:[Int]){Page(perPage:50){media(id_in:$i,type:MANGA)${F}}}`,variables:{i:g.map(e=>ids[e.id])}})});if(r.ok)d=(await r.json()).data.Page.media;}catch(e){}
+    g.forEach(e=>{const m=d&&d.find(x=>x.id===ids[e.id]);if(m)mira(e,m,true);else resto.push(e);});
+  }
+  const antes=total-resto.length;
+  const r=await cpaRecorre(resto,F,()=>estPara,mira,(n,t)=>{
+    if(n===null){txt.textContent=`AniList pide esperar un poco… (${antes+t.split(' de ')[0]*1} de ${total})`;return;}
+    const min=Math.ceil((t-n)/28);txt.textContent=`Comprobadas ${antes+n} de ${total}. Han cambiado: ${estProp.length}.${min?` Queda${min===1?' 1 minuto':'n unos '+min+' minutos'}; puedes seguir en otra pestaña del admin.`:''}`;});
+  const hechas=antes+r.hechas,fallo=r.fallo;
+  delete btn.dataset.on;btn.textContent='Comprobar ahora';
+  const fin=estProp.filter(p=>p.a==='Finalizado').length;
+  txt.textContent=(fallo?'AniList ha dejado de responder. ':estPara?'Comprobación parada. ':'')+`Comprobadas ${hechas}: ${fin===1?'1 ha terminado':fin+' han terminado'}${estProp.length>fin?` y ${estProp.length-fin} ${estProp.length-fin===1?'tiene':'tienen'} otro cambio`:''}.`;
+  estPinta();
+}
+function estPinta(){
+  const box=document.getElementById('estLista'),orden=[...estProp].sort((x,y)=>(y.a==='Finalizado')-(x.a==='Finalizado')||y.segura-x.segura);
+  const no=estNo.map(id=>allData.find(e=>e.id===id)).filter(Boolean);
+  box.innerHTML=(orden.length?`<div class="cpa-bar"><span id="estN"></span><button class="tb-btn" onclick="estMarca(true)">Marcar todo</button><button class="tb-btn" onclick="estMarca(false)">Desmarcar todo</button><button class="tb-btn tb-pink" onclick="estAplica()">Cambiar las marcadas</button></div>`+
+    orden.map(p=>`<article class="cpa-item"><div class="cpa-t"><strong>${esc(p.titulo)}</strong><small>${p.f}: <a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.t)}</a>${p.y?' · '+p.y:''}</small>${p.segura?'':`<small class="cpa-duda">${ic('alert')} Solo coincide el título: puede ser otra obra</small>`}</div><div class="cpa-c"><label class="chk"><input type="checkbox" value="${esc(p.id)}"${p.segura&&p.a==='Finalizado'?' checked':''}><span>${esc(p.de)} → <b class="est-a">${esc(p.a)}</b>${p.a==='Finalizado'&&p.caps?` · ${p.caps} capítulos`:''}</span></label></div></article>`).join(''):'')+
+    (no.length?`<details class="est-no"><summary>${no.length===1?'1 historia':no.length+' historias'} sin datos en AniList ni en MangaBaka: míralas a mano</summary><ul>${no.map(e=>`<li><button type="button" onclick="openEdit(${jsArg(e.id)})">${esc(e.titulo)}</button><a href="${esc(mdURL(cpaL(e.titulo)||e.titulo))}" target="_blank" rel="noopener">MangaDex</a></li>`).join('')}</ul></details>`:'');
+  estCuenta();
+}
+function estMarca(on){document.querySelectorAll('#estLista input').forEach(i=>{i.checked=on;});estCuenta();}
+function estCuenta(){const n=document.querySelectorAll('#estLista input:checked').length,el=document.getElementById('estN');if(el)el.textContent=n===1?'1 marcada':n+' marcadas';}
+function estAplica(){
+  const ids=[...document.querySelectorAll('#estLista input:checked')].map(i=>i.value);let n=0;
+  ids.forEach(id=>{
+    const p=estProp.find(x=>x.id===id),e=allData.find(x=>x.id===id);
+    if(!p||!e||e.estado!==p.de)return; // si lo has cambiado tú entretanto, se respeta
+    e.estado=p.a;if(p.a==='Finalizado'&&p.caps&&!e.capitulos_totales)e.capitulos_totales=p.caps;
+    tgApunta(e,p.de);n++;
+  });
+  if(!n){toast('No hay nada marcado','err');return;}
+  estProp=estProp.filter(p=>!ids.includes(p.id));
+  _optsCache={};markPending('catalogo');buildStats();updateIncompleteCount();renderTable();estPinta();
+  document.getElementById('estTxt').textContent=`${n===1?'Cambiada 1 historia':'Cambiadas '+n+' historias'} y apuntadas abajo para Telegram. Acuérdate de exportar el JSON.`;
+  toast(n===1?'1 historia cambiada':n+' historias cambiadas','ok');
+}
+/* Lista de Telegram */
+const tgLee=()=>{try{return JSON.parse(localStorage.getItem('glp_admin_telegram')||'[]');}catch(e){return [];}};
+function tgGuarda(l){try{localStorage.setItem('glp_admin_telegram',JSON.stringify(l));}catch(e){toast('El navegador no deja guardar la lista de Telegram','err');}tgPinta();}
+function tgApunta(e,antes){
+  if(!antes||antes===e.estado)return;
+  const l=tgLee(),i=l.findIndex(x=>x.id===e.id),de=i>=0?l[i].de:antes; // si ya estaba apuntada, cuenta el estado que sigue puesto en Telegram
+  if(i>=0)l.splice(i,1);
+  if(de!==e.estado)l.unshift({id:e.id,titulo:e.titulo,de,a:e.estado,f:new Date().toISOString().slice(0,10)});
+  tgGuarda(l);
+}
+function tgHecho(id){tgGuarda(tgLee().filter(x=>x.id!==id));}
+function tgTodo(){const n=tgLee().length;if(confirm(`¿Quitar ${n===1?'la historia':'las '+n+' historias'} de la lista? Hazlo solo si ya están cambiadas en Telegram.`))tgGuarda([]);}
+async function tgCopia(){
+  const t=tgLee().map(x=>`${x.titulo}: ${x.de} → ${x.a}`).join('\n');
+  try{await navigator.clipboard.writeText(t);toast('Lista copiada','ok');}catch(e){toast('El navegador no ha dejado copiar','err');}
+}
+function tgPinta(){
+  const l=tgLee(),box=document.getElementById('tgLista'),n=document.getElementById('tgCount');
+  n.textContent=l.length;n.hidden=!l.length;
+  document.getElementById('tgTxt').textContent=l.length?'Ve quitándolas con «Hecho» según las cambies en Telegram.':'No hay nada pendiente. Aquí saldrá cada historia a la que le cambies el estado.';
+  document.getElementById('tgBtns').hidden=!l.length;
+  box.innerHTML=l.map(x=>{
+    const e=allData.find(y=>y.id===x.id),donde=e?[e.in_biblioteca&&'Biblioteca',e.in_files&&'FILES'].filter(Boolean).join(' y '):'';
+    return `<article class="tg-item"><div class="cpa-t"><strong>${esc(e?e.titulo:x.titulo)}</strong><small>${esc(x.de)} → <b class="est-a">${esc(x.a)}</b></small><small>${donde?'Está en '+donde:'Sin marcar en Biblioteca ni FILES'} · cambiada el ${esc(x.f.split('-').reverse().join('/'))}</small></div><button class="tb-btn" onclick="tgHecho(${jsArg(x.id)})">Hecho</button></article>`;}).join('');
 }
 
 /* Comprueba todas las portadas del catálogo y deja en la lista solo las que no cargan */
